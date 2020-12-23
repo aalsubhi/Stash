@@ -1,0 +1,66 @@
+all peripherals threshold need to be above mcu threshold. The Flicker mcu turns on at 2.7 volts and shutdown at 2.3 based on the calculation, but in reality it turns on at 2.8 and off at 2.4
+
+Flicker's voltage reference for UFOP is 125mv and all threshold should be above it.
+
+
+1-Photocells:anything up to 100V  
+charge at at 2.9v (actual 3.1): R1= 100M  , R2= 4.7M , threshold = 130 mv
+fire interrupt at 3.2 :R1=100M , R2=4.42M , threshold = 131 mv
+(using 10K for slowing down the charge)
+cap = 10uf
+
+
+2- leaf wetness sensor : (2.5 - 5) V
+charge at at 2.9v (actual 3.1): R1= 100M  , R2= 4.7M , threshold = 130 mv
+fire interrupt at 3.2 :R1=100M , R2=4.42M , threshold = 131 mv
+(using 10K for slowing down the charge)
+cap = 15uf
+
+3- TMP35(temperature sensor): (2.7-5.5)
+Device Turn-On Time 1ms
+current = 50 μA
+charge at at 2.9v (actual 3.1): R1= 100M  , R2= 4.7M , threshold = 130 mv
+fire interrupt at 3.2 :R1=100M , R2=4.42M , threshold = 131 mv
+cap = 10uf
+(using 10K for slowing down the charge)
+
+4-Radio: (1.8-3.6)V
+cap = 100uf
+
+to charge at  3.2v  : R1=100M   , R2=4.22M  , threshold = 130 mv
+to fire interrupt at 3.6 (actual is above 3.6 by adding 10 K) :R1= 100M , R2= 3.74M threshold = 129 mv , threshold = 129 mv (using 10K for slowing down the charge)
+Note: with current threshold I was able to send 24 bytes without corruption using transmission power 4. If more than 24 bytes are needed to be sent either interrupt threshold should be increased or radio's capacitor should be more than 100 uf
+
+5- slush_cap: the threshold should be above all peripherals. In this project, it is 3.8 (using 10K for slowing down the charge)
+6- over-voltage protection threshold is above 3.8 (arround 4-4.2V)
+
+temp cap 10uf
+ accel cap = 2.2uf
+ radio cap = 100uf
+ humidity cap = 15uf
+
+
+
+wild deployment:
+slush cap:
+- mcu turns on at 2.7 V and shutdown at 2.3 V
+- temperature sensor: charge at 2.7 V fires interrupt at 3.2 V.
+- radio : charge at 3.2 V fires interrupt at 4 V
+- slush cap : charge at 4 V
+- overvoltage protection : 4.8V
+
+SmallCap:
+- mcu turns on at 2.7 V and shutdown at 2.3 V
+- temperature sensor: charge at 2.7 V fires interrupt at 3.2 V.
+- radio : charge 3.4  V fires interrupt 3.8 V
+- overvoltage protection : 4.8 V
+
+largeCap:
+- mcu turns on at 2.7 V and shutdown at 2.3 V
+- temperature sensor: charge at 2.7 V fires interrupt at 3.3 V.
+- radio : charge at 3.3 V fires interrupt 3.9 V
+- overvoltage protection : 4.8 V
+
+
+
+
