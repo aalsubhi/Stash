@@ -188,7 +188,7 @@ int main(int argc, char **argv)
 		 {
 
 			 // Convert to dac voltage value
-			long double Curvevolt = RESISTANCE * (l_current_values[i].GetDouble()*0.79)+ VOLTAGES[i];
+			long double Curvevolt = RESISTANCE * (l_current_values[i].GetDouble()*1.1)+ VOLTAGES[i];
 			 // Use dacmap to convert voltage to DAC value we should play out with Teensy
 		 uint16_t	dacValueV = dac_lookup(Curvevolt);
 		 l_dacvalues[i] =dacValueV;
@@ -324,13 +324,131 @@ int main(int argc, char **argv)
 
 
 	if(elapsed > required_emulation_length)
-	{  	printf("End emulation for %f seconds \n", required_emulation_length);
+	{
+		printf("End emulation for %f seconds \n", required_emulation_length);
 		 break;
 	}
 
 
 }// end emulating for the required time
+/////////////////////////////////////////////////////
+required_emulation_length = 480.0;
+l_emulation_time = 0.0;
+h_emulation_time = 10.0;
+ZeroIV_emulation_time =20.0;
+// start emulatiing for the required time
+start_emulation = getRealTime( ); // get current time in second
+while(1)
+{
+		 if(l_emulation_time !=0.0)
+		 {
+				// start emulating the low energy trace
+				start = getRealTime( ); // get current time in second
+				while (1)
+				{
+						start_curve = getRealTime( ); // get current time in second
+						//Send l_curve to teensy
+						n = write(port, l_dacvalues, PointsPerCurve * 2);
+						printf("sent=%d\n", n);
+						if (n < PointsPerCurve * 2)
+						{
+								fprintf(stderr, "error writing dac curve to port\n");
+								exit(0);
+						}
+						while (1) // //wait for 0.25 s. since the sample rate of Ekho recorde is 200/s and each recorded curve has 50 points
+						{
+							end_curve = getRealTime( ); // get current time in second
+							curve_elapsed = end_curve - start_curve;
+								 if (curve_elapsed > 0.25)
+								 {
+									 break;
+								 }
+						 }
+						 end = getRealTime( ); // get current time in second
+						 elapsed = end - start;
+						 if(elapsed > l_emulation_time)
+						 {  	//printf("elapsedNano: %f\t timestampNano of the current curve :%f   ,start : %f   end: %f \n",elapsedNano ,timestampNano, start, end);
+									break;
+						 }
+				}// end emulating the low energy trace
+		}//if(l_emulation_time !=0.0)
+		// start emulating the high energy trace
+		if (h_emulation_time !=0.0)
+		{
+				start = getRealTime( );
+				while (1)
+				{
+						start_curve = getRealTime( );
+						// Send curve to teensy
+						n = write(port, h_dacvalues, PointsPerCurve * 2);
+						printf("sent=%d\n", n);
+						if (n < PointsPerCurve * 2)
+						{
+							fprintf(stderr, "error writing dac curve to port\n");
+							exit(0);
+						}
 
+						while (1) // wait for 0.25 s. since the sample rate of Ekho recorde is 200/s and each recorded curve has 50 points
+						{
+						end_curve = getRealTime( );
+						 curve_elapsed = end_curve - start_curve;
+								 if (curve_elapsed > 0.25)
+								 {
+									 break;
+								 }
+						 }
+
+
+						 end = getRealTime( ); // get current time in second
+						 elapsed = end - start;
+						 if(elapsed > h_emulation_time)
+						 {
+								break;
+						 }
+
+
+				}// end emulating the high energy trace
+			}//  if (h_emulation_time !=0.0)
+
+
+			if (ZeroIV_emulation_time !=0.0)
+			{
+					start = getRealTime( );
+					n = write(port, zeroCurve, PointsPerCurve * 2);
+					if (n < PointsPerCurve * 2)
+					{
+						fprintf(stderr, "error writing dac curve to port\n");
+						exit(0);
+					}
+					printf("sent Zero curve\n");
+
+					while (1)
+					{
+					end= getRealTime( );
+					elapsed = end - start;
+					if(elapsed > ZeroIV_emulation_time)
+							 {
+								 break;
+							 }
+					 }
+				}//end if (ZeroIV_emulation_time !=0.0)
+
+end_emulation = getRealTime( ); // get current time in second
+elapsed = end_emulation  - start_emulation ;
+
+
+if(elapsed > required_emulation_length)
+{  	printf("End emulation for %f seconds \n", required_emulation_length);
+	 break;
+}
+
+
+}// end emulating for the required time
+
+
+
+
+///////////////////////////////////////////////////////////
 
 		//Right after we are done send all curves , send the zero curve surface to teensy
 			n = write(port, zeroCurve, PointsPerCurve * 2);
@@ -346,12 +464,6 @@ int main(int argc, char **argv)
 	}
 /////////////////
 
-void emulate_LowIV(){
-
-
-
-
-}
 
 
 /////////////////

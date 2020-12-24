@@ -1,7 +1,7 @@
-IV_PATH = /Users/arwaalsubhi/Slush_Cap_Buffet/experimentData/IV_Curves
-RESULT_PATH = /Users/arwaalsubhi/Slush_Cap_Buffet/experimentData/Results
-LOG_PATH = /Users/arwaalsubhi/Slush_Cap_Buffet/code/loggingDataUsingMSP430FR5994/PC_logging
-EMULATE_PATH = /Users/arwaalsubhi/Slush_Cap_Buffet/experimentData/custom_Ekho_Emulator_revE
+IV_PATH = /Users/arwaalsubhi/SlushCap/experimentData/IV_Curves
+RESULT_PATH = /Users/arwaalsubhi/SlushCap/experimentData/Results/slushCapBest/t3
+LOG_PATH = /Users/arwaalsubhi/SlushCap/code/loggingDataUsingMSP430FR5994/PC_logging
+EMULATE_PATH = /Users/arwaalsubhi/SlushCap/code/customEmulation/custom_Ekho_Emulator_revE
 EMULATOR = /dev/cu.usbmodem4704141
 LOGGER = /dev/cu.usbmodem1413
 

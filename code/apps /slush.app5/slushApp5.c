@@ -41,7 +41,7 @@ int main(void)
     uint16_t ADCvalue=0;
     uint16_t TimeADC=0,EstimatedTime_ins = 0;
     int32_t temp= 0;
-    uint8_t DeviceID = 77; //77 = smallCap , 88 = slushCap ,99 = largeCap
+    uint8_t DeviceID = 88; //77 = smallCap , 88 = slushCap ,99 = largeCap
     uint8_t newReading =0;
 
     WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
@@ -167,7 +167,7 @@ int main(void)
             //loading FRAM contents to TXbuffer
             for (i=0; i<FRAM_BUFFER_SIZE; i++)
             {
-             TX_buffer[i+4] = FRAMBuffer1[i+1];
+             TX_buffer[i+4] = FRAMBuffer1[i];
             }
 
             //__delay_cycles(20000); // wait 3ms to avoid collision with other node
