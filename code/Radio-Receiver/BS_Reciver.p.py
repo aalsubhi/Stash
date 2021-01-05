@@ -6,7 +6,7 @@ ser = serial.Serial(serialPort,9600)
 print("Waiting for data... \n")
 file_time = datetime.now().strftime("%Y-%m-%d_%I-%M-%S_%p")
 #datafileName= "/Users/arwaalsubhi/Slush_Cap_Buffet/code/Radio-Receiver/Controlled_study_data/App5"+file_time+".txt"
-datafileName= "/Users/arwaalsubhi/Slush_Cap_Buffet/experimentData/Results/BS_3minWalkingOutDoor_5PM_App5_t1.txt"
+datafileName= "/Users/arwaalsubhi/SlushCap/experimentData/Results/BS_3minWalkingInDoor_withSunlight_t1.txt"
 while True:
 	line =ser.readline().decode("utf-8").rstrip('\n')
 	print(line)

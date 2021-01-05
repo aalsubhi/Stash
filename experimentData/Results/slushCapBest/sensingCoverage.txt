@@ -1,0 +1,1 @@
+Trial1: large covers 43.25% , small covers 32.41% , slush covers 54.75%

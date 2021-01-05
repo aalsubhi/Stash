@@ -63,16 +63,22 @@ void init_serial(int argc, char **argv) {
 
 
 void idle_impl()
-{
+
+{       char timebuffer[255];
+        time_t rawtime= time(NULL);
+        struct tm *timeinfo;
+        time (&rawtime);
+        timeinfo = localtime (&rawtime);
+        strftime (timebuffer,255,"%Y-%m-%d_%I-%M-%S_%p",timeinfo);
 		logData_outf = fopen(output_file_name, "a");
-		fprintf(logData_outf, "0.0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0\n");
+		fprintf(logData_outf, "%s,0.0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0\n",timebuffer);
 		fclose(logData_outf);
 		int n;
 		double timestamp = 0.0,timestamp_ms ;
 		double elapsed = 0.0 , elapsed_ms, start, end;
 		unsigned long timeStampeMillis, timeStampeMicros;
     start = getRealTime( );
-		//printf("starting time : %lf\n ",start);
+		
    	while (1)
 		{
 
@@ -91,8 +97,7 @@ void idle_impl()
 			//unsigned int check = ((buf[7] << 8) + buf[6]);
 			if (buf[1] == 0xFF) {
 				end = getRealTime( );
-				// time_t t = time(NULL);
-				// struct tm tm = *localtime(&t);
+				
 
 
 
@@ -104,13 +109,16 @@ void idle_impl()
 		 	//timeStampeMicros = (buf[8] << 24) | (buf[7] << 16) |(buf[6] << 8) | buf[5];
 
 
-
+      timeinfo = localtime (&rawtime);
+      strftime (timebuffer,255,"%Y-%m-%d_%I-%M-%S_%p",timeinfo);
+             
       timestamp_ms  = timestamp * 1000;
 		  //printf("%d-%d-%d %d:%d:%d, ", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
+     
 			printf("%lf, ",timestamp_ms);
 
 			//Pipe data to the file
-     	fprintf(logData_outf, "%lf ,",timestamp_ms);
+     	fprintf(logData_outf, "%s ,%lf ,",timeinfo,timestamp_ms);
 			//fprintf(logData_outf,"%d-%d-%d %d:%d:%d , ", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
 
       for (int i =0; i<8 ; i++)
@@ -146,8 +154,9 @@ void idle_impl()
 
 }// end idle_impl
 
-int main ( int argc, char** argv )   // Create Main Function For Bringing It All Together
+int main (int argc, char** argv)   //   Create Main Function For Bringing It All Together
 {
+  
 
 	if (argc < 3) {
 		fprintf(stderr, "This program logs data \n");
@@ -169,9 +178,8 @@ int main ( int argc, char** argv )   // Create Main Function For Bringing It All
 	printf("Saving to %s...\n", output_file_name);
 
 	init_serial(argc, argv);
-//  printf("starting\n");
- //logData_outf = fopen(output_file_name, "a");
- // fprintf(logData_outf,"Received_TimeStamp_in_s,Teesnsy_TimeStamp_in_ms,Received_TimeStamp_in_Date_Format,VCC,Sensor_INT,Radio_INT,Sensor_gate,Radio_gate,None,None,None\n");
+
+ 
 	idle_impl();
 	close(port);
 
