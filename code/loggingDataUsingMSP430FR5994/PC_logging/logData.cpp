@@ -71,14 +71,14 @@ void idle_impl()
         timeinfo = localtime (&rawtime);
         strftime (timebuffer,255,"%Y-%m-%d_%I-%M-%S_%p",timeinfo);
 		logData_outf = fopen(output_file_name, "a");
-		fprintf(logData_outf, "%s,0.0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0\n",timebuffer);
+		fprintf(logData_outf, "%s, 0.0 ,0 ,0 ,0 ,0 ,0 ,0 ,0 ,0\n",timebuffer);
 		fclose(logData_outf);
 		int n;
 		double timestamp = 0.0,timestamp_ms ;
 		double elapsed = 0.0 , elapsed_ms, start, end;
 		unsigned long timeStampeMillis, timeStampeMicros;
     start = getRealTime( );
-		
+
    	while (1)
 		{
 
@@ -97,7 +97,7 @@ void idle_impl()
 			//unsigned int check = ((buf[7] << 8) + buf[6]);
 			if (buf[1] == 0xFF) {
 				end = getRealTime( );
-				
+
 
 
 
@@ -107,18 +107,19 @@ void idle_impl()
        //Vcc_ADC = (((buf[1]) << 8) + buf[0]);
 			  // timeStampeMillis =  (buf[4] << 24) | (buf[3] << 16) |(buf[2] << 8) | buf[1];
 		 	//timeStampeMicros = (buf[8] << 24) | (buf[7] << 16) |(buf[6] << 8) | buf[5];
-
-
+			time_t rawtime= time(NULL);
+			struct tm *timeinfo;
+			time (&rawtime);
       timeinfo = localtime (&rawtime);
       strftime (timebuffer,255,"%Y-%m-%d_%I-%M-%S_%p",timeinfo);
-             
+
       timestamp_ms  = timestamp * 1000;
 		  //printf("%d-%d-%d %d:%d:%d, ", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
-     
-			printf("%lf, ",timestamp_ms);
+
+			printf("%s, %lf, ",timebuffer,timestamp_ms);
 
 			//Pipe data to the file
-     	fprintf(logData_outf, "%s ,%lf ,",timeinfo,timestamp_ms);
+     	fprintf(logData_outf, "%s, %lf, ",timebuffer,timestamp_ms);
 			//fprintf(logData_outf,"%d-%d-%d %d:%d:%d , ", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec);
 
       for (int i =0; i<8 ; i++)
@@ -156,7 +157,7 @@ void idle_impl()
 
 int main (int argc, char** argv)   //   Create Main Function For Bringing It All Together
 {
-  
+
 
 	if (argc < 3) {
 		fprintf(stderr, "This program logs data \n");
@@ -179,7 +180,7 @@ int main (int argc, char** argv)   //   Create Main Function For Bringing It All
 
 	init_serial(argc, argv);
 
- 
+
 	idle_impl();
 	close(port);
 
