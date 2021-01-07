@@ -54,9 +54,9 @@ with open(SlushCap_Data_file) as _file:
     SlushCap_Data = list(csv_reader)
 
 
-SmallCap_EmulationStatTime = datetime.strptime(SmallCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p ")
-LargeCap_EmulationStatTime = datetime.strptime(LargeCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p ")
-SlushCap_EmulationStatTime = datetime.strptime(SlushCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p ")
+SmallCap_EmulationStatTime = datetime.strptime(SmallCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p")
+LargeCap_EmulationStatTime = datetime.strptime(LargeCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p")
+SlushCap_EmulationStatTime = datetime.strptime(SlushCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p")
 
 print(SmallCap_EmulationStatTime)
 print(LargeCap_EmulationStatTime)

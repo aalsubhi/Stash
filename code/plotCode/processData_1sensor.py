@@ -15,9 +15,15 @@ inputfile3 = path+'/'+argumentList[2]
 outputfile1 = path+'/'+"MCUs.csv"
 outputfile2 =path+'/'+"Sensors.csv"
 outputfile3 = path+'/'+"Radios.csv"
+outputfile4 = path+'/'+"LargeCap.csv"
+outputfile5 =path+'/'+"SlushCap.csv"
+outputfile6 = path+'/'+"SmallCap.csv"
 MCUs=[]
 Sensors=[]
 Radios=[]
+LargeCap=[]
+SlushCap =[]
+SmallCap=[]
 
 
 with open(inputfile1) as _file1:
@@ -94,17 +100,23 @@ SmallCap_Radio_startFlag = 0
 MCUs.append(['Part','startTime','endTime'])
 Sensors.append(['Part','startTime','endTime'])
 Radios.append(['Part','startTime','endTime'])
+
+LargeCap.append(['Part','startTime','endTime'])
+SlushCap.append(['Part','startTime','endTime'])
+SmallCap.append(['Part','startTime','endTime'])
+
 for i in range(len(Large_Cap_Data)):
         #find start and end time for MCU to calculate total avaliablity time
         if int(Large_Cap_Data[i][2])== 1 and LargeCap_MCU_startFlag == 0:
                 LargeCap_MCU_startTime = float(Large_Cap_Data[i][1])
-                LargeCap_MCU_startFlag =1
+                LargeCap_MCU_startFlag = 1
         if int(Large_Cap_Data[i][2])== 0 and i !=0 and LargeCap_MCU_startFlag == 1 :
                 LargeCap_MCU_endTime = float(Large_Cap_Data[i][1])
                 LargeCap_MCU_startFlag=0
         if (LargeCap_MCU_endTime and LargeCap_MCU_startTime) and LargeCap_MCU_startFlag==0 and LargeCap_MCU_startTime != LargeCap_MCU_endTime:
             #print ("start time %f"%(LargeCap_MCU_startTime)+"end time %f"%(LargeCap_MCU_endTime))
             MCUs.append(['LargeCap',LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
+            LargeCap.append(['MCU',LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
             LargeCap_MCU_total_avaliable_time += LargeCap_MCU_endTime - LargeCap_MCU_startTime
             LargeCap_MCU_endTime =0
             LargeCap_MCU_startTime =0
@@ -119,6 +131,7 @@ for i in range(len(Large_Cap_Data)):
         if (LargeCap_Sensor_endTime and LargeCap_Sensor_startTime) and LargeCap_Sensor_startFlag==0 and LargeCap_Sensor_startTime != LargeCap_Sensor_endTime:
             #print ("start time %f"%(LargeCap_Sensor_startTime)+"end time %f"%(LargeCap_Sensor_endTime))
             Sensors.append(['LargeCap',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
+            LargeCap.append(['Sensor',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
             LargeCap_Sensor_total_avaliable_time += LargeCap_Sensor_endTime - LargeCap_Sensor_startTime
             LargeCap_Sensor_endTime =0
             LargeCap_Sensor_startTime =0
@@ -133,6 +146,7 @@ for i in range(len(Large_Cap_Data)):
         if (LargeCap_Radio_endTime and LargeCap_Radio_startTime) and LargeCap_Radio_startFlag==0 and LargeCap_Radio_startTime != LargeCap_Radio_endTime:
             #print ("start time %f"%(LargeCap_Radio_startTime)+"end time %f"%(LargeCap_Radio_endTime))
             Radios.append(['LargeCap',LargeCap_Radio_startTime*0.001, LargeCap_Radio_endTime*0.001])
+            LargeCap.append(['Radio',LargeCap_Radio_startTime*0.001, LargeCap_Radio_endTime*0.001])
             LargeCap_Radio_total_avaliable_time += LargeCap_Radio_endTime - LargeCap_Radio_startTime
             LargeCap_Radio_endTime =0
             LargeCap_Radio_startTime =0
@@ -160,6 +174,7 @@ for i in range(len(Slush_Cap_Data)):
         if (SlushCap_MCU_endTime and SlushCap_MCU_startTime)and SlushCap_MCU_startFlag==0 and SlushCap_MCU_startTime != SlushCap_MCU_endTime:
             #print ("start time %f"%(SlushCap_MCU_startTime)+"end time %f"%(SlushCap_MCU_endTime))
             MCUs.append(['SlushCap',SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
+            SlushCap.append(['MCU',SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
             SlushCap_MCU_total_avaliable_time += SlushCap_MCU_endTime - SlushCap_MCU_startTime
             SlushCap_MCU_endTime =0
             SlushCap_MCU_startTime =0
@@ -174,6 +189,7 @@ for i in range(len(Slush_Cap_Data)):
         if (SlushCap_Sensor_endTime and SlushCap_Sensor_startTime)and SlushCap_Sensor_startFlag==0 and SlushCap_Sensor_startTime != SlushCap_Sensor_endTime:
             #print ("start time %f"%(SlushCap_Sensor_startTime)+"end time %f"%(SlushCap_Sensor_endTime))
             Sensors.append(['SlushCap',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
+            SlushCap.append(['Sensor',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
             SlushCap_Sensor_total_avaliable_time += SlushCap_Sensor_endTime - SlushCap_Sensor_startTime
             SlushCap_Sensor_endTime = 0
             SlushCap_Sensor_startTime = 0
@@ -188,6 +204,7 @@ for i in range(len(Slush_Cap_Data)):
         if (SlushCap_Radio_endTime and SlushCap_Radio_startTime) and SlushCap_Radio_startFlag==0 and SlushCap_Radio_startTime != SlushCap_Radio_endTime:
             #print ("start time %f"%(SlushCap_Radio_startTime)+"end time %f"%(SlushCap_Radio_endTime))
             Radios.append(['SlushCap',SlushCap_Radio_startTime*0.001, SlushCap_Radio_endTime*0.001])
+            SlushCap.append(['Radio',SlushCap_Radio_startTime*0.001, SlushCap_Radio_endTime*0.001])
             SlushCap_Radio_total_avaliable_time += SlushCap_Radio_endTime - SlushCap_Radio_startTime
             SlushCap_Radio_endTime = 0
             SlushCap_Radio_startTime = 0
@@ -213,6 +230,7 @@ for i in range(len(Small_Cap_Data)):
         if (SmallCap_MCU_endTime and SmallCap_MCU_startTime)and SmallCap_MCU_startFlag==0 and SmallCap_MCU_startTime != SmallCap_MCU_endTime:
             #print ("start time %f"%(SmallCap_MCU_startTime)+"end time %f"%(SmallCap_MCU_endTime))
             MCUs.append(['SmallCap',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
+            SmallCap.append(['MCU',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
             SmallCap_MCU_total_avaliable_time += SmallCap_MCU_endTime - SmallCap_MCU_startTime
             SmallCap_MCU_endTime =0
             SmallCap_MCU_startTime =0
@@ -227,6 +245,7 @@ for i in range(len(Small_Cap_Data)):
         if (SmallCap_Sensor_endTime and SmallCap_Sensor_startTime)and SmallCap_Sensor_startFlag==0 and SmallCap_Sensor_startTime != SmallCap_Sensor_endTime:
             #print ("start time %f"%(SmallCap_Sensor_startTime)+"end time %f"%(SmallCap_Sensor_endTime))
             Sensors.append(['SmallCap',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
+            SmallCap.append(['Sensor',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
             SmallCap_Sensor_total_avaliable_time += SmallCap_Sensor_endTime - SmallCap_Sensor_startTime
             SmallCap_Sensor_endTime =0
             SmallCap_Sensor_startTime =0
@@ -243,6 +262,7 @@ for i in range(len(Small_Cap_Data)):
         if (SmallCap_Radio_endTime and SmallCap_Radio_startTime) and SmallCap_Radio_startFlag==0 and SmallCap_Radio_startTime != SmallCap_Radio_endTime:
             #print ("start time %f"%(SmallCap_Radio_startTime)+"end time %f"%(SmallCap_Radio_endTime))
             Radios.append(['SmallCap',(SmallCap_Radio_startTime*0.001),(SmallCap_Radio_endTime*0.001)])
+            SmallCap.append(['Radio',(SmallCap_Radio_startTime*0.001),(SmallCap_Radio_endTime*0.001)])
             SmallCap_Radio_total_avaliable_time += SmallCap_Radio_endTime - SmallCap_Radio_startTime
             SmallCap_Radio_endTime =0
             SmallCap_Radio_startTime =0
@@ -279,3 +299,24 @@ with open(outputfile3, 'w') as File3:
 	writer.writerows(Radios)
 
 File3.close()
+
+
+
+with open(outputfile4, 'w') as File4:
+    writer = csv.writer(File4)
+    writer.writerows(LargeCap)
+
+File4.close()
+
+
+with open(outputfile5, 'w') as File5:
+    writer = csv.writer(File5)
+    writer.writerows(SlushCap)
+
+File5.close()
+
+with open(outputfile6, 'w') as File6:
+    writer = csv.writer(File6)
+    writer.writerows(SmallCap)
+
+File6.close()

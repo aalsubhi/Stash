@@ -14,7 +14,7 @@ path <- file.path(paste(normalizePath(dirname(args[1])),"/", sep = ""))
 
 
 MaxTime <- max(max(LargeCap_data$endTime),max(SlushCap_data$endTime), max(SmallCap_data$endTime))
-adjustaxis<- 1000 - MaxTime
+adjustaxis<- 1300 - MaxTime
 xMax<- MaxTime + adjustaxis
 p1 <- ggplot(LargeCap_data , aes(color=Part))+geom_segment( aes(x= startTime, xend= endTime , y= Part, yend= Part ), size =4)+ scale_x_continuous(expand = c(0, 0),n.breaks =11, limits=c(0,xMax))+theme(legend.position = "none",
 plot.margin = margin(0.1, 1, 0.1, 0.5, "cm"),
