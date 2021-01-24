@@ -34,6 +34,13 @@ Note: with current threshold I was able to send 24 bytes without corruption usin
 5- slush_cap: the threshold should be above all peripherals. In this project, it is 3.8 (using 10K for slowing down the charge)
 6- over-voltage protection threshold is above 3.8 (arround 4-4.2V)
 
+
+6- Accelerameter: 
+
+charge at at 2.9v (actual 3.1): R1= 100M  , R2= 4.7M , threshold = 130 mv
+fire interrupt at 3.2 :R1=100M , R2=4.42M , threshold = 131 mv
+cap = 10uf
+
 temp cap 10uf
  accel cap = 2.2uf
  radio cap = 100uf

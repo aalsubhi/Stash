@@ -5,28 +5,13 @@ serialPort = '/dev/cu.usbmodem143103'
 ser = serial.Serial(serialPort,9600)
 print("Waiting for data... \n")
 file_time = datetime.now().strftime("%Y-%m-%d_%I-%M-%S_%p")
-#datafileName= "/Users/arwaalsubhi/Slush_Cap_Buffet/code/Radio-Receiver/Controlled_study_data/App5"+file_time+".txt"
-datafileName= "/Users/arwaalsubhi/SlushCap/experimentData/Results/BS_3minWalkingInDoor_withSunlight_t1.txt"
+datafileName= "/Users/arwaalsubhi/SlushCap/experimentData/Results/IndoorActivity/BS_20mins_walking_setting_indoor_vScalingdUp0.6_IScallingUp1.2.txt"
 while True:
-	line =ser.readline().decode("utf-8").rstrip('\n')
-	print(line)
-	f= open(datafileName,"a+")
-	if line == '77':
-		timeStamp = datetime.now().strftime("%Y-%m-%d_%I-%M-%S.%f_%p")+","
-		f.write(timeStamp)
-		f.write("SmallCap,")
-	elif line == '88':
-		timeStamp = datetime.now().strftime("%Y-%m-%d_%I-%M-%S.%f_%p")+","
-		f.write(timeStamp)
-		f.write("SlushCap,")
-	elif line == '99':
-		timeStamp = datetime.now().strftime("%Y-%m-%d_%I-%M-%S.%f_%p")+","
-		f.write(timeStamp)
-		f.write("LargeCap,")
-	elif (line != "E"):#that's mean End of packet- E is sent through uart in the reciver C code
-		f.write(line)
-		f.write(",")
-	elif (line == "E"):
-		f.write("\n")
-
-	f.close()
+	line =ser.readline().decode("utf-8").rstrip(',')
+	if(line):
+                f= open(datafileName,"a+")
+                timeStamp = datetime.now().strftime("%Y-%m-%d_%I-%M-%S.%f_%p")+","
+                f.write(timeStamp)
+                f.write(line)
+                print(line)
+                f.close()

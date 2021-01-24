@@ -53,7 +53,15 @@ int main()
 				//printStr("Packet Received");
 
 				 led_toggle();
-				 printNum(RX_buffer[0]); // device ID
+                if(RX_buffer[0]== 77){
+                    printStr("SmallCap");
+                }
+                if(RX_buffer[0]== 88){
+                    printStr("SlushCap");
+                }
+                if(RX_buffer[0]== 99){
+                    printStr("LargeCap");
+                }
 				 printNum(RX_buffer[1]); //Numer of samples in the packets
          GT_counter = (((uint16_t) RX_buffer[2]) & 0xff) | (((uint16_t)RX_buffer[3]) << 8);
 				 printNum(GT_counter);
@@ -65,7 +73,7 @@ int main()
 						printNum(reading);
 
 				  }
-			   printStr("E");
+                printNewline();
       }
 
       RxOn();

@@ -1,0 +1,120 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{00}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{{\tt DOI:}\penalty0{#1}\ }
+  \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       #1{#1}          \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[\protect\citeauthoryear{Colin, Ruppel, and Lucia}{Colin
+  et~al\mbox{.}}{2018}]%
+        {colin2018reconfigurable}
+\bibfield{author}{\bibinfo{person}{Alexei Colin}, \bibinfo{person}{Emily
+  Ruppel}, {and} \bibinfo{person}{Brandon Lucia}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{A reconfigurable energy storage architecture for
+  energy-harvesting devices}. In \bibinfo{booktitle}{{\em Proceedings of the
+  Twenty-Third International Conference on Architectural Support for
+  Programming Languages and Operating Systems}}. \bibinfo{pages}{767--781}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Electronics}{Electronics}{2020}]%
+        {solarcell}
+\bibfield{author}{\bibinfo{person}{Digi-Key Electronics}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{AM-5610CAR: AMORPHOUS SOLAR CELL 16.8MW 5.1V}.
+\newblock   (\bibinfo{year}{2020}).
+\newblock
+\showURL{%
+Retrieved January 1, 2021 from
+  \url{https://www.digikey.com/product-detail/en/panasonic-bsg/AM-5610CAR/869-1009-ND/2165194}}
+
+
+\bibitem[\protect\citeauthoryear{Hester, Scott, and Sorber}{Hester
+  et~al\mbox{.}}{2014}]%
+        {ekho-sensys}
+\bibfield{author}{\bibinfo{person}{J. Hester}, \bibinfo{person}{T. Scott},
+  {and} \bibinfo{person}{J. Sorber}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{{E}kho: {R}ealistic and {R}epeatable
+  {E}xperimentation for {T}iny {E}nergy-{H}arvesting {S}ensors}. In
+  \bibinfo{booktitle}{{\em Proc. 12th ACM Conf. Embedded Network Sensor Systems
+  (SenSys'14)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{Memphis, TN, USA},
+  \bibinfo{pages}{1--15}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Hester, Sitanayah, and Sorber}{Hester
+  et~al\mbox{.}}{2015}]%
+        {jhester:ufop:sensys}
+\bibfield{author}{\bibinfo{person}{Josiah Hester}, \bibinfo{person}{Lanny
+  Sitanayah}, {and} \bibinfo{person}{Jacob Sorber}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Tragedy of the Coulombs: Federating Energy Storage
+  for Tiny, Intermittently-Powered Sensors}. In \bibinfo{booktitle}{{\em
+  Proceedings of the 13th ACM Conference on Embedded Networked Sensor Systems}}
+  {\em (\bibinfo{series}{SenSys '15})}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{5--16}.
+\newblock
+\showISBNx{978-1-4503-3631-4}
+\showDOI{%
+\url{https://doi.org/10.1145/2809695.2809707}}
+
+
+\bibitem[\protect\citeauthoryear{Hester and Sorber}{Hester and Sorber}{2017}]%
+        {hester2017flicker}
+\bibfield{author}{\bibinfo{person}{Josiah Hester} {and} \bibinfo{person}{Jacob
+  Sorber}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Flicker: Rapid prototyping for the batteryless
+  internet-of-things}. In \bibinfo{booktitle}{{\em Proceedings of the 15th ACM
+  Conference on Embedded Network Sensor Systems}}. \bibinfo{pages}{1--13}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Hester, Tobias, Rahmati, Sitanayah, Holcomb,
+  Fu, Burleson, and Sorber}{Hester et~al\mbox{.}}{2016}]%
+        {hester2016persistent}
+\bibfield{author}{\bibinfo{person}{Josiah Hester}, \bibinfo{person}{Nicole
+  Tobias}, \bibinfo{person}{Amir Rahmati}, \bibinfo{person}{Lanny Sitanayah},
+  \bibinfo{person}{Daniel Holcomb}, \bibinfo{person}{Kevin Fu},
+  \bibinfo{person}{Wayne~P Burleson}, {and} \bibinfo{person}{Jacob Sorber}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Persistent Clocks for Batteryless Sensing Devices}.
+\newblock \bibinfo{journal}{{\em ACM Transactions on Embedded Computing Systems
+  (TECS)\/}} \bibinfo{volume}{15}, \bibinfo{number}{4} (\bibinfo{year}{2016}).
+\newblock
+
+
+\end{thebibliography}

@@ -74,10 +74,15 @@ void printStr(const char *tx_data)
     i++;                                   // Increment variable for array address
   }
 	while ((UCA0STATW & UCBUSY));            // Wait if line TX/RX module is busy with data
-	UCA0TXBUF = '\n';
+	UCA0TXBUF = ',';
 }
 
-
+void printNewline()
+{
+    while ((UCA0STATW & UCBUSY));            // Wait if line TX/RX module is busy with data
+    UCA0TXBUF = '\n';
+    
+}
 /****************************************************************
 *FUNCTION NAME: printNum()
 *FUNCTION     : Allows user to print number of any type to screen
@@ -96,5 +101,5 @@ void printNum(unsigned long num)
     i++;                                          // Increment variable for array address
   }
 	while ((UCA0STATW & UCBUSY));                   // Wait if line TX/RX module is busy with data
-	UCA0TXBUF = '\n';
+	UCA0TXBUF = ',';
 }
