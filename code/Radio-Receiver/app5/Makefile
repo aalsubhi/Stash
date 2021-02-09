@@ -8,7 +8,7 @@ DDEVICE_ID = 1
 DEVICE  = msp430fr5994
 CC      = $(MSPGCCDIR)/bin/msp430-elf-g++
 GDB     = $(MSPGCCDIR)/bin/msp430-elf-gdb
-
+PINS_INC_FILE = ../
 CSTD_FLAGS = -std=c++11 -funsigned-char
 DEBUG_FLAGS = -g -g3 -ggdb -gdwarf-2
 ERROR_FLAGS = -Wall -Wextra -Wshadow -Wfatal-errors
@@ -16,7 +16,7 @@ NO_ERROR_FLAGS = -Wno-unused-parameter -Wno-unknown-pragmas -Wno-unused-variable
 MSP430_FLAGS = -mmcu=$(DEVICE) -mhwmult=f5series
 REDUCE_SIZE_FLAGS = -O0
 
-CXXFLAGS = -I $(SUPPORT_FILE_DIRECTORY) $(CSTD_FLAGS) $(DEBUG_FLAGS) $(ERROR_FLAGS) $(NO_ERROR_FLAGS) $(MSP430_FLAGS) $(REDUCE_SIZE_FLAGS)
+CXXFLAGS = -I $(SUPPORT_FILE_DIRECTORY) -I $(PINS_INC_FILE) $(CSTD_FLAGS) $(DEBUG_FLAGS) $(ERROR_FLAGS) $(NO_ERROR_FLAGS) $(MSP430_FLAGS) $(REDUCE_SIZE_FLAGS)
 LFLAGS = -L $(SUPPORT_FILE_DIRECTORY)
 
 RADIOLIBDIR = ../../radio_lib

@@ -1,7 +1,7 @@
 #include <msp430fr5994.h>
 #include "../UART/serialmonitor.h"
 #include "../../radio_lib/cc1101.h"
-#define sizetx 18
+#define sizetx 12
 
 
 uint8_t RX_buffer[sizetx]={0};
@@ -69,7 +69,7 @@ int main()
 					{
             timeStamp = (uint8_t) RX_buffer[i];
             reading = (((uint16_t) RX_buffer[i+1]) & 0xff) | (((uint16_t)RX_buffer[i+2]) << 8);
-                        
+             
             printNum(timeStamp);
             printNum(reading);
 

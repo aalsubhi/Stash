@@ -15,8 +15,8 @@ ERROR_FLAGS = -Wall -Wextra -Wshadow -Wfatal-errors
 NO_ERROR_FLAGS = -Wno-unused-parameter -Wno-unknown-pragmas -Wno-unused-variable -Wno-type-limits -Wno-comment
 MSP430_FLAGS = -mmcu=$(DEVICE) -mhwmult=f5series
 REDUCE_SIZE_FLAGS = -O0
-
-CXXFLAGS = -I $(SUPPORT_FILE_DIRECTORY) $(CSTD_FLAGS) $(DEBUG_FLAGS) $(ERROR_FLAGS) $(NO_ERROR_FLAGS) $(MSP430_FLAGS) $(REDUCE_SIZE_FLAGS)
+PINS_INC_FILE = ../
+CXXFLAGS = -I $(SUPPORT_FILE_DIRECTORY) -I $(PINS_INC_FILE) $(CSTD_FLAGS) $(DEBUG_FLAGS) $(ERROR_FLAGS) $(NO_ERROR_FLAGS) $(MSP430_FLAGS) $(REDUCE_SIZE_FLAGS)
 LFLAGS = -L $(SUPPORT_FILE_DIRECTORY)
 
 RADIOLIBDIR = ../../radio_lib

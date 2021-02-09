@@ -175,7 +175,7 @@ void Reset (void)
 void Init(void)
 {
 	SpiInit();										//spi initialization
-//	GDO_Set();										//GDO set
+	GDO_Set();										//GDO set
 	Reset();										//CC1101 reset
 	RegConfigSettings();							//CC1101 register config
 	SpiWriteBurstReg(CC1101_PATABLE,PaTabel,8);		//CC1101 PATABLE config
