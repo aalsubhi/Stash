@@ -117,24 +117,26 @@ for i in range(len(Large_Cap_Data)):
             #print ("start time %f"%(LargeCap_MCU_startTime)+"end time %f"%(LargeCap_MCU_endTime))
             MCUs.append(['LargeCap',LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
             LargeCap.append(['MCU',LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
+            #####ACCEL App#######
+            LargeCap.append(['Sensor',LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
             LargeCap_MCU_total_avaliable_time += LargeCap_MCU_endTime - LargeCap_MCU_startTime
             LargeCap_MCU_endTime =0
             LargeCap_MCU_startTime =0
 
         #find start and end time for Sensor to calculate total avaliablity time
-        if int(Large_Cap_Data[i][3])== 1 and LargeCap_Sensor_startFlag == 0:
-                LargeCap_Sensor_startTime = float(Large_Cap_Data[i][1])
-                LargeCap_Sensor_startFlag =1
-        if int(Large_Cap_Data[i][3])== 0 and i !=0 and LargeCap_Sensor_startFlag == 1 :
-                LargeCap_Sensor_endTime = float(Large_Cap_Data[i][1])
-                LargeCap_Sensor_startFlag=0
-        if (LargeCap_Sensor_endTime and LargeCap_Sensor_startTime) and LargeCap_Sensor_startFlag==0 and LargeCap_Sensor_startTime != LargeCap_Sensor_endTime:
-            #print ("start time %f"%(LargeCap_Sensor_startTime)+"end time %f"%(LargeCap_Sensor_endTime))
-            Sensors.append(['LargeCap',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
-            LargeCap.append(['Sensor',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
-            LargeCap_Sensor_total_avaliable_time += LargeCap_Sensor_endTime - LargeCap_Sensor_startTime
-            LargeCap_Sensor_endTime =0
-            LargeCap_Sensor_startTime =0
+#        if int(Large_Cap_Data[i][3])== 1 and LargeCap_Sensor_startFlag == 0:
+#                LargeCap_Sensor_startTime = float(Large_Cap_Data[i][1])
+#                LargeCap_Sensor_startFlag =1
+#        if int(Large_Cap_Data[i][3])== 0 and i !=0 and LargeCap_Sensor_startFlag == 1 :
+#                LargeCap_Sensor_endTime = float(Large_Cap_Data[i][1])
+#                LargeCap_Sensor_startFlag=0
+#        if (LargeCap_Sensor_endTime and LargeCap_Sensor_startTime) and LargeCap_Sensor_startFlag==0 and LargeCap_Sensor_startTime != LargeCap_Sensor_endTime:
+#            #print ("start time %f"%(LargeCap_Sensor_startTime)+"end time %f"%(LargeCap_Sensor_endTime))
+#            Sensors.append(['LargeCap',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
+#            LargeCap.append(['Sensor',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
+#            LargeCap_Sensor_total_avaliable_time += LargeCap_Sensor_endTime - LargeCap_Sensor_startTime
+#            LargeCap_Sensor_endTime =0
+#            LargeCap_Sensor_startTime =0
 
         #find start and end time for Radio to calculate total avaliablity time
         if int(Large_Cap_Data[i][4])== 1 and LargeCap_Radio_startFlag == 0:
@@ -175,24 +177,27 @@ for i in range(len(Slush_Cap_Data)):
             #print ("start time %f"%(SlushCap_MCU_startTime)+"end time %f"%(SlushCap_MCU_endTime))
             MCUs.append(['SlushCap',SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
             SlushCap.append(['MCU',SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
+            ##########ACCEL App ###############
+            SlushCap.append(['Sensor',SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
+            ######################################
             SlushCap_MCU_total_avaliable_time += SlushCap_MCU_endTime - SlushCap_MCU_startTime
             SlushCap_MCU_endTime =0
             SlushCap_MCU_startTime =0
 
         #find start and end time for Sensor to calculate total avaliablity time
-        if int(Slush_Cap_Data[i][3])== 1 and SlushCap_Sensor_startFlag == 0:
-                SlushCap_Sensor_startTime = float(Slush_Cap_Data[i][1])
-                SlushCap_Sensor_startFlag =1
-        if int(Slush_Cap_Data[i][3])== 0 and i !=0 and SlushCap_Sensor_startFlag == 1 :
-                SlushCap_Sensor_endTime = float(Slush_Cap_Data[i][1])
-                SlushCap_Sensor_startFlag=0
-        if (SlushCap_Sensor_endTime and SlushCap_Sensor_startTime)and SlushCap_Sensor_startFlag==0 and SlushCap_Sensor_startTime != SlushCap_Sensor_endTime:
-            #print ("start time %f"%(SlushCap_Sensor_startTime)+"end time %f"%(SlushCap_Sensor_endTime))
-            Sensors.append(['SlushCap',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
-            SlushCap.append(['Sensor',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
-            SlushCap_Sensor_total_avaliable_time += SlushCap_Sensor_endTime - SlushCap_Sensor_startTime
-            SlushCap_Sensor_endTime = 0
-            SlushCap_Sensor_startTime = 0
+#        if int(Slush_Cap_Data[i][3])== 1 and SlushCap_Sensor_startFlag == 0:
+#                SlushCap_Sensor_startTime = float(Slush_Cap_Data[i][1])
+#                SlushCap_Sensor_startFlag =1
+#        if int(Slush_Cap_Data[i][3])== 0 and i !=0 and SlushCap_Sensor_startFlag == 1 :
+#                SlushCap_Sensor_endTime = float(Slush_Cap_Data[i][1])
+#                SlushCap_Sensor_startFlag=0
+#        if (SlushCap_Sensor_endTime and SlushCap_Sensor_startTime)and SlushCap_Sensor_startFlag==0 and SlushCap_Sensor_startTime != SlushCap_Sensor_endTime:
+#            #print ("start time %f"%(SlushCap_Sensor_startTime)+"end time %f"%(SlushCap_Sensor_endTime))
+#            Sensors.append(['SlushCap',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
+#            SlushCap.append(['Sensor',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
+#            SlushCap_Sensor_total_avaliable_time += SlushCap_Sensor_endTime - SlushCap_Sensor_startTime
+#            SlushCap_Sensor_endTime = 0
+#            SlushCap_Sensor_startTime = 0
 
         #find start and end time for Sensor to calculate total avaliablity time
         if int(Slush_Cap_Data[i][4])== 1 and SlushCap_Radio_startFlag == 0:
@@ -231,24 +236,27 @@ for i in range(len(Small_Cap_Data)):
             #print ("start time %f"%(SmallCap_MCU_startTime)+"end time %f"%(SmallCap_MCU_endTime))
             MCUs.append(['SmallCap',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
             SmallCap.append(['MCU',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
+            ############ACCEL App #####################
+            SmallCap.append(['Sensor',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
+            ######################################
             SmallCap_MCU_total_avaliable_time += SmallCap_MCU_endTime - SmallCap_MCU_startTime
             SmallCap_MCU_endTime =0
             SmallCap_MCU_startTime =0
 
         #find start and end time for Sensor to calculate total avaliablity time
-        if int(Small_Cap_Data[i][3])== 1 and SmallCap_Sensor_startFlag == 0:
-                SmallCap_Sensor_startTime = float(Small_Cap_Data[i][1])
-                SmallCap_Sensor_startFlag =1
-        if int(Small_Cap_Data[i][3])== 0 and i !=0 and SmallCap_Sensor_startFlag == 1 :
-                SmallCap_Sensor_endTime = float(Small_Cap_Data[i][1])
-                SmallCap_Sensor_startFlag=0
-        if (SmallCap_Sensor_endTime and SmallCap_Sensor_startTime)and SmallCap_Sensor_startFlag==0 and SmallCap_Sensor_startTime != SmallCap_Sensor_endTime:
-            #print ("start time %f"%(SmallCap_Sensor_startTime)+"end time %f"%(SmallCap_Sensor_endTime))
-            Sensors.append(['SmallCap',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
-            SmallCap.append(['Sensor',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
-            SmallCap_Sensor_total_avaliable_time += SmallCap_Sensor_endTime - SmallCap_Sensor_startTime
-            SmallCap_Sensor_endTime =0
-            SmallCap_Sensor_startTime =0
+#        if int(Small_Cap_Data[i][3])== 1 and SmallCap_Sensor_startFlag == 0:
+#                SmallCap_Sensor_startTime = float(Small_Cap_Data[i][1])
+#                SmallCap_Sensor_startFlag =1
+#        if int(Small_Cap_Data[i][3])== 0 and i !=0 and SmallCap_Sensor_startFlag == 1 :
+#                SmallCap_Sensor_endTime = float(Small_Cap_Data[i][1])
+#                SmallCap_Sensor_startFlag=0
+#        if (SmallCap_Sensor_endTime and SmallCap_Sensor_startTime)and SmallCap_Sensor_startFlag==0 and SmallCap_Sensor_startTime != SmallCap_Sensor_endTime:
+#            #print ("start time %f"%(SmallCap_Sensor_startTime)+"end time %f"%(SmallCap_Sensor_endTime))
+#            Sensors.append(['SmallCap',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
+#            SmallCap.append(['Sensor',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
+#            SmallCap_Sensor_total_avaliable_time += SmallCap_Sensor_endTime - SmallCap_Sensor_startTime
+#            SmallCap_Sensor_endTime =0
+#            SmallCap_Sensor_startTime =0
 
         #find start and end time for Radio to calculate total avaliablity time
         if int(Small_Cap_Data[i][4])== 1 and SmallCap_Radio_startFlag == 0:
@@ -291,6 +299,8 @@ File1.close()
 with open(outputfile2, 'w') as File2:
 	writer = csv.writer(File2)
 	writer.writerows(Sensors)
+
+    
 
 File2.close()
 

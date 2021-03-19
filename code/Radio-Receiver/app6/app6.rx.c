@@ -1,13 +1,13 @@
 #include <msp430fr5994.h>
 #include "../UART/serialmonitor.h"
 #include "../../radio_lib/cc1101.h"
-#define sizetx 12
+#define sizetx 19
 
 
 uint8_t RX_buffer[sizetx]={0};
 uint8_t timeStamp;
 uint16_t GT_counter;
-int16_t reading;
+uint8_t reading;
 void led_init()
 {
 	P1DIR |= BIT0;
@@ -62,13 +62,13 @@ int main()
                 if(RX_buffer[0]== 99){
                     printStr("LargeCap");
                 }
-//				 printNum(RX_buffer[1]); //Numer of samples in the packets
+
          GT_counter = (((uint16_t) RX_buffer[1]) & 0xff) | (((uint16_t)RX_buffer[2]) << 8);
 				 printNum(GT_counter);
-          for (i=3; i< sizetx-2; i+=3)
+          for (i=3; i< sizetx-2; i+=2)
 					{
             timeStamp = (uint8_t) RX_buffer[i];
-            reading = (((uint16_t) RX_buffer[i+1]) & 0xff) | (((uint16_t)RX_buffer[i+2]) << 8);
+            reading = (uint8_t) RX_buffer[i+1];
              
             printNum(timeStamp);
             printNum(reading);
