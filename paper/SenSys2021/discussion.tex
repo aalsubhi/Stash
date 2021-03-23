@@ -3,5 +3,11 @@
 
 
 \subsection{Limitations}
+The energy stored in \system is not used when the harvester produces voltage above the stored one. Despite the power overhead of the charging controller threshold of \system is negligible (around 1.4 uA) , might cause the system not to work under very low harvested energy while the SmallCap setting could work.  In addition, the extra-hardware is required compared to using SmallCap or LargeCap. 
 
 \subsection{Future Work}
+We would like to extend our work to take advantage of the energy during burst time to implement a run time adaptation (e.g increasing the sampling rate), and support lifelong machine learning~\cite{nirjon2018lifelong} without scarifying the main task of the tiny intermittent systems.  
+ \system uses only one large capacitor to store the excess energy, we are planing to extend it to use multi tears similar to the technique used in the time keeper CHRT~\cite{de2020reliable} where each hierarchy is automatically start to charge when the previous one is fully charged. That way the benefit of the burst energy would be maximized without effecting the early start of the system or add any complexity on the software decision. 
+ 
+ 
+ 
