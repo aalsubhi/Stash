@@ -1,6 +1,36 @@
 \section{Introduction}
 \label{sec:intro}
-Battery operated mobile devices have limited life time and size which are determined by their source of power rather than environmental hazard that cause by such a source. Despite harvested energy is used to recharge the battery to eliminate the replacing process that added more cost and time for maintenance of these systems, this process goes very slowly and do not solve the size, life time, and environmental hazard. large capacitors are used to replace the rechargeable battery to extended the life time of portable tiny systems for decade and reduced their sizes with no impact on the environment. Using centralized large capacitor suffers from unfairness energy distribution among device peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.  
+
+
+% Intermittent sensors are great. Yay!
+Batteryless intermittent sensors present a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts. 
+
+
+\note{\textbf{The problem. }
+Choosing the right capacitor sizes is difficult, even when using federated energy. 
+Why? the right capacitor size depends on both the application/task and the energy harvesting conditions.}
+
+
+
+\note{What have others tried?
+Capybara? UFoP? Flicker? -- Need to summarize very concisely. What is the key shortcoming?
+Capybara already provides variable capacitor storage. Could we create the same effective result with Capybara? Or are there fundamental limitations?
+%
+One difference is that they focus on changing task needs and reactive applications (harvester may not give you the energy you need when you need it), but not the impact of the harvesting conditions. Also, did they look at the cost of compromise (their overhead)?
+%
+Capybary adjustments delay device startup, and when the capacitor is full it's full. The excess is lost.
+%
+With Capybara, decisions are made by the processor. So, we can't make adjustments until the MCU turns on (right?). Does that come with any significant limitations?
+%
+Do we need to experimentally compare against capybara? Maybe not, but we can't sweep them under the rug and dismiss them (like your text below does).}
+
+\note{There is a natural tension between small capacitors and large capacitors.
+Small capacitors.}
+
+
+\note{I think we don't want start a paper about batteryless sensors with a discussion about battery-powered sensors. }
+Battery operated mobile devices have limited life time and size which are determined by their source of power rather than environmental hazard that cause by such a source. Despite harvested energy is used to recharge the battery to eliminate the replacing process that added more cost and time for maintenance of these systems, this process goes very slowly and do not solve the size, lifetime, and environmental hazard. 
+Large capacitors are used to replace the rechargeable battery to extended the life time of portable tiny systems for decade and reduced their sizes with no impact on the environment. Using centralized large capacitor suffers from unfairness energy distribution among device peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.  
 Multiple small capacitors for microcontroller and each peripheral such in UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} allow devices to start up quickly, harvest energy more efficiently and simplify software decision making. These systems don't make effective use of excess harvested energy. Capybara~\cite{colin2018reconfigurable}attempts to use the excessive energy by assigning energy hungry tasks to be run during the burst time by configuring a chain of capacitors. This approach can suffer from limiting certain tasks for burst time and not be done in other time. So, we developed \system that allows us to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals. Also,\system provides overvoltage protection for all system components without using a zener diode or voltage regulator for each component that increased the board size and add power consumption to the system. 
 
 The contributions of this paper include:
