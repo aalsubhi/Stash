@@ -1,43 +1,51 @@
 \section{Introduction}
 \label{sec:intro}
-
-
 % Intermittent sensors are great. Yay!
-Batteryless intermittent sensors present a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts. 
+Batteryless intermittent sensors present a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts. These benefits do not confined to sensing systems only but extended to other applications such as a handheld gaming ~\cite{de2020battery}, a mobile phone~\cite{talla2017battery},  a gesture recognition for interactive interface~\cite{truong2018capband}, and video streaming~\cite{saffari2019battery}.
+%The problem. Choosing the right capacitor sizes is difficult, even when using federated energy. 
+%Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
+One challenge that facing battery free systems developers is selecting the energy storage size~\cite{zhan2021exploring}. The number of tasks need to be completed and the harvesting condition are the main factors in determine the suitable size of the capacitor.  
+%There is a natural tension between small capacitors and large capacitors. Small capacitors.
+A large storage improves the system forward progress, reduces the number of the power failure, prolongs the execution time which resulted in increasing the number of completed tasks only when a burst harnessed energy is available.  These benefits do not appear under low harvested energy. Instead, large capacitor comes with cost in such a condition, taking long time to charge, reducing the system availability, missing important event, and decreasing the sensing coverage.  Contrastingly,  small energy capacitor behaves better when the scavenged energy is low, by charging fast , providing quick startup, and completing some tasks, but does not take advantage of energy peak. Unlike large storage buffers when the energy is intermittently highly available, it fails recurrently costing the system to waste energy in incomplete tasks specifically the energy hungry ones,  less availability, and less sensing coverage.
+
+% centralized energy storage is a problem
+Using a single capacitor to power the microcontroller and the other system peripherals constrains the developers to use a large energy buffer to accommodate the energy needs of all system components.   Alongside the drawback of using large capacitor, the centralized energy bank suffers from unfairness energy distribution among  peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.  In addition, different components operate at different voltage level which required extra hardware (e.g DC booster, voltage regulator ) and increase the overall system power consumption.
+
+%What have others tried?
+%Capybara? UFoP? Flicker? -- Need to summarize very concisely. What is the key shortcoming?
+%Capybara already provides variable capacitor storage. Could we create the same effective result with Capybara? Or are there fundamental limitations?
+
+%One difference is that they focus on changing task needs and reactive applications (harvester may not give you the energy you need when you need it), but not the impact of the harvesting conditions. Also, did they look at the cost of compromise (their overhead)?
+
+%Capybary adjustments delay device startup, and when the capacitor is full it's full. The excess is lost.
+
+%With Capybara, decisions are made by the processor. So, we can't make adjustments until the MCU turns on (right?). Does that come with any significant limitations?
+
+%Do we need to experimentally compare against capybara? Maybe not, but we can't sweep them under the rug and dismiss them (like your text below does).}
 
 
-\note{\textbf{The problem. }
-Choosing the right capacitor sizes is difficult, even when using federated energy. 
-Why? the right capacitor size depends on both the application/task and the energy harvesting conditions.}
+%proposed solutions for power management in the batteryless systems: 
+%1- Capybara
+The rapid expansion of intermittently self powered systems demands a better power management. 
+ Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system is not advantaging from the excess energy.  
+ %the excessive energy by assigning energy hungry tasks to be run during the burst time by . This approach can suffer from limiting certain tasks for burst time and not be done in other time. 
+ 
+ 
+%2- fedearted energy 
+UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} are another proposed power management   techniques allowing devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral . These systems don't make effective use of excess harvested energy.
 
-
-
-\note{What have others tried?
-Capybara? UFoP? Flicker? -- Need to summarize very concisely. What is the key shortcoming?
-Capybara already provides variable capacitor storage. Could we create the same effective result with Capybara? Or are there fundamental limitations?
-%
-One difference is that they focus on changing task needs and reactive applications (harvester may not give you the energy you need when you need it), but not the impact of the harvesting conditions. Also, did they look at the cost of compromise (their overhead)?
-%
-Capybary adjustments delay device startup, and when the capacitor is full it's full. The excess is lost.
-%
-With Capybara, decisions are made by the processor. So, we can't make adjustments until the MCU turns on (right?). Does that come with any significant limitations?
-%
-Do we need to experimentally compare against capybara? Maybe not, but we can't sweep them under the rug and dismiss them (like your text below does).}
-
-\note{There is a natural tension between small capacitors and large capacitors.
-Small capacitors.}
-
-
-\note{I think we don't want start a paper about batteryless sensors with a discussion about battery-powered sensors. }
-Battery operated mobile devices have limited life time and size which are determined by their source of power rather than environmental hazard that cause by such a source. Despite harvested energy is used to recharge the battery to eliminate the replacing process that added more cost and time for maintenance of these systems, this process goes very slowly and do not solve the size, lifetime, and environmental hazard. 
-Large capacitors are used to replace the rechargeable battery to extended the life time of portable tiny systems for decade and reduced their sizes with no impact on the environment. Using centralized large capacitor suffers from unfairness energy distribution among device peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.  
-Multiple small capacitors for microcontroller and each peripheral such in UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} allow devices to start up quickly, harvest energy more efficiently and simplify software decision making. These systems don't make effective use of excess harvested energy. Capybara~\cite{colin2018reconfigurable}attempts to use the excessive energy by assigning energy hungry tasks to be run during the burst time by configuring a chain of capacitors. This approach can suffer from limiting certain tasks for burst time and not be done in other time. So, we developed \system that allows us to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals. Also,\system provides overvoltage protection for all system components without using a zener diode or voltage regulator for each component that increased the board size and add power consumption to the system. 
+ %3- GRANT- enerGy defRAgmeNTer ( not sure if it fits here or it is better to include it in the related work section?)
+ 
+ % this is the main motivation in stash 
+None of the proposed methods consider a mobile application scenario where the harvested energy is unstable and changing  very fast unpredictably. In such harvesting conditions the run time configurable energy buffers might miss the quick burst before allocating it to a certain task when coming at the same time of the system rebooting where MCU tries to reconfigure the power banks. 
+ 
+ We developed \system that allows us to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals. Also,\system provides overvoltage protection for all system components without using a zener diode or voltage regulator for each component that increased the board size and add power consumption to the system. 
 
 The contributions of this paper include:
 
 \begin{compactenum}
 	\item We propose \system a new hardware technique that utilizes the excess harvested energy without effecting the early start of the batteryless system under low energy.
 	\item We evaluate \system using Ehko~\cite{ekho-sensys} in both controlled and real scenario with two applications: indoor temperature sensing and human activity monitoring. 
-	\item We compared \system against two hardware configurations using a small main capacitor and a large one under different harvesting patterns to show the trade of between the long runing and the early startup in both configuration and how \system gives blance these two trades off . 
+	\item We compared \system against two hardware configurations using a small main capacitor and a large one under different harvesting patterns to show the trade of between the long running and the early startup in both configuration and how \system gives blance these two trades off . 
 \end{compactenum}
 
