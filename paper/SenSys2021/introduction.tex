@@ -1,15 +1,30 @@
 \section{Introduction}
 \label{sec:intro}
 % Intermittent sensors are great. Yay!
-Batteryless intermittent sensors present a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts. These benefits do not confined to sensing systems only but extended to other applications such as a handheld gaming~\cite{de2020battery}, a mobile phone~\cite{talla2017battery}, a gesture recognition for interactive interface~\cite{truong2018capband}, and video streaming~\cite{saffari2019battery}.
+Batteryless intermittent sensors present a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in sensing applications as well as handheld gaming~\cite{de2020battery}, mobile phones~\cite{talla2017battery}, gesture recognition for interactive interfaces~\cite{truong2018capband}, and video streaming~\cite{saffari2019battery}.
+\hey{curious. We're sending this to SenSys. Why is our intro paragraph spending so much time on non-sensys applications?}
+
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy. 
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
-One challenge that facing battery free systems developers is selecting the energy storage size~\cite{zhan2021exploring}. The number of tasks need to be completed and the harvesting condition are the main factors in determine the suitable size of the capacitor.  
-%There is a natural tension between small capacitors and large capacitors. Small capacitors.
-A large storage improves the system forward progress, reduces the number of the power failure, prolongs the execution time which resulted in increasing the number of completed tasks only when a burst harnessed energy is available.  These benefits do not appear under low harvested energy. Instead, large capacitor comes with cost in such a condition, taking long time to charge, reducing the system availability, missing important event, and decreasing the sensing coverage.  Contrastingly,  small energy capacitor behaves better when the scavenged energy is low, by charging fast , providing quick startup, and completing some tasks, but does not take advantage of energy peak. Unlike large storage buffers when the energy is intermittently highly available, it fails recurrently costing the system to waste energy in incomplete tasks specifically the energy hungry ones,  less availability, and less sensing coverage.
+%
+One challenge facing battery-free systems developers is selecting the energy storage size~\cite{zhan2021exploring}. 
+%
+The number of tasks that need to be completed and the harvesting condition are the main factors in determine the suitable size of the capacitor.  
+%
+A large storage improves the system forward progress, reduces the number of the power failure, prolongs the execution time which resulted in increasing the number of completed tasks only when a burst harnessed energy is available.  These benefits do not appear under low harvested energy.
+%
+Instead, larger capacitors take longer to charge, which can reduce system availability, missing important events, and decreasing the sensing coverage. \hey{probably need to define sensor coverage, before we throw it around}
+%
+In contrast, smaller capacitors behave better when the scavenged energy is low, by charging fast, providing quick startup, and completing some tasks, but does not take advantage of energy peak. 
+%
+Unlike large storage buffers when the energy is intermittently highly available, it fails recurrently costing the system to waste energy in incomplete tasks specifically the energy hungry ones, less availability, and less sensing coverage.
 
 % centralized energy storage is a problem
-Using a single capacitor to power the microcontroller and the other system peripherals constrains the developers to use a large energy buffer to accommodate the energy needs of all system components.   Alongside the drawback of using large capacitor, the centralized energy bank suffers from unfairness energy distribution among  peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.  In addition, different components operate at different voltage level which required extra hardware (e.g DC booster, voltage regulator ) and increase the overall system power consumption.
+Using a single capacitor to power the microcontroller and the other system peripherals constrains the developers to use a large energy buffer to accommodate the energy needs of all system components.
+%
+Alongside the drawback of using large capacitor, the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.
+%
+In addition, different components operate at different voltage levels which require extra hardware (\eg~DC booster, voltage regulator) and increase the overall system power consumption.
 
 %What have others tried?
 %Capybara? UFoP? Flicker? -- Need to summarize very concisely. What is the key shortcoming?
@@ -26,7 +41,8 @@ Using a single capacitor to power the microcontroller and the other system perip
 
 %proposed solutions for power management in the batteryless systems: 
 %1- Capybara
-The rapid expansion of intermittently self powered systems demands a better power management. 
+\note{why is this sentence the intro to the capybara paragraph? It doesn't seem to fit.}
+The rapid expansion of intermittently self powered systems requires better energy management. 
  Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system is not advantaging from the excess energy.  
  %the excessive energy by assigning energy hungry tasks to be run during the burst time by . This approach can suffer from limiting certain tasks for burst time and not be done in other time. 
  
