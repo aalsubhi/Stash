@@ -1,8 +1,10 @@
 \section{Introduction}
 \label{sec:intro}
 % Intermittent sensors are great. Yay!
-Batteryless intermittent sensors present a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in sensing applications as well as handheld gaming~\cite{de2020battery}, mobile phones~\cite{talla2017battery}, gesture recognition for interactive interfaces~\cite{truong2018capband}, and video streaming~\cite{saffari2019battery}.
-\hey{curious. We're sending this to SenSys. Why is our intro paragraph spending so much time on non-sensys applications?}
+Batteryless intermittent sensors present a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in sensing applications such as greenhouse and archaeological site  monitoring~\cite{jhester:ufop:sensys, afanasov2020battery} 
+as well as gesture recognition for interactive interfaces~\cite{truong2018capband}.
+%handheld gaming~\cite{de2020battery}, mobile phones~\cite{talla2017battery}, 
+%\hey{curious. We're sending this to SenSys. Why is our intro paragraph spending so much time on non-sensys applications?fixed-AA}
 
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy. 
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
@@ -13,7 +15,7 @@ The number of tasks that need to be completed and the harvesting condition are t
 %
 A large storage improves the system forward progress, reduces the number of the power failure, prolongs the execution time which resulted in increasing the number of completed tasks only when a burst harnessed energy is available.  These benefits do not appear under low harvested energy.
 %
-Instead, larger capacitors take longer to charge, which can reduce system availability, missing important events, and decreasing the sensing coverage. \hey{probably need to define sensor coverage, before we throw it around}
+Instead, larger capacitors take longer to charge, which can reduce system availability, missing important events, and decreasing the sensing coverage-the disruption of the received sensor readings over a certain period of time. \hey{probably need to define sensor coverage, before we throw it around- fixed-AA}
 %
 In contrast, smaller capacitors behave better when the scavenged energy is low, by charging fast, providing quick startup, and completing some tasks, but does not take advantage of energy peak. 
 %
@@ -41,11 +43,10 @@ In addition, different components operate at different voltage levels which requ
 
 %proposed solutions for power management in the batteryless systems: 
 %1- Capybara
-\note{why is this sentence the intro to the capybara paragraph? It doesn't seem to fit.}
-The rapid expansion of intermittently self powered systems requires better energy management. 
- Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system is not advantaging from the excess energy.  
- %the excessive energy by assigning energy hungry tasks to be run during the burst time by . This approach can suffer from limiting certain tasks for burst time and not be done in other time. 
- 
+%\note{why is this sentence the intro to the capybara paragraph? It doesn't seem to fit.}
+%The rapid expansion of intermittently self powered systems requires better energy management. 
+ Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system is not advantaging from the excess energy  and certain tasks are tied for the burst time and not be done in other time. 
+  
  
 %2- fedearted energy 
 UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} are another proposed power management   techniques allowing devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral . These systems don't make effective use of excess harvested energy.
@@ -62,6 +63,6 @@ The contributions of this paper include:
 \begin{compactenum}
 	\item We propose \system a new hardware technique that utilizes the excess harvested energy without effecting the early start of the batteryless system under low energy.
 	\item We evaluate \system using Ehko~\cite{ekho-sensys} in both controlled and real scenario with two applications: indoor temperature sensing and human activity monitoring. 
-	\item We compared \system against two hardware configurations using a small main capacitor and a large one under different harvesting patterns to show the trade of between the long running and the early startup in both configuration and how \system gives blance these two trades off . 
+	\item We compared \system against two hardware configurations using a small main capacitor and a large one under different harvesting patterns to show the trade of between the long running and the early startup in both configurations and how \system gives blance these two trades off . 
 \end{compactenum}
 
