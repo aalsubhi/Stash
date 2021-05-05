@@ -1,25 +1,34 @@
 \section{Introduction}
 \label{sec:intro}
-% Intermittent sensors are great. Yay!
-Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in many sensing applications like greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery} 
-as well as gesture recognition for interactive interfaces~\cite{truong2018capband}.
+% Intermittent sensors are great, but challenging!
+Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery} 
+to gesture recognition for interactive interfaces~\cite{truong2018capband}.
 %handheld gaming~\cite{de2020battery}, mobile phones~\cite{talla2017battery}, 
-\hey{It feels like this paragraph could use another little sentence to tie it into the next one. Not sure. -JMS}
+With energy harvesting uncertainty and tight resource constraints, they are also challenging to design.
+
+
+%Under unpredictable energy harvesting conditions and evolving application requirements, application designers 
 
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy. 
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
 %
-One challenge facing battery-free systems developers is selecting the energy storage size~\cite{zhan2021exploring}. 
+One key challenge is tuning a device's energy storage.
 %
-The number of tasks that need to be completed and the harvesting conditions are the main factors in determine the suitable size of the capacitor.  
+Energy harvesting is often difficult to predict, and as application requirements and behaviors evolve designers must size their storage capacitor (or capacitors) to fit their particular application.
 %
-A large storage improves the system forward progress, reduces the number of power failures, prolongs the execution time which resulted in increasing the number of completed tasks only when a burst harnessed energy is available.  These benefits do not appear under low harvested energy.
+Small changes in energy storage capacity can have significantly impact a device or an application's performance~\cite{zhan2021exploring}, and the conventional intuition---that more energy storage is always better---is often wrong.
+
+
+For intermittent devices, the right storage size depends on both harvesting conditions and application needs.
 %
-Instead, larger capacitors take longer to charge, which can reduce system availability, missing important events, and decreasing the sensing coverage---the distribution of received sensor readings over a certain period of time.
+With larger capacitors, devices can do more work during their active periods but take longer to recover when they lose power.
 %
-In contrast, smaller capacitors behave better when the scavenged energy is low, by charging fast, providing quick startup, and completing some tasks, but does not take advantage of energy peak. 
+During fluctuating low-energy periods, a large capacitor may also never charge up enough to turn on.
 %
-Unlike large storage buffers when the energy is intermittently highly available, it fails recurrently costing the system to waste energy in incomplete tasks specifically the energy hungry ones, less availability, and less sensing coverage.
+
+In contrast,smaller capacitors discharge more quickly and charge more quickly, allowing devices to start up quickly and take advantage of low-energy situations or short bursts of energy.
+%
+When we reduce a its energy storage, a devices can do less computation reliably during its active periods and is unable to store excess energy during peak harvesting times.
 
 % centralized energy storage is a problem
 Using a single capacitor to power the microcontroller and the other system peripherals constrains the developers to use a large energy buffer to accommodate the energy needs of all system components.
@@ -45,7 +54,7 @@ In addition, different components operate at different voltage levels which requ
 %1- Capybara
 %\note{why is this sentence the intro to the capybara paragraph? It doesn't seem to fit.}
 %The rapid expansion of intermittently self powered systems requires better energy management. 
- Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system is not advantaging from the excess energy  and certain tasks are tied for the burst time and not be done in other time. 
+ Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time. 
   
  
 %2- federated energy 
