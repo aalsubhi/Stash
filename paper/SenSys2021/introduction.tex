@@ -3,12 +3,8 @@
 % Intermittent sensors are great, but challenging!
 Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery} 
 to gesture recognition for interactive interfaces~\cite{truong2018capband}.
-%handheld gaming~\cite{de2020battery}, mobile phones~\cite{talla2017battery}, 
 \hey{Do we need to expand on why there is uncertainty and constraints? -NT}
 With energy harvesting uncertainty and tight resource constraints, they are also challenging to design.
-
-
-%Under unpredictable energy harvesting conditions and evolving application requirements, application designers 
 
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy. 
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
@@ -46,23 +42,16 @@ In addition, different components operate at different voltage levels which requ
 
 %Capybary adjustments delay device startup, and when the capacitor is full it's full. The excess is lost.
 
-%With Capybara, decisions are made by the processor. So, we can't make adjustments until the MCU turns on (right?). Does that come with any significant limitations?
-
-%Do we need to experimentally compare against capybara? Maybe not, but we can't sweep them under the rug and dismiss them (like your text below does).}
-
 
 %proposed solutions for power management in the batteryless systems: 
 %1- Capybara
-%\note{why is this sentence the intro to the capybara paragraph? It doesn't seem to fit.}
-%The rapid expansion of intermittently self powered systems requires better energy management. 
 Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time. 
   
  
 %2- federated energy 
 UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} are another proposed power management techniques allowing devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral. These systems don't make effective use of excess harvested energy.
 
- %3- GRANT- enerGy defRAgmeNTer ( not sure if it fits here or it is better to include it in the related work section?)
- 
+
  % this is the main motivation in stash 
 None of the proposed methods consider a mobile application scenario where the harvested energy is unstable and changing very fast unpredictably. In such harvesting conditions, the run time configurable energy buffers might miss the quick burst before allocating it to a certain task when coming at the same time of the system rebooting where MCU tries to reconfigure the power banks. 
  
