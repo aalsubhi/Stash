@@ -3,22 +3,31 @@
 
 %talk about the challenges in using centralized energy storage and that is been addressed by UFOP.
 
-%Choosing Capacitor size  is a challeng in order to Maximize system availability under different harvested condition.
+%Choosing Capacitor size  is a challenge in order to Maximize system availability under different harvested condition.
 
 %Unpredictable harvested energy makes energy driven task is not been completed for long time (when the harvested energy is low) or been completed more than it is needed (when we have burst energy for a while – wasting energy). Plus it adding more complexity in the software.
 
-Battery free systems work intermittently based on the availability of the harvested energy.   Their energy storage start to charge up till reaches a certain threshold to turn on and execute some tasks.  During execution time the energy bank got exhausted and the systems lose power and take time for charging to be on again. This cycle of charging and depleting is happened frequently and unpredictability.  As result, many hardware and software techniques are been developed to support the sporadic availability of the harnessed energy and ensuring a forward progress. 
+-Batteryless Systems are hard and face energy challenges that impact our systems in ways that we cannot ignore.
+-Energy scarcity can cause blackouts in application sensing that these types of sensors must try to overcome
+
+
+Battery free systems work intermittently based on the availability of the harvested energy.   Their energy storage start to charge up till reaches a certain threshold to turn on and execute some tasks.  
+During execution time the energy bank got exhausted and the systems loose power and take time for charging to be on again. 
+This cycle of charging and depleting is happened frequently and unpredictability.  
+As result, many hardware and software techniques are been developed to support the sporadic availability of the harnessed energy and ensuring a forward progress. 
 
 
 
-\noindpar{Check pointing:}
+\noindpar{Check pointing: } A category of software techniques that allow for forward progress to be made in application code execution by saving various states of the program before a device completely loses power.  
+This allows the device to return to work once power is regained without needing to restart the application code from the very beginning when possible.  
+There has been a lot of research in this area to look at fine-grain vs coarse-grain save points and how the information is stored and recovered to the system once power is regained.
 
 
-\noindpar{Time keeping:}
+\noindpar{Time keeping: }. \hey{Not sure it time keeping is relevant here unless we are talking about mayfly? -NT}
 
 
-\noindpar{Energy management: } 
+\noindpar{Energy management: } \hey{UFOP, Flicker, and Capybara? -NT}
 
 
 
-\system is an energy management hardware technique to give the intermittent tiny systems a flexibility of working under a low harvested energy and benefit from the burst time for long ruining. 
+\system is an energy management hardware technique that enables intermittent tiny systems energy flexibility when working under a low-harvested energy and benefits from the burst time for longer run times. \hey{This sentence could use a bit more massaging esp the second part of it. -NT}
