@@ -1,10 +1,16 @@
 \section{Evaluation}
 \label{sec:evaluation}
-We evaluated \system in both controlled and real environments using Ekho~\cite{ekho-sensys} to record and emulate the IV curves. In both evaluations, we compared \system to two different hardware configurations:\textit{SmallCap}:consist of Flicker's compute core board with 22~uf main capacitor, radio and analog senor peripherals. 
- \textit{LargeCap}: consist of Flicker's compute core board with 220~uf main capacitor, radio and analog senor peripherals. 
-  where \textit{\system}: consist of Flicker's compute core board with 22uf main capacitor, radio , analog senor peripherals, and \system board. To eliminate the hardware variations, we use the same Flicker's compute core board  radio , analog sensor peripherals for all configurations with respect to each configuration needs.
-All capacitors were depleted before running any experiment . 
- The radio packets from all three configuration are received at a basestation. We calculated the sensing coverage for each hardware configuration based on packet received time and the  IV curve start emulation time.
+\hey{why are you doing any of this? What is the purpose of your evaluation?}
+We evaluated \system in both controlled and real environments using Ekho~\cite{ekho-sensys} to record and emulate the \iv curves. \hey{We have \iv, which we have used in past papers, instead of IV or I-V or I--V. We should probably consider using it to keep things looking consistent, unless there are strong opinions.}
+In both evaluations, we compared \system to two different hardware configurations:\textit{SmallCap}:consist of Flicker's compute core board with \SI{22}{\micro\farad} main capacitor, radio and analog senor peripherals.
+\textit{LargeCap}: consist of Flicker's compute core board with \SI{220}{\micro\farad} main capacitor, radio and analog senor peripherals. 
+where \textit{\system}: consist of Flicker's compute core board with \SI{22}{\micro\farad} main capacitor, radio, analog senor peripherals, and \system board. 
+
+In order to eliminate the effect of manufacturing- and other board-to-board variations, we use the same Flicker compute core, radio, and analog sensor peripherals for all configurations with respect to each configuration needs.
+%
+We also completely discharged all capacitors before running each experiment in order to eliminate any residual energy from prior experiments.
+% 
+The radio packets from all three configuration are received at a basestation. We calculated the sensing coverage for each hardware configuration based on packet received time and the \iv curve start emulation time. \hey{you need to more specifically define how you compute this.}
 
 \subsection{Controlled Experiments}
 In order to show the benefit of using \system over large energy buffer for long running or small capacitor for fast start up, we used an intermittent controlled harvested energy ranges from low to high. 
@@ -93,10 +99,17 @@ We evaluated \system and compared it to SmallCap and LargeCap in mobile applicat
 
 \noindpar{Application} We developed a  continuous real time human activity monitoring application using ADXL362 accelerometer. that powered directly from Flicker VCC and not using federated energy. Since ADXL362 consumes less than 3 uA at the the maximum 400 Hz data rate and it is needed to powered cotinously for the real monitorying , we powred it from Flicker VCC rather than using federated energy. We set the sampling rate of ADXL362 to 12.5~Hz and configured the FIFO interrupt when the sample size reach 26 samples. MCU stays in LPM4( which consumes arounf 400nA ) until received an interrupt every 2.08~seconds to read and process the acceleration data to estimated the human energy. The estimated value is stored in FRAM with its timestamp as well as a global counter for number of FIFO reading which is only reset at the begging of each experiment. these values are sent to a basestation when the radio's UFOP capacitor is charged. 
 
-\noindpar{Energy traces} We recorded 20 minutes of IV-curves using Ekho. We placed a solar panel around a user wrist and ask her to do some activity including typing, setting , and walking while recording. The indoor light level was varying from 0 to 2000 lux with the present of natural light coming from the windows . The facet that the user long sleeve that might cover the solar cell partially or completely and placing the hand in a position e.g. under the desk that bring the light level to very low level to none. 
+\noindpar{Energy traces} We recorded 20~minutes of \iv curves using Ekho. 
+We placed a solar panel around a user wrist and ask her to do some activity including typing, setting, and walking while recording.  
+The indoor light level was varying from 0 to 2000 lux with the present of natural light coming from the windows . The facet that the user long sleeve that might cover the solar cell partially or completely and placing the hand in a position, \eg under the desk that bring the light level to very low level to none. 
 
 
-\noindpar{Results:} The first time data is received from LargeCap is at 12.2 minutes from the beginning of the emulation while it is at 23.45~s in \system and 23.80~s in SmallCap configurations. beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading counter indicated that it is only read 23 times for 12.2 minutes which means only 47.84~s of the 12 minutes are covered.  In this real time continuous sensing application, LargeCap behaves the worst as shown in Figure~\ref{fig:Indoor_sensing_Coverage} becuse the indoor light level is low and vary where the persong was doing activity and that reflects in very slow charge rate in the LargeCap. Unlike, SmallCap and \system the received first radio from both showed there were 2 FIFO reading done. \system enhanced the sensing coverage by 12.22\% compared to the LargeCap and by 5.5\% compared to  the SmallCap.
+\noindpar{Results:} 
+The first time data is received from LargeCap is at 12.2 minutes from the beginning of the emulation while it is at 23.45~s in \system and 23.80~s in SmallCap configurations. 
+beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading counter indicated that it is only read 23 times for 12.2 minutes which means only 47.84~s of the 12 minutes are covered.
+In this real time continuous sensing application, LargeCap behaves the worst as shown in Figure~\ref{fig:Indoor_sensing_Coverage} because the indoor light level is low and vary where the persong was doing activity and that reflects in very slow charge rate in the LargeCap. 
+Unlike, SmallCap and \system the received first radio from both showed there were 2 FIFO reading done. 
+\system enhanced the sensing coverage by 12.22\% compared to the LargeCap and by 5.5\% compared to the SmallCap.
 
 \begin{figure}[ht]
  \centering
