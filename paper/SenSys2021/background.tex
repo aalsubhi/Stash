@@ -1,45 +1,17 @@
-\section{Challenges in Batteryless Systems}
+\section{Intermittent Systems}
 \label{sec:background}
+%the benefits of the batteryless systems 
+Battery free systems harvest energy from their environment and store it in small capacitors to execute tasks intermittently. The infinite life time, tiny size, chemical free characteristic of the capacitors and the free energy in the batteryless system open the doors to many new sensing applications that were not as accessible to researchers before (e.g wildlife tracking and volcanic eruptions monitoring), and make the maintenance free data gathering possible in impractical locations at large scale. 
 
-%NT outline
--Batteryless Systems have been able to expand possible sensing applications that were not as accessible to researchers before.  (Animal tracking etc.)
+%the intermittency issue in the batteryless systems
+Despite these benefits, batteryless systems  comes with cost of being  difficult to design, program, debug and deploy because they lose their power frequently and unpredictably. During the power outages, the devices lose their registers status, the contents of the volatile memory and sense of time, causing data corruption. When the systems harvest enough energy (when the harvested voltage is reached predefined threshold), it turns on and start executing their code from the beginning. This intermittency execution prevents the the forward progress, waist energy in restating tasks rather than resuming it.  As results researchers proposed several solutions to maximize the usability and reliability of intermittent sensors. 
 
--These systems face energy challenges that impact our systems availability and functionality in ways that we cannot ignore.
+% the state of the art to handle the intermittency issues and ensure forward progress and reliability of battery less sensor 
+\noindpar{Checkpointing:} when a device reaches a power failure, the developers enforce the system to save all~\cite{balsamo2014hibernus} or some parts~\cite{ransford2011mementos, van2016intermittent, lucia2015simpler} of the program's state to the non-volatile memory during run time before it turns off completely. Although this technique preserves forward progress and allows the intermittent devices to resume executing from where it left off when they scavenged enough energy, it is limited by memory size and energy overhead of saving and restoring. 
 
--Devices must be designed to take advantage of available energy and programmed to optimize its use of that energy efficiently.
+\noindpar{Intermittent-safe task based model:} Chain~\cite{colin2016chain} eliminates the cost of the checkpointing by enabling programmers to break down their code into smaller tasks and sharing data through channels allocated in the memory. This programming model does not take into consideration the time requirement of each task and the data freshness. 
 
--Energy scarcity can cause blackouts in application sensing that these types of sensors must try to overcome. 
+\noindpar{Intermittent-aware programming language:} Mayfly~\cite{hester2017timely} is designed to help developers easily writing an application that resilient to a power failure and fulfill the time constraints for each task. 
 
--Hardware and Software techniques have been developed to help overcome these obstacles when possible and recover as seamlessly as possible when not.
-
--We developed \system as a technique to help a device designer increase their opportunities of useful energy in times of energy famine by taking advantage of energy gained during times where excess was available.
-
-
-
-%talk about the challenges in using centralized energy storage and that is been addressed by UFOP.
-
-%Choosing Capacitor size  is a challenge in order to Maximize system availability under different harvested condition.
-
-%Unpredictable harvested energy makes energy driven task is not been completed for long time (when the harvested energy is low) or been completed more than it is needed (when we have burst energy for a while – wasting energy). Plus it adding more complexity in the software.
-
-
-Battery free systems work intermittently based on the availability of the harvested energy.   Their energy storage start to charge up till reaches a certain threshold to turn on and execute some tasks.  
-During execution time the energy bank got exhausted and the systems loose power and take time for charging to be on again. 
-This cycle of charging and depleting is happened frequently and unpredictability.  
-As result, many hardware and software techniques are been developed to support the sporadic availability of the harnessed energy and ensuring a forward progress. 
-
-
-
-\noindpar{Check pointing: } A category of software techniques that allow for forward progress to be made in application code execution by saving various states of the program before a device completely loses power.  
-This allows the device to return to work once power is regained without needing to restart the application code from the very beginning when possible.  
-There has been a lot of research in this area to look at fine-grain vs coarse-grain save points and how the information is stored and recovered to the system once power is regained.
-
-
-\noindpar{Time keeping: }. \hey{Not sure it time keeping is relevant here unless we are talking about mayfly? -NT}
-
-
-\noindpar{Energy management: } \hey{UFOP, Flicker, and Capybara? -NT}
-
-
-
-\system is an energy management hardware technique that enables intermittent tiny systems energy flexibility when working under a low-harvested energy and benefits from the burst time for longer run times. \hey{This sentence could use a bit more massaging esp the second part of it. -NT}
+These works attempt to increase the usability and reliability of the intermittent sensors by ensuring the forward progress and carry off the time constraint during intermittent operation, but don't address storing the energy for later use in the energy famine time for more availability.  Consequently, 
+\system is expanding the space of intermittent tiny systems by providing a hardware solution to store the excess energy for later use in the energy drought time. 
