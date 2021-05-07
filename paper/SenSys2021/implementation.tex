@@ -1,6 +1,14 @@
 \section{Implementation}
 \label{sec:implementation}
-We implemented \system using Flicker's compute core board~\cite{hester2017flicker}. We customized radio board  analog sensor board, and \system board as Flicker peripherals to use static charging thresholds since Flicaker uses a dynamic ones. Flicker's compute core boards consist of MSP430FR5989 with integrated 128 KB FRAM.  This microcontroller consumes 100 uA/MHz in active mode,  and in LPM3 around 0.4~uA when the Low-Power Low-Frequency Internal Clock (VLO) is used for waking up timer.  MIC841 chip is used to start charge the main capacitor at 2.7 V. Also, Flicker board has CusTARD~\cite{hester2016persistent}  the RC-circuit based timekeeping with 1~uf capacitor to estimate how long the system been off.  The analog sensor board starts to charge the 10uf capacitor at 2.8 V and firs interrupt to the MCU when the voltage in the capacitor reaches 3.2V.  CC1101 radio board charges the 100~uf capacitor at 3.2V and fires an interrupt at 3.8V. \system charges  the 220~uf at 4V. 
+\hey{Why did we implement \system ? Why did we use Flicker? Motivate everything.}
+We implemented \system using Flicker's compute core board~\cite{hester2017flicker}. 
+We customized radio board analog sensor board, and \system board as Flicker peripherals to use static charging thresholds since Flicker uses a dynamic ones. 
+Flicker's compute core boards consist of MSP430FR5989 with integrated 128~KB FRAM.
+This microcontroller consumes 100~uA/MHz (\SI{100}{\micro\ampere\per\mega\hertz})\hey{consider using siunitx for units, use \textmu  or $\mu$ rather than u} in active mode, and in LPM3 around \SI{0.4}{\micro\ampere} when the Low-Power Low-Frequency Internal Clock~(VLO) is used for waking up timer. 
+A MIC841 chip is used to start charge the main capacitor at \SI{2.7}{\volt}. Also, Flicker board has CusTARD~\cite{hester2016persistent} the RC-based timekeeping with \SI{1}{\micro\farad} capacitor to estimate how long the system been off. \hey{this probably needs to be here, but you need to motivate WHY you're talking about it.}
+The analog sensor board starts to charge the 10uf capacitor at \SI{2.8}{\volt} and firs interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
+CC1101 radio board charges the 100~uf capacitor at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}. 
+\system charges  the \SI{220}{\micro\farad} at \SI{4}{\volt}. 
 
 
 
