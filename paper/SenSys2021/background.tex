@@ -6,12 +6,13 @@ Battery free systems harvest energy from their environment and store it in small
 %the intermittency issue in the batteryless systems
 Despite these benefits, batteryless systems  comes with cost of being  difficult to design, program, debug and deploy because they lose their power frequently and unpredictably. During the power outages, the devices lose their registers status, the contents of the volatile memory and sense of time, causing data corruption. When the systems harvest enough energy (when the harvested voltage is reached predefined threshold), it turns on and start executing their code from the beginning. This intermittency execution prevents the the forward progress, waist energy in restating tasks rather than resuming it.  As results researchers proposed several solutions to maximize the usability and reliability of intermittent sensors. 
 
-% the state of the art to handle the intermittency issues and ensure forward progress and reliability of battery less sensor 
+% the state of the art in handling the intermittency issues and ensure forward progress and reliability of battery less sensor 
 \noindpar{Checkpointing:} when a device reaches a power failure, the developers enforce the system to save all~\cite{balsamo2014hibernus} or some parts~\cite{ransford2011mementos, van2016intermittent, lucia2015simpler} of the program's state to the non-volatile memory during run time before it turns off completely. Although this technique preserves forward progress and allows the intermittent devices to resume executing from where it left off when they scavenged enough energy, it is limited by memory size and energy overhead of saving and restoring. 
 
 \noindpar{Intermittent-safe task based model:} Chain~\cite{colin2016chain} eliminates the cost of the checkpointing by enabling programmers to break down their code into smaller tasks and sharing data through channels allocated in the memory. This programming model does not take into consideration the time requirement of each task and the data freshness. 
 
 \noindpar{Intermittent-aware programming language:} Mayfly~\cite{hester2017timely} is designed to help developers easily writing an application that resilient to a power failure and fulfill the time constraints for each task. 
 
+\note{what else can I include? any idea- AA}
 These works attempt to increase the usability and reliability of the intermittent sensors by ensuring the forward progress and carry off the time constraint during intermittent operation, but don't address storing the energy for later use in the energy famine time for more availability.  Consequently, 
 \system is expanding the space of intermittent tiny systems by providing a hardware solution to store the excess energy for later use in the energy drought time. 
