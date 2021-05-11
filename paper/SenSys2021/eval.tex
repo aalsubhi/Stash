@@ -2,17 +2,26 @@
 \label{sec:evaluation}
 
 \hey{why are you doing any of this? What is the purpose of your evaluation? fixed-AA}
-To show the flexibility provided by \system without adding any complicated software decision under different harvested energy patterns compared to using small and large energy buffer, 
+To show the flexibility provided by \system without adding any complicated software decision under different harvested energy patterns compared to the state of the art solutions,
 we evaluated \system under both synthetic and real harvested energy traces using Ekho~\cite{ekho-sensys} to record and emulate the \iv curves. 
 In both evaluations, we compared \system to two different hardware configurations:\textit{SmallCap}:consist of Flicker's compute core board with \SI{22}{\micro\farad} main capacitor, radio and analog senor peripherals.
 \textit{LargeCap}: consist of Flicker's compute core board with \SI{220}{\micro\farad} main capacitor, radio and analog senor peripherals. 
 where \textit{\system}: consist of Flicker's compute core board with \SI{22}{\micro\farad} main capacitor, radio, analog senor peripherals, and \system board. 
-
+%
 In order to eliminate the effect of manufacturing- and other board-to-board variations, we use the same Flicker compute core, radio, and analog sensor peripherals for all configurations with respect to each configuration needs.
 %
 We also completely discharged all capacitors before running each experiment in order to eliminate any residual energy from prior experiments.
 % 
-The radio packets from all three configuration are received at a basestation. We calculated the sensing coverage for each hardware configuration based on packet received time and the \iv curve start emulation time. \hey{you need to more specifically define how you compute this.} We used CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing time and fair comparison of the sensing coverage of the three hardware configurations. 
+The radio packets from all three configuration are received at a basestation. The radio packet is structured to start  with the time stamp of the recent sensor reading followed by the reading value.
+
+\noindpar{Sensing coverage:}  \hey{you need to more specifically define how you compute this. Fixed-AA} alongside the availability metric for the system peripherals, we calculated the sensing coverage as shown in Figure~\ref{fig:sensing_Coverage_Illustration} for each hardware configuration. The challenge we faced in this calculation is linking the recived  time stamp for each senor reading to the energy emulation time. Since \system does not use Real Time Clock due to its power consumption, the timestamp of the sensor reading t\textsubscript{i} is recorded using an internal timer that fires periodically at fixed time window T\textsubscript{s}.  Also, We used CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing time stamps and fair comparison of the sensing coverage of the three hardware configurations.  We subtract the packet received time T\textsubscript{RP}  from \iv curve start emulation time to get the packet received time in seconds from the beaning of the energy traces emulation. To link the time stamp of sensor reading to the emulation time te\textsubscript{i}, we subtract the time stamp of the first reading t\textsubscript{1} from the packet received time in second.  Then the rest of the sampling time stamps are linked to the emulation by subtracting the received time stamp t\textsubscript{i} from the previous linked emulation time stamp. After getting all sensor reading time stamps linked to the emulation time, we add and subtract the internal timer fixed time window T\textsubscript{s} to the linked emulation time stamps to get the time window covered by each sample. Then we added all time windows and removed any time overlap. To get the sensing coverage we subtract the resulted total coverage time from the total emulation time. 
+
+\begin{figure}[ht]
+ \centering
+  \includegraphics[width=\linewidth]{figs/SensingCoverageIllustration.pdf}  
+  \caption{Sensing Coverage Illustration. First: linking the sensor reading time stamp t\textsubscript{i} to the energy emulation time te\textsubscript{i}by subtracting the first sensor timestampte t\textsubscript{1} from the packet received time T\textsubscript{RP} then the following linked time stamp is obtained by subtracting the time stamp t\textsubscript{i} from the previous emulation linked time stamp. Second: adding and subtracting the periodic sensing interval T\textsubscript{s} and removing any time overlap.  }
+  \label{fig:sensing_Coverage_Illustration}
+\end{figure}
 
 \subsection{Synthetic Energy Traces Experiments}
 %\note{I'm not sure if Controlled vs Real is the right way to describe these. Both are ``Controlled''. You don't have a single in-the-wild experiment in here where you just put the device on someone and saw what happened. Also, your application is ``Real'' in all cases. Maybe use ``Synthetic''? - fixed AA}
@@ -21,8 +30,8 @@ In this section we show the favorite harvested energy pattern for each hardware 
 %In order to show the benefit of using \system over large energy buffer for long-running or small capacitor for fast start up, we used an intermittent controlled harvested energy ranges from low to high.
 %\note{This sentence is feels like it's trying to say a lot, maybe too specifically, and it's just confusing. FWIW, I like that it tries to provide motivation! Isn't the point of this section to highlight the different modes---the advantages of smaller and larger capacitors, and \system's ability to provide a compromise or best-of-both option?fixed AA}
 
-\noindpar{Monitoring Tool:}
-In our evaluation, time is a critical aspect of the comparison among the three hardware options. We want to see when the MCU and other peripherals start to be available from the moment of starting the energy traces emulation. using unprogrammable monitoring tools that required a manual operation are prone to error and give an accurate comparison result.  We look for a monitoring tool that we can program to start automatic recording simultaneously when the energy traces are emulated.  We tried programming Measurement Computing USB-201 data acquisition device~(DAQ)~\cite{DAQ_datasheet}, and Teensy\SI{3.6} Analog to Digital Converter (ADC) pins~\cite{Teensy_datasheet}, but both devices kill the system under very low energy traces,due to their current leakage and we were not able to carry on the experiments. As result, we use MSP430FR5994 Launchpad for two reasons. First, It can be powered externally using voltage from \SI{1.8}{\volt} to \SI{3.3}{\volt} which allow us to set the digital pins threshold to match the operating level of \system  that operates at \SI{2.2}{\volt}. Second, the Launchpad has USB connection to communicate with the computer which allow  us to program it to send the status of the MCU and peripherals availability UART communication.
+\noindpar{Monitoring tool:}
+In our evaluation, time is a critical aspect of the comparison among the three hardware options. We want to see when the MCU and other peripherals start to be available from the moment of starting the energy traces emulation. using unprogrammable monitoring tools that required a manual operation are prone to error and give an inaccurate comparison result.  We look for a monitoring tool that we can program to start automatic recording simultaneously when the energy traces are emulated.  We tried programming Measurement Computing USB-201 data acquisition device~(DAQ)~\cite{DAQ_datasheet}, and Teensy\SI{3.6} Analog to Digital Converter (ADC) pins~\cite{Teensy_datasheet}, but both devices kill the system under very low energy traces, due to their current leakage and we were not able to carry on the experiments. As result, we use MSP430FR5994 Launchpad for two reasons. First, It can be powered externally using voltage ranging from \SI{1.8}{\volt} to \SI{3.3}{\volt} that allow us to set the digital pins threshold to match the operating level of \system  that operates at \SI{2.2}{\volt}. Second, the Launchpad has USB connection to communicate with the computer which enable us to program it to send the status of the MCU and peripherals availability along the timestamps through UART communication to the computer and be saved into a file for later analysis. 
 
 %\note{Is this right? I didn't think we even had any FR5549s. Do you mean FR5994? haha my crazy brain invented a new Launchpad ;) fixed -AA }
 %\note{Starting a sentence with a part number feels very abrupt. At the very least add an article (``An''), though a motivating clause might also be good. Also, is there any motivation for why we use the launchpad? Or is it an arbitrary choice? Arbitrary is fine, but I just wanted to check, since I seem to recall their being a reasons. }
@@ -44,6 +53,7 @@ The third energy trace is \SI{20}{\minute} combination of previous two pattern t
 
 We run nine experiments where in each one of the three recorded energy traces is emulated for each hardware configurations. 
 We repeated these nine experiments \SI{3}times and we calculated the average of the MCU and peripherals availability as well as the sensing coverage. 
+
 
 \noindpar{Results:}
 
@@ -129,7 +139,7 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
 
 
 
-\subsection{Real Harvested Energy Traces Experiment}
+\subsection{Real Energy Traces Experiment}
 We evaluated \system and compared it to SmallCap and LargeCap in mobile application where harnessed energy varies unpredictably. 
 
 \noindpar{Application} We developed a continuous real time human activity monitoring application using ADXL362~\cite{ADXL362_datasheet} accelerometer.  Since ADXL362 consumes less than  \SI{3}{\micro\ampere} at the the maximum \SI{400}{\hertz} data rate and it is needed to powered continuously for the real monitoring , we powered it from Flicker VCC rather than using federated energy. We set the sampling rate of ADXL362 to \SI{12.5}{\hertz}and configured the FIFO interrupt when the sample size reach 26 samples. MCU stays in LPM4( which consumes around \SI{400}{\nano\ampere} until received an interrupt every \SI{2.08}{\second} to read, process the acceleration data and estimate the human energy. The estimated human energy value is stored in FRAM with its timestamp as well as a global counter for number of FIFO reading which is only reset at the begging of each experiment. These values are sent to a basestation when the radio's UFOP capacitor is charged. 
