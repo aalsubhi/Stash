@@ -42,7 +42,7 @@ In our evaluation, time is a critical aspect of the comparison among the three h
 
 \noindpar{Application}
 %\note{``Periodic sense and send'' is not an application. It's a style of application. Maybe, start by explaining what your application is, then talk about its behavior as it relates to the experiment. fixed-AA}
- We used indoor temperature sensing application, where the temperature is sensed periodically and send to the basestation.  In this application, the MCU wakes up from LPM3 every \SI{10}{\second} second using a timer to sense the temperature using TMP35 sensor and send the value through the CC1101 radio when it's storage capacitor is charged. When the radio is not available,  readings are stored in FRAM along with their timestamps.
+ We used indoor temperature sensing application, where the temperature is sensed periodically and send to the basestation.  In this application, the MCU wakes up from LPM3 every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor and send the value through the CC1101 radio when it's storage capacitor is charged. When the radio is not available,  readings are stored in FRAM along with their timestamps.
 
 \noindpar{Energy traces recording} three different harvested patterns are generated using a light box. 
 The box consists of a car headlight controlled by Arduino Duemilanove and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light. The panel is connected to Ekho~\cite{ekho-sensys} for recording. 
@@ -77,7 +77,7 @@ Even thought the radio is more available in largeCap than in \system, its availa
 SmallCap has the worst sensing coverage among all the three (66.29\%) due to it is small energy storage that doesn't last long when the energy is abandon. 
 
 
-\textbf{\textit{Intermittent Low and High Energy Traces}}: combining the small and large energy buffers favorite harvested conditions showed that \system takes the advantage of both options to give the best sensing coverage compared to using one of the other hardware settings as shown Figure~\ref{fig:SlushCapBest_sensing_Coverage}. \system gives the battryless sensor device the flexibility of operating under low harnessed energy similar to the small energy bank and increasing the availability when there is excess energy similar to large energy bank as shown in Figure~\ref{fig:SlushCapBest_availability}. During the first\SI{12}{\minute} of the emulated low intermittent harvested energy,  MCU, the temperature sensor  and radio are available early in \system similar to SmallCap option. Unlike largeCap that takes time to charge up 
+\textbf{\textit{Intermittent Low and High Energy Traces}}: combining the small and large energy buffers favorite harvested conditions showed that \system takes the advantage of both options to give the best sensing coverage compared to using one of the hardware settings as shown in Figure~\ref{fig:SlushCapBest_sensing_Coverage}. \system enhances the sensing coverage by~11.95.29\% and~16.14\% compared to the large and small main capacitor respectively. The key finding  is that \system gives the battryless sensor device the flexibility of operating under low harnessed energy similar to the small energy bank and increasing the availability when there is excess energy similar to large energy bank as shown in Figure~\ref{fig:SlushCapBest_availability}. During the first\SI{12}{\minute} of the emulated low intermittent harvested energy,  MCU, the temperature sensor and radio are available early in \system similar to SmallCap option. MCU turns on at\SI{10.048}{\second} in SmallCap and at\SI{10.15}{\second} in \system.  The temperature sensor is available for first time at\SI{25.03}{\second} and\SI{26.09}{\second} in SmallCap and \system respectively.   In addition,  radio was able to send the first packet at\SI{126.90}{\second}in SmallCap setting and \SI{11.90}{\second} latter in \system. Unlike largeCap that takes time to charge up and turns on at \SI{97.81}{\second} which is late by \SI{89}{\second} compared to both SmallCap and \system.  As result, temperature sensor takes \SI{133.88}{\second} longer to be available compared to SmallCap and \system, where radio is not available in the first\SI{12}{\minute} of the emulation. The last\SI{8}{\minute} of the harvested energy emulation, \system behaves close to the LargeCap where the burst energy is available intermittently. MCU and temperature sensors are on the entire \SI{8}{\minute} of energy emulation in both LargeCap and \system where they fail frequently in the SmallCap setting. Despite the availability of the radio is more in LargeCap compared to \system, it is distributed across the period of emulation and was able to send the all sensor readings to the basestation. 
 
 \begin{figure*}[ht]
 \begin{subfigure}{.55\textwidth}
@@ -94,7 +94,7 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
   \caption{sensing Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{Intermittent low Harvested Energy}
+\caption{The behaviors of the three hardware options under intermittent low harvested energy. This harvested condition is the SmallCap favorite. (a) MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap solution. (b) SmallCap gives the highest sensing coverage followed by \system where LargeCap has zero coverage because the radio never turned on under this low harvested energy.   }
 \label{fig:LargeCapWorst}
 \end{figure*}
 
@@ -114,7 +114,7 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
   \caption{sensing Coverage}
   \label{fig:SmallCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{Intermittent High Harvested Energy}
+\caption{The behaviors of the three hardware options under intermittent high harvested energy. This harvested pattern is the LargeCap favorite. (a)The avilability of MCU and the tempreture sensor are similar in both LargeCap and \system hardware options, unlike SmallCap where they fail frequently. Although radio has more availability in LargeCap compared to \system,  its distributed across the emulation period and was able to communicate all sensed values to the basestation. (b) The highest sensing coverage is given by LargeCap solution followed by \system, where SamllCap provides the lowest compared to them due to its small main cap that does not hold the enough energy to survive during the off time that comes after an energy burst. }
 \label{fig:SmallCapWorst}
 \end{figure*}
 
@@ -134,7 +134,7 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
   \caption{sensing Coverage}
   \label{fig:SlushCapBest_sensing_Coverage}
 \end{subfigure}
-\caption{Intermittent High and Low Harvested Energy}
+\caption{The behaviors of the three hardware options under intermittent high and low harvested energy. Combining the both SmallCap and LargeCap favorite harvested condition is showing \system flexibility and resulted best performance compared to the two hardware solutions. (a) early startup for MCU, temperature sensor and radio under low harvested energy in both Smallcap and \system. More availability MCU and temperature sensor in both LargeCap and \system under intermittent high harnessed energy. (b) \system provides the highest sensing coverage compared to the SmallCap and LargeCap hardware solutions. This increasing in sensing coverage is resulted from \system flexibility where it enables the intermittent sensor device to startup early under harvested low energy and takes the advantage of the burst period to extend the system availability without adding any complicated software decision. }
 \label{fig:SlushCapBest}
 \end{figure*}
 
@@ -160,7 +160,7 @@ Unlike, SmallCap and \system the received first radio from both showed there wer
 \begin{figure}[ht]
  \centering
   \includegraphics[width=\linewidth]{figs/sensingCoverage_IndoorActivity .pdf}  
-  \caption{sensing Coverage for indoor human activity}
+  \caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.  }
   \label{fig:Indoor_sensing_Coverage}
 \end{figure}
 
