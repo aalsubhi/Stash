@@ -1,22 +1,28 @@
 \section{Related Work}
 \label{sec:related}
-Power management for harvested energy/embedded system:
 
+Efficient power management is highly critical in achieveing a more sustainable and maintenance-free long-term sensing, specifically in emerging intermittently-powered battery-free systems that operate entirely on harvested energy.
+These new generation of intermittent systems adopt variety of energy management techniques to successfully run applications despite the transient nature of the harvested ambient energy~\cite{jhester:ufop:sensys}.
+For example, batteryless systems like Everlast ~\cite{simjee2006everlast} utilize a centralized power management approach---where harvested energy is stored in a single capacitor that powers all system components.
+While other systems like UFoP~\cite{jhester:ufop:sensys} adopts a federated energy storage approach.
+Furthermore, the power system solutions in these motes are sometimes hardware-based~\cite{Muramatsu5684935}, software-based~\cite{cao2008virtual}, or composed of a hardware-software codesign~\cite{colin2018reconfigurable}.
+For the remaining part of this section, we provide a detailed summary of existing power management techniques and how \system improves on the state-of-the-art.
+
+\noindpar{Centralized Power Management.}
 Prometheus ~\cite{jiang2005perpetual} : charges the supper capacitor  then lithium rechargeable battery . when the energy in the supper cap is used the battery takes over
-
 Virtual Battery ~\cite{cao2008virtual} : divides energy among applications. it is more like OS level management
-
 eShare ~\cite{zhu2010eshare} : energy router using an array of ultra-capacitors that have different levels of capacitances+ energy  access protocol
 
+\noindpar{Federated Approach.}
 Heliomote ~\cite{raghunathan2005design} : charging two batteries
-
 Everlast ~\cite{simjee2006everlast} : charge supper cap with tracking MPPT of the solar
-
 AmbiMax~\cite{park2006ambimax} : harvest energy from wind and solar supper capacitor for each harvester pluse rechargeable battery
 
-Dynamic Energy Burst Scaling (DEBS) ~\cite{gomez2016dynamic} : 
+\noindpar{Hardware Methods.}
+Dynamic Energy Burst Scaling (DEBS) ~\cite{gomez2016dynamic} :
 
-Permamote ~\cite{jackson2019capacity} : 
+\noindpar{Software Methods.}
+Permamote ~\cite{jackson2019capacity} :
 
-
-GRANT~\cite{yildiz2020defragmenting} : (Defragmenting Energy Storage in Batteryless Sensing Devices ) Via LTSPICE simulations 
+\noindpar{Harware-Software Codesign Approach.}
+GRANT~\cite{yildiz2020defragmenting} : (Defragmenting Energy Storage in Batteryless Sensing Devices ) Via LTSPICE simulations
