@@ -3,15 +3,14 @@
 % Intermittent sensors are great, but challenging!
 Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery}
 to gesture recognition for interactive interfaces~\cite{truong2018capband}.
-\hey{Do we need to expand on why there is uncertainty and constraints? -NT}
-With energy harvesting uncertainty and tight resource constraints, they are also challenging to design.
+With variable and unpredictable energy harvesting patterns and tight resource constraints, they are also challenging to design.
 
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy.
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
 %
-One key challenge is tuning a device's energy storage.
+One challenge is tuning a device's energy storage.
 %
-Energy harvesting is often difficult to predict, and as application requirements and behaviors evolve, designers must size their storage capacitor (or capacitors) to fit each application and environment.
+Energy harvesting is often difficult to predict, application requirements and behaviors evolve, and designers often don't know what size of storage capacitor (or capacitors) to use for each application and environment.
 %
 Small changes in energy storage capacity can significantly impact a device or an application's performance~\cite{zhan2021exploring}, and the conventional intuition---that more energy storage is always better---is often wrong.
 
@@ -20,16 +19,21 @@ For intermittent devices, the right storage size depends on both harvesting cond
 %
 With larger capacitors, devices can do more work during their active periods but take longer to recover when they lose power.
 %
-During fluctuating low-energy periods, a large capacitor may also never charge up enough to turn on.
-\hey{Perhaps, we can describe the impact of energy buffer sizing on system operation using the following terms from Capybara(Intro): Atomicity--for capacity constrained tasks and Reactivity--for temporally constrained tasks. -SB}
+During low-energy periods, a large capacitor may also never charge up enough to turn on.
 %
 
 In contrast, smaller capacitors discharge more quickly and charge more quickly, allowing devices to start up quickly and take advantage of low-energy situations or short bursts of energy.
 %
-When we reduce available energy storage, a device can do less computation reliably during its active periods and is unable to store excess energy during peak harvesting times.
+With less storage capacity, a device can do less computation reliably during its active periods and is unable to store excess energy during peak harvesting times.
+
+While federated energy storage techniques, like UFoP~\cite{jhester:ufop:sensys}, 
+
+fedenergy - fast charging, fair distribution, simpler management
+capybara - adjusting capacitor size to task needs. — ignores harvesting conditions, requires MCU to be on.
+
 
 % centralized energy storage is a problem
-Using a single capacitor to power the microcontroller and the other system peripherals constrains the developers to use a large energy buffer to accommodate the energy needs of all system components.
+Using a single capacitor to power the microcontroller and the other system peripherals constrain the developers to use a large energy buffer to accommodate the energy needs of all system components.
 %
 Alongside the drawback of using large capacitor, the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.   \hey{This sentence needs some reworking-NT}
 %
@@ -46,9 +50,10 @@ In addition, different components operate at different voltage levels which requ
 
 %proposed solutions for power management in the batteryless systems:
 %1- Capybara
-Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.  This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time.
+Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.
+This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time.
 \hey{It would be nice to provide more details about the problem Capybara is trying to solve and how it solves it. In addition to the points raised about the weaknesses of Capybara, we can also consider the following: 1) Capybara was mostly designed for task based programming model 2) It requires the developer to be proficient in defining the absolute amount of energy required to execute a task, and 3) Using the config() mode introduces a latency(charging period) between the initiation of the runtime config command the actual execution of the tasks --SB} 
-\hey{I was thinking about including the second reason but even choosing the right capacitors size in UFOP required similar effort and knolwdg from the developers . right? for the third reason I'm fraid if we include it , the reviewers will be looking for a comparison between stash and Capybara, plus we don't have any time critical application to show that stash is latency free compared to Capybara. I tried to say that Capybara it might miss the burst due to the configuration process in the coming paragraph-AA} 
+\hey{I was thinking about including the second reason but even choosing the right capacitors size in UFOP required similar effort and knowledge from the developers. right? for the third reason I'm fraid if we include it , the reviewers will be looking for a comparison between stash and Capybara, plus we don't have any time critical application to show that stash is latency free compared to Capybara. I tried to say that Capybara it might miss the burst due to the configuration process in the coming paragraph-AA} 
 
 %2- federated energy
 UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} are another proposed power management techniques allowing devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral. These systems don't make effective use of excess harvested energy.
