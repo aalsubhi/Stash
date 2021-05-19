@@ -8,7 +8,8 @@
   \caption{\system hardware architecture. It consists of five core components: an Energy harvester, a charging controller, microcontroller, two commonly used peripherals in IoT, and a \system large capacitor to store the excess energy for the scarce time use. }
   \label{fig:SlushCap_design}
 \end{figure}
- Figure~\ref{fig:SlushCap_design} shows overview of \system that we adapted from federated energy storage architecture ~\cite{jhester:ufop:sensys} beside extra capacitor to store the excess energy. The system has five core components:
+To overcome the rigidity in the stat of the art for managing the harvested energy efficiently, we propose a flexible hardware solution called \system which takes the advantage of the federated energy UFOP~\cite{jhester:ufop:sensys} where core computation unit and each peripherals in the system has its own small  capacitor that charge up fast providing early operation for the intermittent sensors. In addition, \system  stores any extra harvested energy after charging the small capacitors and reuse it to recharge them during energy drought time for less failure and more availability.
+ Figure~\ref{fig:SlushCap_design} shows overview of \system that we adapted from federated energy storage architecture~\cite{jhester:ufop:sensys} beside an extra capacitor to store the excess energy. The system has five core components:
  
    \noindpar{Energy Harvesting}:  This unit scavenges energy from different sources (e.g, solar, thermal, radio frequency (RF), and kinetic energy) and  converts it to electric Direct current (DC) to power on the system.
    
