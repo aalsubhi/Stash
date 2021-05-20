@@ -26,11 +26,13 @@ With a less energy storage, a device's power outages are typically more frequent
 And, as energy harvesting conditions change over time, the device's ideal capacitor size may vary along with it. 
 
 
-Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged, but the first stage capacitor size is still fixed and \hey{...it's limited}. 
+A few techniques aim to improve energy storage for intermittent devices.
 %
-Capybara~\cite{colin2018reconfigurable} provide's a reconfigurable bank of capacitors, that can be tuned store less energy for quick charging and small tasks or more energy to support larger tasks at run time.
+Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged, but with fixed-sized capacitors UFoP users still face the same tradeoffs. 
 %
-\hey{however, capybara ignores harvesting conditions, requires MCU to be on}.
+Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
+%
+\hey{however, capybara ignores harvesting conditions, requires MCU to be on (finish wording the downside)}.
 
 
 \note{move centralized energy stuff to background, or remove}
@@ -58,14 +60,15 @@ This flexibility comes with energy cost that required the microcontroller to be 
 \hey{I was thinking about including the second reason but even choosing the right capacitors size in UFOP required similar effort and knowledge from the developers. right? for the third reason I'm fraid if we include it , the reviewers will be looking for a comparison between stash and Capybara, plus we don't have any time critical application to show that stash is latency free compared to Capybara. I tried to say that Capybara it might miss the burst due to the configuration process in the coming paragraph-AA} 
 
 %2- federated energy
+\hey{move to background if you think I haven't covered it sufficiently above.}
 UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} are another proposed power management techniques allowing devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral. These systems don't make effective use of excess harvested energy.
 
 
  % this is the main motivation in stash
 None of the proposed methods consider a mobile application scenario where the harvested energy is unstable and changing very fast unpredictably. 
-In such harvesting conditions, the run time configurable energy buffers might miss the quick burst before allocating it to a certain task when coming at the same time of the system rebooting where MCU tries to reconfigure the power banks.
+In such harvesting conditions, the run time configurable energy buffers might miss the quick burst before allocating it to a certain task when coming at the same time of the system rebooting where the MCU tries to reconfigure the power banks.
 
-We present \system  a flexible energy storage approach that improves the availability of intermittent systems. It  allows the tiny bateryless sensor devices to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals under low harvesting condition. Also, \system provides over-voltage protection for all system components without using a zener diode or voltage regulator for each component that increased the board size and add power consumption to the system. \hey{this sentence needs some work. I am trying to understand if you are describing a benefit to this technique or describing a downside with the added space. -NT. }\hey{I was trying to describe a benefit to this technique . not sure how to reword it !}
+We present \system, a flexible energy storage approach that improves the availability of intermittent systems. It  allows the tiny bateryless sensor devices to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals under low harvesting condition. Also, \system provides over-voltage protection for all system components without using a zener diode or voltage regulator for each component that increased the board size and add power consumption to the system. \hey{this sentence needs some work. I am trying to understand if you are describing a benefit to this technique or describing a downside with the added space. -NT. }\hey{I was trying to describe a benefit to this technique . not sure how to reword it !}
 
 The contributions of this paper include:
 
