@@ -5,28 +5,36 @@
 
 %the benefits of the batteryless systems 
 Battery free systems harvest energy from their environment and store it in small capacitors to execute tasks intermittently. 
-The infinite life time, tiny size, chemical free characteristic of the capacitors and the free energy in the batteryless system open the doors to many new sensing applications that were not as accessible to researchers before (\eg wildlife tracking and volcanic eruptions monitoring), and make the maintenance free data gathering possible in impractical locations at large scale. 
+The infinite life time, tiny size, chemical free characteristic of the capacitors and the free energy provided by the envronment in the batteryless system open the doors to many new sensing applications that were not as accessible to researchers before (\eg wildlife tracking and volcanic eruptions monitoring), and make the maintenance free data gathering possible in impractical locations at large scale. 
 
 %the intermittency issue in the batteryless systems
 Despite these benefits, batteryless systems are difficult to design, program, debug and deploy because they lose their power frequently and unpredictably. During a power outage, devices lose the contents of their volatile memory and sense of time, which can lead to data corruption and tasks incompletion. When the systems harvest enough energy (when the harvested voltage is reached predefined threshold), it turns on and starts executing their code from the beginning. 
-This intermittent execution prevents forward progress and wastes energy in restarting tasks.
-As results many hardware and software techniques are used to manage the harvested energy efficiently ensuring that the intermittent sensors complete tasks execution on a single charging cycle.  
+This intermittent execution prevents forward progress and wastes energy in restarting tasks. 
+
+Many research have been focused on ensuring the forward progress by developing intermittent aware programming language~\cite{hester2017mayfly}, and run time tools to save the program stat in nonvolatile memory before losing the power to resume execution from were left off after recovering from power failure~\cite{lucia2015simpler, ransford2011mementos, balsamo2014hibernus,van2016intermittent,colin2016chain} which are complementary to our work. Other works proposed a hardware and software solutions to manage the harvested energy efficiently ensuring that the intermittent sensors complete tasks execution on a single charging cycle, increasing the number of completed tasks which is the focus of this paper.
+
  %the state of the art in managing the harvested energy efficiently. 
- 
-%1-using super capacitor which might not turn on when the harvested energy is insufficient.
-Some batteryless systems use supercapacitors for several hours of the day continuously operation. 
-Despite this choice is bringing the power failure to none when the supercapacitor kicks in, it suffers from the long charging time when the harvested energy is insufficient and limited the availability time of the batteryless sensor devices. 
+ %1-using harvester as sensor
+Using the harvester as a sensor~\cite{campbell2014energy,debruin2013monjolo,xiang2013powering,martin2012doubledip,kalantarian2016pedometers} is another attempt to eliminate the power consumption of an external sensor and spend the harnessed energy to complete more tasks. This solution is not applicable for many batteryless devices and it is limited for cretin applications.\hey{I feel like  it is one of the energy management technique in batteryless sensor devices , but not sure if it is relative to this paper! -AA}
+
+% 2- using centralized energy (super capacitor) which might not turn on when the harvested energy is insufficient.
+Another commonly used hardware energy management technique in the intermittent sensors is using a single supercapacitor to power the microcontroller and the other system peripherals to operate continuously for several hours of the day~\cite{truong2018capband,fraternali2018pible,jackson2019capacity}. Beside using the supercapacitor, adaptive duty cycling based on a machine learning taking into consideration the availability of harnessed energy and the occurrence of the events are proposed to maximize the number of the detected events and trying to avoid the supercapacitor depletion~\cite{luo2019spoton,fraternali2020ember}. Despite these techniques attempt to bring the power failure to none when the supercapacitor kicks in, they suffer from the long charging time when the harvested energy is insufficient which is reducing the availability time of the batteryless sensor devices. 
+%
+Alongside the drawback of using a very large capacitor, the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time under swinging harvested energy~\cite{jhester:ufop:sensys}.   
+%
+In addition, different components operate at different voltage levels which require extra hardware (\eg~DC booster, voltage regulator) and increase the overall system power consumption.
+
+Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.
+This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time.
+\hey{It would be nice to provide more details about the problem Capybara is trying to solve and how it solves it. In addition to the points raised about the weaknesses of Capybara, we can also consider the following: 1) Capybara was mostly designed for task based programming model 2) It requires the developer to be proficient in defining the absolute amount of energy required to execute a task, and 3) Using the config() mode introduces a latency(charging period) between the initiation of the runtime config command the actual execution of the tasks --SB} 
+\hey{I was thinking about including the second reason but even choosing the right capacitors size in UFOP required similar effort and knowledge from the developers. right? for the third reason I'm fraid if we include it , the reviewers will be looking for a comparison between stash and Capybara, plus we don't have any time critical application to show that stash is latency free compared to Capybara. I tried to say that Capybara it might miss the burst due to the configuration process in the coming paragraph-AA} 
+
+UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} are another proposed power management techniques allowing devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral. These systems don't make effective use of excess harvested energy.
 
 %2-estimating the tasks energy to choose the capacitors size is hard
-Another energy management works propose using multiple energy storages, one for each peripherals such in UFOP or a chain for each tasks such in Capybara. 
-This requires developers to estimate the energy requirement for each peripheral or task carefully to choose the right storage size, ensuring the task completion on a single charging cycle.
+Although UFOP~\cite{jhester:ufop:sensys} and Capybara~\cite{colin2018reconfigurable} provide better harvested energy management solution compared to using a single large capacitor, 
+they required developers to estimate the energy for each peripheral or task carefully to choose the right storage size, ensuring the task completion on a single charging cycle.
 Under energy estimation causes wasting the harvested energy in incomplete tasks, and overestimation might resulted in choosing bigger energy buffer that delaying the tasks which might reducing the number of tasks compared to choosing the right energy size. \hey{not sure how to reword or explain that although Stash is based on UFOP, there is no concern about the under estimation. The extra dumped energy in Stash will work as a backup to complete the task. AA}
-
-%3- using harvester as a sensor to eliminate the power consumption of an external sensor and spending this saved energy to complete the task execution. This is not applicable for many batteryless devices and it is limited to a certain application.  not sure if this is relevant !
-Using the harvester as a sensor is another attempt to eliminate the power consumption of an external sensor and  spend this saved energy to complete more tasks. This sulotion is not applicable for many batteryless devices and it is limited for cretin applications.\hey{not sure if this is relative ! -AA}
-
-%4- duty cycling and machine learning for adaptive duty cycling.  Also I'm not sure if this can fit here. 
-\hey{duty cycling and machine learning for adaptive duty cycling.  Also I'm not sure if this can fit here. AA}
 
 \note{what else can I include? any idea- AA}
 These works attempt to increase the availability of the intermittent sensors by ensuring tasks completion on a single charging cycle, but don't address storing the energy for later use in the energy famine time for more availability and more completed tasks.
