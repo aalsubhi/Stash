@@ -26,16 +26,6 @@ With a less energy storage, a device's power outages are typically more frequent
 And, as energy harvesting conditions change over time, the device's ideal capacitor size may vary along with it. 
 
 %proposed solutions for power management in the batteryless systems:
-
-<<<<<<< HEAD
-%1- federated energy
-Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged, but the first stage capacitor size is still fixed and \hey{...it's limited}. 
-
-%2- Capybara
-Capybara~\cite{colin2018reconfigurable} provide's a reconfigurable bank of capacitors, that can be tuned store less energy for quick charging and small tasks or more energy to support larger tasks at run time.
-%
-\hey{however, capybara ignores harvesting conditions, requires MCU to be on}.
-
 A few techniques aim to improve energy storage for intermittent devices.
 %
 Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged, but with fixed-sized capacitors UFoP users still face the same tradeoffs. 
