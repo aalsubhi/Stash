@@ -44,16 +44,6 @@ Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can 
 %
 \hey{however, capybara ignores harvesting conditions, requires MCU to be on (finish wording the downside)}.
 
-
-\note{move centralized energy stuff to background, or remove}
-% centralized energy storage is a problem
-Using a single capacitor to power the microcontroller and the other system peripherals constrain the developers to use a large energy buffer to accommodate the energy needs of all system components.
-%
-Alongside the drawback of using large capacitor, the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy and that is produced more system failure and less running time~\cite{jhester:ufop:sensys}.   \hey{This sentence needs some reworking-NT}
-%
-In addition, different components operate at different voltage levels which require extra hardware (\eg~DC booster, voltage regulator) and increase the overall system power consumption.
-
-
 %What have others tried?
 %Capybara? UFoP? Flicker? -- Need to summarize very concisely. What is the key shortcoming?
 %Capybara already provides variable capacitor storage. Could we create the same effective result with Capybara? Or are there fundamental limitations?
@@ -61,21 +51,6 @@ In addition, different components operate at different voltage levels which requ
 %One difference is that they focus on changing task needs and reactive applications (harvester may not give you the energy you need when you need it), but not the impact of the harvesting conditions. Also, did they look at the cost of compromise (their overhead)?
 
 %Capybary adjustments delay device startup, and when the capacitor is full it's full. The excess is lost.
-
-
-\note{I propose that we briefly mention capybara above (I started), and then move a more detailed discussion into background}
-%proposed solutions for power management in the batteryless systems:
-%1- Capybara
-Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure tasks completion by configuring a chain of capacitors during run time.
-This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time.
-\hey{It would be nice to provide more details about the problem Capybara is trying to solve and how it solves it. In addition to the points raised about the weaknesses of Capybara, we can also consider the following: 1) Capybara was mostly designed for task based programming model 2) It requires the developer to be proficient in defining the absolute amount of energy required to execute a task, and 3) Using the config() mode introduces a latency(charging period) between the initiation of the runtime config command the actual execution of the tasks --SB} 
-\hey{I was thinking about including the second reason but even choosing the right capacitors size in UFOP required similar effort and knowledge from the developers. right? for the third reason I'm fraid if we include it , the reviewers will be looking for a comparison between stash and Capybara, plus we don't have any time critical application to show that stash is latency free compared to Capybara. I tried to say that Capybara it might miss the burst due to the configuration process in the coming paragraph-AA} 
-
-%2- federated energy
-\hey{move to background if you think I haven't covered it sufficiently above.}
-UFOP~\cite{jhester:ufop:sensys} and Flicker~\cite{hester2017flicker} are another proposed power management techniques allowing devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral. These systems don't make effective use of excess harvested energy.
-
-
 
  % this is the main motivation in stash
 None of the proposed methods consider a mobile application scenario where the harvested energy is unstable and changing very fast unpredictably. 
