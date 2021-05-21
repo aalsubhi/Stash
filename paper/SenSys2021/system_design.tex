@@ -20,7 +20,7 @@ To overcome the rigidity in the stat of the art for managing the harvested energ
   \noindpar{Peripherals}: two common used peripherals in many sense and sends IoT devices are considered in our reference design: any sensor to collect data  of interest and radio to communicate this data to a basestation. the capacitor size of the sensor depends on its power consumption and it is less than the radio's capacitor since the radio is the most power hungry part of the system. 
   
   
-  \noindpar{\system}: it is the largest capacitor in the system with the lowest charge priority in the charging controller to ensure all the other peripherals charged before it and when there is an extra energy is dumped in it. This capacitor is connected to DC power through a Shockley diode to release the stored energy when the harvesting energy is below the stored. The released energy pass through the charging controller to prioritize the charging process.  
+  \noindpar{\system}: it is the largest capacitor in the system with the lowest charge priority in the charging controller to ensure all the other peripherals charged before it and when there is an extra energy is dumped in it. This capacitor is connected to DC power through a Shockley diode to release the stored energy when the harvesting energy is below the stored. The released energy pass through the charging controller to prioritize the charging process.  Also, \system provides overvoltage protection using voltage divider \hey{I don't know how to explain the advantage of using this method compared to Zener diode :( - AA }
   
   
   
