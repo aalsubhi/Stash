@@ -12,21 +12,29 @@ Flicker also provides a RC-based timekeeping technique called CusTARD~\cite{hest
 The off time is estimated based on the remaining charge in the capacitor.  We used CusTARD in \system implementation with \SI{1}{\micro\farad} capacitor to estimate how long the system been off for accurate sensing distribution across power failures.
 \hey{also the following sentences use a LOT of words to provide a simple example. Tighten it up a bit}
 For instance, when the intermittent sensor is attempting to sample its sensor every \SI{10}{\second} and a power outage occurs during the \SI{10}{\second} window before getting the new sensor reading, without the time keeping one of the two scenarios could happen. 
-Oversampling whenever the system reboots would get a sensor reading and that waste energy getting more sampling instead of spending it to do other tasks. The other scenario is under-sampling, for example if a timer is used to maintain the sampling distribution, the sampling window will be extended since this timer is completely off during power loss. 
+Oversampling whenever the system reboots would get a sensor reading and that waste energy getting more sampling instead of spending it to do other tasks. The other scenario is under-sampling, for example if a timer is used to maintain the sampling distribution, the sampling window will be extended since this timer is completely off during power loss.
+ 
+\begin{figure}[ht]
+  \centering
+  % include first image
+  \includegraphics[width=\linewidth]{figs/Stash_board.pdf}  
+  \caption{\system board as Flicker peripheral alongside the radio and sensor peripherals.}
+  \label{fig:Stash_board}
+\end{figure}
 
 %what custom boards did we use?
-We customized \system board to interface with Flicker's charging controller leading to increase the board size and cost. The Current \system board is \SI{13}{\milli\meter}x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by the half when integrating \system into a custom board. We use trimmer potentiometer s to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications that can be replaced by surface mount resistors for more size reduction. 
-Also, we customized the radio board, analog sensor board, and \system board as Flicker peripherals to use static charging thresholds eliminating the latency caused by setting up the threshold leading to miss the burst when it comes at the same time of the system rebooting, since Flicker uses a dynamic ones adjusted during run time. \hey{is the fact that the thresholds are static relevant to your evaluation? If not, we should remove it. Otherwise, explain why it matters.}\note{ yes it matters it simplify the software , reduce the power consumption required to setup the digipot beside trying to avoid any latency in setting up the digital potentiometer that might miss the burst when it comes at the same time of system rebooting. AA}
+We customized \system board to interface with Flicker's charging controller leading to increase the board size and cost. The Current \system board is \SI{13}{\milli\meter}x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by the half when integrating \system into a custom board. We use trimmer potentiometers to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications which can be replaced by surface mount resistors for more size reduction. 
+Also, we customized the radio board, analog sensor board, and \system board as Flicker peripherals as shown in Figure~\ref{fig:Stash_board} shows to use static charging thresholds eliminating the latency caused by setting up the charging thresholds leading to miss the burst when it comes at the same time of the system rebooting, since Flicker uses a dynamic ones adjusted during run time. \hey{is the fact that the thresholds are static relevant to your evaluation? If not, we should remove it. Otherwise, explain why it matters.}\note{ yes it matters it simplify the software , reduce the power consumption required to setup the digital potentiometer beside trying to avoid any latency in setting up the charging threshold that might miss the burst when it comes at the same time of system rebooting. AA}
 Flicker's compute core boards consist of MSP430FR5989 with integrated \SI{128}KB FRAM. \hey{Is this information in the Flicker paper that you cited above? yes it mentioned in the implementation section -AA.}
 This microcontroller consumes \SI{100}{\micro\ampere\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode~(LPM3) when the Low-Power Low-Frequency Internal Clock~(VLO) is used for periodic wakeups.
 %
-An MIC841 chip is used to start charge the main capacitor at \SI{2.7}{\volt}. 
-The analog sensor board starts to charge the \SI{10}{\micro\farad} capacitor at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
-CC1101 radio board charges the \SI{100}{\micro\farad} capacitor at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}. 
-\system charges the \SI{220}{\micro\farad} at \SI{4}{\volt}. \hey{\textbf{motivation!} it's not clear why you're sharing these numbers. Justify your text.}\note{I tried to show that the priority of charging for each system peripheral-AA}
+Charging controller unit in \system prioritizes the charge in cascading method,  an MIC841 chip is used to start charge the main capacitor first at \SI{2.7}{\volt}. 
+The analog sensor board starts to charge the \SI{10}{\micro\farad} capacitor next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
+Then the CC1101 radio board charges the \SI{100}{\micro\farad} capacitor at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}. 
+Lastly, \system charges the \SI{220}{\micro\farad} at \SI{4}{\volt}. \hey{\textbf{motivation!} it's not clear why you're sharing these numbers. Justify your text.}\note{I tried to show that the priority of charging for each system peripheral-AA}
 
 \note{you don't really talk about the \system board, how it's a custom printed circuit board that uses the Flicker peripheral interface (or why that made sense). You might mention the board size, and show a photo of it, while making clear that the size is a product of Flicker and when integrated into a custom board it would be smaller. You might also talk about how many additional components \system adds to a device, or estimate what that might cost (particularly at scale). } \note{I added it. AA}
 
-\note{I'm wondering if you should describe the applications in the implementation section. }
+\note{I'm wondering if you should describe the applications in the implementation section. } \note{not sure if it fits here. AA}
 
 
