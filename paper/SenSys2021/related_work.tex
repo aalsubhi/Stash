@@ -3,26 +3,38 @@
 
 Efficient power management is highly critical in achieveing a more sustainable and maintenance-free long-term sensing, specifically in emerging intermittently-powered battery-free systems that operate entirely on harvested energy.
 These new generation of intermittent systems adopt variety of energy management techniques to successfully run applications despite the transient nature of the harvested ambient energy~\cite{jhester:ufop:sensys}.
-For example, batteryless systems like Everlast ~\cite{simjee2006everlast} utilize a centralized power management approach---where harvested energy is stored in a single capacitor that powers all system components.
-While other systems like UFoP~\cite{jhester:ufop:sensys} adopts a federated energy storage approach.
-Furthermore, the power system solutions in these motes are sometimes hardware-based~\cite{Muramatsu5684935}, software-based~\cite{cao2008virtual}, or composed of a hardware-software codesign~\cite{colin2018reconfigurable}.
-For the remaining part of this section, we provide a detailed summary of existing power management techniques and how \system improves on the state-of-the-art.
+For example, Everlast ~\cite{simjee2006everlast} utilizes a centralized power management approach---where harvested energy is stored in a single capacitor that powers all system components.
+Other systems like the UFoP~\cite{jhester:ufop:sensys} adopts a federated energy storage approach.
+Also, the power system solutions in these systems are either hardware-based~\cite{Muramatsu5684935}, software-based~\cite{cao2008virtual}, or a composition of hardware-software codesign~\cite{colin2018reconfigurable}.
+In this section, we provide a detailed summary of existing power management techniques and how \system improves on the state-of-the-art.
 
 \noindpar{Centralized Power Management.}
-Prometheus ~\cite{jiang2005perpetual} : charges the supper capacitor  then lithium rechargeable battery . when the energy in the supper cap is used the battery takes over
-Virtual Battery ~\cite{cao2008virtual} : divides energy among applications. it is more like OS level management
-eShare ~\cite{zhu2010eshare} : energy router using an array of ultra-capacitors that have different levels of capacitances+ energy  access protocol
+This technique adopts a single energy storage as the main source of power for all the components in a system.
+Components like sensors, processors, radios and other peripherals are powered from a main storage which could be a battery of capacitor~\cite{jhester:ufop:sensys}.
+Prometheus ~\cite{jiang2005perpetual}, Everlast ~\cite{simjee2006everlast}, Heliomote~\cite{raghunathan2005design}, and Solar Biscuit~\cite{solarbiscuit} operate on a centralized power source.
+Despite the simplicity of this approach, it reduces system's flexibility and complicates both the atomicity and reactivity of intermittently-powered battery-free systems~\cite{colin2018reconfigurable}.
+
 
 \noindpar{Federated Approach.}
-Heliomote ~\cite{raghunathan2005design} : charging two batteries
-Everlast ~\cite{simjee2006everlast} : charge supper cap with tracking MPPT of the solar
-AmbiMax~\cite{park2006ambimax} : harvest energy from wind and solar supper capacitor for each harvester pluse rechargeable battery
+The federated approach allows harvested energy to be stored in different independent tiny capacitors, such that each peripheral has a dedicated energy storage.
+UFoP~\cite{jhester:ufop:sensys} provides the first implementation of energy federation on batteryless systems.
+AmbiMax~\cite{park2006ambimax} manages energy harvesting from multiple sources into an array of capacitors while PUMA~\cite{parkpuma} explores power defragmentation by routing multiple power sources to multiple subsystems.
+Federating energy storage enables increased flexibility, lower energy consumption, fewer power failures, better reactivity and atomicity among other benefits.
+Nevertheless, it requires additional hardware for both the charge and peripheral control circuits.
 
 \noindpar{Hardware Methods.}
-Dynamic Energy Burst Scaling (DEBS) ~\cite{gomez2016dynamic} :
+Both centralized and federated power management can be controlled using purely hardware-based approach.
+This involves direct routing of power from source to the appropriate subsystems or peripherals.
+Power-gating, power-matching, and leakage gating techniques~\cite{powergating,chennhua} have been explored as hardware centric approach to gate power to different blocks of a low-power sensing system.
+Hardware-based power management techniques are fast and free from software related complexities, but not robust enough to handle task level power management.
 
 \noindpar{Software Methods.}
+
+Virtual Battery ~\cite{cao2008virtual} : divides energy among applications. it is more like OS level management
 Permamote ~\cite{jackson2019capacity} :
+GRANT~\cite{yildiz2020defragmenting} : (Defragmenting Energy Storage in Batteryless Sensing Devices ) Via LTSPICE simulations
 
 \noindpar{Harware-Software Codesign Approach.}
-GRANT~\cite{yildiz2020defragmenting} : (Defragmenting Energy Storage in Batteryless Sensing Devices ) Via LTSPICE simulations
+Dynamic Energy Burst Scaling (DEBS) ~\cite{gomez2016dynamic} :
+eShare ~\cite{zhu2010eshare} : energy router using an array of ultra-capacitors that have different levels of =capacitances+ energy  access protocol
+Capybara
