@@ -11,7 +11,7 @@ In this section, we provide a detailed summary of existing power management tech
 \noindpar{Centralized Power Management.}
 This technique adopts a single energy storage as the main source of power for all the components in a system.
 Components like sensors, processors, radios and other peripherals are powered from a main storage which could be a battery of capacitor~\cite{jhester:ufop:sensys}.
-Prometheus ~\cite{jiang2005perpetual}, Everlast ~\cite{simjee2006everlast}, Heliomote~\cite{raghunathan2005design}, and Solar Biscuit~\cite{solarbiscuit} operate on a centralized power source.
+Prometheus ~\cite{jiang2005perpetual}, Everlast ~\cite{simjee2006everlast}, Heliomote~\cite{raghunathan2005design}, Permamote~\cite{jackson2019capacity}, and Solar Biscuit~\cite{solarbiscuit} operate on a centralized power source.
 Despite the simplicity of this approach, it reduces system's flexibility and complicates both the atomicity and reactivity of intermittently-powered battery-free systems~\cite{colin2018reconfigurable}.
 
 
@@ -29,12 +29,16 @@ Power-gating, power-matching, and leakage gating techniques~\cite{powergating,ch
 Hardware-based power management techniques are fast and free from software related complexities, but not robust enough to handle task level power management.
 
 \noindpar{Software Methods.}
-
-Virtual Battery ~\cite{cao2008virtual} : divides energy among applications. it is more like OS level management
-Permamote ~\cite{jackson2019capacity} :
-GRANT~\cite{yildiz2020defragmenting} : (Defragmenting Energy Storage in Batteryless Sensing Devices ) Via LTSPICE simulations
+Software controlled power management techniques have been proposed for low-power sensing system.
+For example, Virtual Battery~\cite{cao2008virtual} explores an OS level abstraction of energy reserves, that virtualizes energy sources for different applications from a main storage (battery).
+In \cite{kansalpowermanagement}, abstractions were developed to characterize the complex time varying nature of harvested energy to achieve energy-neutral operation in energy-harvesting sensor networks.
+Software techniques are flexible but may be impacted by latency issues.
 
 \noindpar{Harware-Software Codesign Approach.}
-Dynamic Energy Burst Scaling (DEBS) ~\cite{gomez2016dynamic} :
-eShare ~\cite{zhu2010eshare} : energy router using an array of ultra-capacitors that have different levels of =capacitances+ energy  access protocol
-Capybara
+Co-designed hardware and software power systems are more flexible, reconfigurable, and well suited to address the atomicity and reactivity issues faced by intermittent battery-free systems.
+Capybara~\cite{colin2018reconfigurable}, GRANT~\cite{yildiz2020defragmenting}, eShare~\cite{zhu2010eshare} and DEBS~\cite{gomez2016dynamic} all explore the hardware-software codesign approach for power management.
+In spite of the benefits of this approach, it still incur additional overhead compared to a hardware or software only approach.
+
+
+\system on the other hand, adopts the hardware approach for power management due to its simplicity and low-latency feature.
+\system provides a new way to utilize the excess harvested energy during burst periods without affecting the atomicity and reactivity characteristics of the system.
