@@ -1,7 +1,7 @@
 \section{Introduction}
 \label{sec:intro}
 % Intermittent sensors are great, but challenging!
-Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts, in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery}
+Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery}
 to gesture recognition for interactive interfaces~\cite{truong2018capband}.
 With variable and unpredictable energy harvesting patterns and tight resource constraints, they are also challenging to design.
 
@@ -23,7 +23,7 @@ In contrast, smaller capacitors charge more quickly, allowing devices to start u
 %
 With less energy storage, a device's power outages are typically more frequent, periods of computation are shorter, and once fully-charged the device is unable to make use of excess energy during peak harvesting times.
 %
-And, as energy harvesting conditions change over time, the device's ideal capacitor size may vary along with it. 
+The device's ideal capacitor size may vary along with it as energy harvesting conditions change over time.
 
 %proposed solutions for power management in the batteryless systems:
 A few techniques aim to improve energy storage for intermittent devices.
@@ -32,16 +32,16 @@ Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor 
 %
 Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
 %
-however, Capybara ignores harvesting conditions, requires MCU to be on for the energy storage configuration missing the quick burst when coming at the same time of the system rebooting.
+however, Capybara ignores harvesting conditions, requires the MCU to be on for the energy storage configuration missing the quick burst when coming at the same time of the system rebooting.
 
 %One difference is that they focus on changing task needs and reactive applications (harvester may not give you the energy you need when you need it), but not the impact of the harvesting conditions. Also, did they look at the cost of compromise (their overhead)?
 
 
  % this is the main motivation in stash
-None of the above proposed methods consider a mobile scenario where the harvested energy is unstable and changing very fast unpredictably. In such harvesting conditions, intermittent sensors need a dynamic energy storage support both low and high harvested energy states without introducing any latency that leads to miss the energy burst. 
+None of the above proposed methods consider a mobile scenario where the harvested energy is unstable and changing very fast, unpredictably. In such harvesting conditions, intermittent sensors need dynamic energy storage support both low and high harvested energy states without introducing any latency that leads to miss the energy burst. 
 %In such harvesting conditions, the run time configurable energy buffers might miss the quick burst before allocating it to a certain task when coming at the same time of the system rebooting where the MCU tries to reconfigure the power banks.
 
-As a result we present \system, a flexible energy storage approach that improves the availability of intermittent systems. It batteryless sensor devices to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals under low harvesting condition. Also, \system provides over-voltage protection for all system components without using a Zener diode or voltage regulator for each component that increased the board size and add power consumption to the system.
+As a result, we present \system, a flexible energy storage approach that improves the availability of intermittent systems. It allows batteryless sensor devices to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals under low harvesting condition. Also, \system provides over-voltage protection for all system components without using a Zener diode or voltage regulator for each component that increased the board size and add power consumption to the system.
 
 The contributions of this paper include:
 
