@@ -1,16 +1,9 @@
 \section{Evaluation}
 \label{sec:evaluation}
 To show the flexibility provided by \system without adding complicated software decisions under different harvested energy patterns compared to the state of the art solutions, we evaluated \system under both synthetic and real harvested energy traces using Ekho~\cite{ekho-sensys} to record and emulate the \iv curves. 
-In both evaluations, we compared \system to two different hardware configurations: \hey{proposed alternate wording...\textit{SmallCap} and \SI{22}{\micro\farad}.
-Both use the Flicker compute core, analog sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.}
-
-\hey{remove following text?}
-\textbf{SmallCap}: Flicker compute core with \SI{22}{\micro\farad} main capacitor, radio, analog sensor peripherals and overvoltage protection.
-
-\textbf{LargeCap}: Flicker compute core board with \SI{220}{\micro\farad} main capacitor, radio, analog sensor peripherals and and overvoltage protection.
-\note{note that SmallCap and LargeCap are identical, except for the size of the main capacitor. So, we're using a lot of extra words here, which I think will feel tedious to our readers.}
-
-The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, and adding a \system peripheral with a \SI{XXX}{\micro\farad} extra storage capacitor. \hey{please add in appropriate number here.}
+In both evaluations, we compared \system to two different hardware configurations: \textit{SmallCap} and \SI{22}{\micro\farad}.
+Both use the Flicker compute core, analog sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.
+The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, and adding a \system peripheral with a \SI{220}{\micro\farad} extra storage capacitor. 
 %
 To eliminate the effects of manufacturing- and other board-to-board variations, we used the same Flicker compute core, radio, and analog sensor peripherals for all configurations with respect to each configuration needs.
 %
@@ -18,8 +11,13 @@ We also completely discharged all capacitors before running each experiment in o
 % 
 The radio packets from all three configuration are received at a base station. The radio packet is structured to start with the time stamp of the recent sensor reading followed by the reading value. \hey{why is this last sentence important? Why are you telling us this? Why do your experiments even need a base station? Please help the reader understand.}
 
+We compare the three hardware settings and measure them in terms of availability, and sensing coverage. 
+
+\noindpar{Availability:}
+
 \note{Start your discussion of coverage with some motivation for WHY you need it? Why does this metric make sense. You could also cite Eon which uses sensor coverage as a metric, which might help you not have to explain quite so much.}
-\noindpar{Sensing coverage:} Alongside the availability metric\hey{have you defined this? You're talking like we have, but I don't see where we do.} for the system's core computation and peripherals, we calculate the sensing coverage as shown in Figure~\ref{fig:sensing_Coverage_Illustration} for each hardware option for the entire period of the energy emulation. 
+
+\noindpar{Sensing coverage:}  We calculate the sensing coverage as shown in Figure~\ref{fig:sensing_Coverage_Illustration} for each hardware option for the entire period of the energy emulation. 
 The challenge we face in this calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
 Since \system does not use a Real Time Clock\hey{using the RTC or not has nothing to do with \system. You could use \system with an RTC, as well.} due to its power consumption, we use an internal timer that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i}. 
 Also, we use CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations.
