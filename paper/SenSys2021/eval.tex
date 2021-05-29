@@ -91,13 +91,8 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
 
 
 \textbf{\textit{Intermittent Low and High Energy Traces}}: Combining the small and large energy buffers favorite harvested conditions showed that \system takes the advantage of both options to give the best sensing coverage compared to using one of the hardware settings as shown in Figure~\ref{fig:SlushCapBest_sensing_Coverage}. \system enhances the sensing coverage by~11.95.29\% and~16.14\% compared to the large and small main capacitor respectively. The key finding is that \system gives the battryless sensor device the flexibility of operating under low harnessed energy like the small energy bank and increasing the availability when there is excess energy similar to large energy bank as shown in Figure~\ref{fig:SlushCapBest_availability}. During the first\SI{12}{\minute} of the emulated low intermittent harvested energy,  MCU, the temperature sensor and radio are available early in \system similar to SmallCap option. MCU turns on at\SI{10.048}{\second} in SmallCap and at\SI{10.15}{\second} in \system.  The temperature sensor is available for first time at\SI{25.03}{\second} and\SI{26.09}{\second} in SmallCap and \system respectively.   In addition,  radio was able to send the first packet at\SI{126.90}{\second}in SmallCap setting and \SI{11.90}{\second} latter in \system. Unlike LargeCap that takes time to charge up and turns on at \SI{97.81}{\second} which is late by \SI{89}{\second} compared to both SmallCap and \system.  As result, temperature sensor takes \SI{133.88}{\second} longer to be available compared to SmallCap and \system, where radio is not available in the first\SI{12}{\minute} of the emulation. The last\SI{8}{\minute} of the harvested energy emulation, \system behaves close to the LargeCap where the burst energy is available intermittently. MCU and temperature sensors are on the entire \SI{8}{\minute} of energy emulation in both LargeCap and \system where they fail frequently in the SmallCap setting. Despite the availability of the radio is more in LargeCap compared to \system, it is distributed across the period of emulation and was able to send the all sensor readings to the basestation. 
-
-
-\note{please remove the spaces from the figure filenames (before the .pdf)---yes, I know that the new version of LaTeX fixes this, but eesh...I mean, what's the point?}
-\note{These figures are taking up too much paper space, in my opinion, for what they show. While it's not the most important thing we're deadling with, I would like to see these be a little tighter.}
-\note{I think the availability figures should show Radio at the top or bottom. List the components in the priority order with which they charge. So, MCU-Sensor-Radio. Otherwise, it could confuse people.}
 \begin{figure}[t]
-\begin{subfigure}[b]{0.46\textwidth}
+\begin{subfigure}[b]{0.5\textwidth}
   \centering
   % include first image
   \includegraphics[width=\textwidth]{figs/LargeCapWorst_15m_3mLow1p1_3moff_t1.pdf}  
@@ -105,7 +100,7 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
   \label{fig:LargeCapWorst_availability}
 \end{subfigure}
 \par
-\begin{subfigure}[b]{.32\textwidth}
+\begin{subfigure}[b]{.30\textwidth}
  \centering
   % include second image
   \includegraphics[width=\textwidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff.pdf}  
@@ -119,14 +114,14 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
 
 \begin{figure}[t]
   \centering
-\begin{subfigure}[b]{.46\textwidth}
+\begin{subfigure}[b]{.5\textwidth}
   % include first image
   \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t1.pdf}  
   \caption{availability of MCU and the peripherals}
   \label{fig:SmallCapWorst_availability}
 \end{subfigure}
 \par
-\begin{subfigure}[b]{.32\textwidth}
+\begin{subfigure}[b]{.30\textwidth}
  \centering
   % include second image
   \includegraphics[width=\textwidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff.pdf}  
@@ -139,7 +134,7 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
 
 
 \begin{figure}[t]
-\begin{subfigure}[b]{.46\textwidth}%.55
+\begin{subfigure}[b]{.5\textwidth}%.55
   \centering
   % include first image
   \includegraphics[width=\textwidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1.pdf}  
@@ -147,7 +142,7 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
   \label{fig:SlushCapBest_availability}
 \end{subfigure}
 \par
-\begin{subfigure}[b]{.32\textwidth} %.32
+\begin{subfigure}[b]{.3\textwidth} %.32
  \centering
   % include second image
   \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
@@ -166,8 +161,12 @@ We evaluated \system and compared it to SmallCap and LargeCap in mobile applicat
 \noindpar{Energy traces recording} We recorded \SI{20}{\minute} of \iv curves using Ekho. 
 We placed a solar panel around a user wrist and ask her to do some activity including typing, setting, and walking while recording.  
 The indoor light level was ranging from 0 to 2000 lux with the present of natural light coming from the windows . The fact that the user long sleeve that might cover the solar cell partially or completely and placing the hand in a position, \eg under the desk that bring the light level to very low level to none. 
-
-
+\begin{figure}[t]
+ \centering
+  \includegraphics[width=0.30\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
+  \caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.  }
+  \label{fig:Indoor_sensing_Coverage}
+\end{figure}
 \noindpar{Results:} 
 The first time data is received from LargeCap is at \SI{12.2}{\minute} from the beginning of the emulation while it is at \SI{23.45}{\second} in \system and \SI{23.80}{\second} in SmallCap configurations. 
 beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading counter indicated that it is only read 23 times for \SI{12.2}{\minute} which means only \SI{47.84}{\second} of the \SI{12}{\minute} are covered.
@@ -175,10 +174,5 @@ In this real time continuous sensing application, LargeCap behaves the worst as 
 Unlike, SmallCap and \system the received first radio from both showed there were 2 FIFO reading done. 
 \system enhanced the sensing coverage by 12.22\% compared to the LargeCap and by 5.5\% compared to the SmallCap.
 
-\begin{figure}[t]
- \centering
-  \includegraphics[width=0.32\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
-  \caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.  }
-  \label{fig:Indoor_sensing_Coverage}
-\end{figure}
+
 
