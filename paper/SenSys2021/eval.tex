@@ -1,33 +1,32 @@
 \section{Evaluation}
 \label{sec:evaluation}
 To show the flexibility provided by \system without adding complicated software decisions under different harvested energy patterns compared to the state of the art solutions, we evaluated \system under both synthetic and real harvested energy traces using Ekho~\cite{ekho-sensys} to record and emulate the \iv curves. 
-In both evaluations, we compared \system to two different hardware configurations: \textit{SmallCap} and \SI{22}{\micro\farad}.
-Both use the Flicker compute core, analog sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.
+In both evaluations, we compared \system to two different hardware configurations: \textit{SmallCap} and \textit{LargeCap} and measure them in terms of availability, and sensing coverage.
+Both use the Flicker compute core,  sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.
 The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, and adding a \system peripheral with a \SI{220}{\micro\farad} extra storage capacitor. 
 %
 To eliminate the effects of manufacturing- and other board-to-board variations, we used the same Flicker compute core, radio, and analog sensor peripherals for all configurations with respect to each configuration needs.
 %
 We also completely discharged all capacitors before running each experiment in order to eliminate any residual energy from prior experiments.
 % 
-The radio packets from all three configuration are received at a base station. The radio packet is structured to start with the time stamp of the recent sensor reading followed by the reading value. \hey{why is this last sentence important? Why are you telling us this? Why do your experiments even need a base station? Please help the reader understand.}
 
-We compare the three hardware settings and measure them in terms of availability, and sensing coverage. 
+\noindpar{Availability:} to envision the the charge speed of the MCU and other peripherals in the three hardware options under different harvested pattern, we monitor their availability for the entire  \iv curve emulation using a monitoring tool attached to the hardware setting under evaluation.
 
-\noindpar{Availability:}
+%\note{Start your discussion of coverage with some motivation for WHY you need it? Why does this metric make sense. You could also cite Eon which uses sensor coverage as a metric, which might help you not have to explain quite so much.}
 
-\note{Start your discussion of coverage with some motivation for WHY you need it? Why does this metric make sense. You could also cite Eon which uses sensor coverage as a metric, which might help you not have to explain quite so much.}
+\noindpar{Sensing coverage:}  Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculate the sensing coverage as in~\cite{sorber2007eon} for each hardware option for the entire period of the energy emulation based on the received radio packet at a base station. The radio packet is structured to start with the time stamp of the recent sensor reading followed by the reading value.
+\system uses an internal timer that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i}. 
+Also, we use CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. The covered time window considered covered 
+Every time a sensor reading is taken, an arbitrary amount of time t before and after the reading time stamp is considered “covered.” 
 
-\noindpar{Sensing coverage:}  We calculate the sensing coverage as shown in Figure~\ref{fig:sensing_Coverage_Illustration} for each hardware option for the entire period of the energy emulation. 
-The challenge we face in this calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
-Since \system does not use a Real Time Clock\hey{using the RTC or not has nothing to do with \system. You could use \system with an RTC, as well.} due to its power consumption, we use an internal timer that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i}. 
-Also, we use CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations.
-We subtract the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beaning of the energy traces emulation which is recorded using the computer real time clock. 
+The challenge we face in sensing coverage calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
+To do the mapping, we subtract the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beaning of the energy traces emulation which is recorded using the computer real time clock. 
 To map the timestamp of sensor reading to the emulation time te\textsubscript{i}, we subtract the time stamp of the first reading t\textsubscript{1} from the packet received time in second.
 Then the rest of the sampling time stamps are mapped to the emulation time by subtracting the received timestamp t\textsubscript{i} from the previous mapped emulation timestamp. 
-After getting all sensor reading timestamps mapped to the emulation time, we added the internal timer fixed time window T\textsubscript{s} to the mapped emulation timestamps to get the time window covered by each sample. 
-For example, the time window covered by sample r\textsubscript{i} is [te\textsubscript{i}-te\textsubscript{i}+T\textsubscript{s}]. 
-Then we add the time windows that covered by all samples and removed any time overlaps. 
-To get the sensing coverage we add the time windows that covered by all samples, removed any time overlaps, and subtract the result from the total emulation time. 
+%After getting all sensor reading timestamps mapped to the emulation time, we add and subtract the internal timer fixed time window T\textsubscript{s} to the mapped emulation timestamps to get the time window covered by each sample. 
+%For example, the time window covered by sample r\textsubscript{i} is [(te\textsubscript{i}-T\textsubscript{s}) - (te\textsubscript{i}+T\textsubscript{s})]. 
+%Then we add the time windows that covered by all samples and removed any time overlaps. 
+To get the total sensing coverage we add the time windows that covered by all samples, removed any time overlaps, and subtract the result from the total emulation time. Figure~\ref{fig:sensing_Coverage_Illustration} illustrates sensing coverage calculation. 
 
 \begin{figure}[ht]
  \centering
@@ -36,15 +35,16 @@ To get the sensing coverage we add the time windows that covered by all samples,
   \label{fig:sensing_Coverage_Illustration}
 \end{figure}
 
+\noindpar{Monitoring tool:}
+In our evaluation, time is a critical aspect of the comparison among the three hardware options. We want to see when the MCU and other peripherals start to be available from the moment of starting the energy traces emulation. using unprogrammable monitoring tools that required a manual operation are prone to error and give an inaccurate comparison result.  We look for a monitoring tool that we can program to start automatic recording simultaneously when the energy traces are emulated.  We tried programming Measurement Computing USB-201 data acquisition device~(DAQ)~\cite{DAQ_datasheet}, and Teensy\SI{3.6} Analog to Digital Converter (ADC) pins~\cite{Teensy_datasheet}, but both devices kill the system under very low energy traces, due to their current leakage and we were not able to carry on the experiments. As result, we use MSP430FR5994 Launchpad for two reasons. First, It can be powered externally using voltage ranging from \SI{1.8}{\volt} to \SI{3.3}{\volt} that allow us to set the digital pins threshold to match the operating level of \system  that operates at \SI{2.2}{\volt}. Second, the Launchpad has USB connection to communicate with the computer which enable us to program it to send the status of the MCU and peripherals availability along the timestamps through UART communication to the computer and be saved into a file for later analysis. 
+
 \subsection{Synthetic Energy Traces Experiments}
 %\note{I'm not sure if Controlled vs Real is the right way to describe these. Both are ``Controlled''. You don't have a single in-the-wild experiment in here where you just put the device on someone and saw what happened. Also, your application is ``Real'' in all cases. Maybe use ``Synthetic''? - fixed AA}
 \note{Also, there is a lot of common ground between your two sections. Have you considered other ways to break this up? Maybe pull out things that are common between the two sets of experiments and describe them before breaking up? Not sure, just something to think about/discuss. I tried to do that but not sure if I did it right. AA}
 In this section we show the favorite harvested energy pattern for each hardware configuration and how \system is able to provide a compromise solution in each favorite harvested condition for each hardware option and best-of-both options when their favorite scavenged patterns are combined. 
+
 %In order to show the benefit of using \system over large energy buffer for long-running or small capacitor for fast start up, we used an intermittent controlled harvested energy ranges from low to high.
 %\note{This sentence is feels like it's trying to say a lot, maybe too specifically, and it's just confusing. FWIW, I like that it tries to provide motivation! Isn't the point of this section to highlight the different modes---the advantages of smaller and larger capacitors, and \system's ability to provide a compromise or best-of-both option?fixed AA}
-
-\noindpar{Monitoring tool:}
-In our evaluation, time is a critical aspect of the comparison among the three hardware options. We want to see when the MCU and other peripherals start to be available from the moment of starting the energy traces emulation. using unprogrammable monitoring tools that required a manual operation are prone to error and give an inaccurate comparison result.  We look for a monitoring tool that we can program to start automatic recording simultaneously when the energy traces are emulated.  We tried programming Measurement Computing USB-201 data acquisition device~(DAQ)~\cite{DAQ_datasheet}, and Teensy\SI{3.6} Analog to Digital Converter (ADC) pins~\cite{Teensy_datasheet}, but both devices kill the system under very low energy traces, due to their current leakage and we were not able to carry on the experiments. As result, we use MSP430FR5994 Launchpad for two reasons. First, It can be powered externally using voltage ranging from \SI{1.8}{\volt} to \SI{3.3}{\volt} that allow us to set the digital pins threshold to match the operating level of \system  that operates at \SI{2.2}{\volt}. Second, the Launchpad has USB connection to communicate with the computer which enable us to program it to send the status of the MCU and peripherals availability along the timestamps through UART communication to the computer and be saved into a file for later analysis. 
 
 %\note{Is this right? I didn't think we even had any FR5549s. Do you mean FR5994? haha my crazy brain invented a new Launchpad ;) fixed -AA }
 %\note{Starting a sentence with a part number feels very abrupt. At the very least add an article (``An''), though a motivating clause might also be good. Also, is there any motivation for why we use the launchpad? Or is it an arbitrary choice? Arbitrary is fine, but I just wanted to check, since I seem to recall their being a reasons. }
@@ -55,7 +55,7 @@ In our evaluation, time is a critical aspect of the comparison among the three h
 
 \noindpar{Application}
 %\note{``Periodic sense and send'' is not an application. It's a style of application. Maybe, start by explaining what your application is, then talk about its behavior as it relates to the experiment. fixed-AA}
- We used indoor temperature sensing application, where the temperature is sensed periodically and send to the basestation.  In this application, the MCU wakes up from LPM3 every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor and send the value through the CC1101 radio when it's storage capacitor is charged. When the radio is not available,  readings are stored in FRAM along with their timestamps.
+ We used indoor temperature sensing application, where the temperature is sensed periodically and send to the base station.  In this application, the MCU wakes up from LPM3 every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor and send the value through the CC1101 radio when it's storage capacitor is charged. When the radio is not available,  readings are stored in FRAM along with their timestamps for latter send.
 
 \noindpar{Energy traces recording} three different harvested patterns are generated using a light box. 
 The box consists of a car headlight controlled by Arduino Duemilanove and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light. The panel is connected to Ekho~\cite{ekho-sensys} for recording. 
@@ -96,64 +96,67 @@ SmallCap has the worst sensing coverage among all the three (66.29\%) due to it 
 \note{please remove the spaces from the figure filenames (before the .pdf)---yes, I know that the new version of LaTeX fixes this, but eesh...I mean, what's the point?}
 \note{These figures are taking up too much paper space, in my opinion, for what they show. While it's not the most important thing we're deadling with, I would like to see these be a little tighter.}
 \note{I think the availability figures should show Radio at the top or bottom. List the components in the priority order with which they charge. So, MCU-Sensor-Radio. Otherwise, it could confuse people.}
-\begin{figure*}[ht]
-\begin{subfigure}{.65\textwidth}
+\begin{figure}[t]
+\begin{subfigure}[b]{0.46\textwidth}
   \centering
   % include first image
-  \includegraphics[width=\linewidth]{figs/LargeCapWorst_15m_3mLow1.1_3moff_t1.pdf}  
+  \includegraphics[width=\textwidth]{figs/LargeCapWorst_15m_3mLow1p1_3moff_t1.pdf}  
   \caption{availability of MCU and the peripherals}
   \label{fig:LargeCapWorst_availability}
-\end{subfigure}\hfill
-\begin{subfigure}{.3\textwidth}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.32\textwidth}
  \centering
   % include second image
-  \includegraphics[width=\linewidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff .pdf}  
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff.pdf}  
   \caption{sensing Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
 \caption{The behaviors of the three hardware options under intermittent low harvested energy. This harvested condition is the SmallCap favorite. (a) MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap solution. (b) SmallCap gives the highest sensing coverage followed by \system where LargeCap has zero coverage because the radio never turned on under this low harvested energy.}
 \label{fig:LargeCapWorst}
-\end{figure*}
+\end{figure}
 
 
-\begin{figure*}[ht]
-\begin{subfigure}{.65\textwidth}
+\begin{figure}[t]
   \centering
+\begin{subfigure}[b]{.46\textwidth}
   % include first image
-  \includegraphics[width=\linewidth]{figs/SmallCapWorst_15m_10shigh_20soff_t1 .pdf}  
+  \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t1.pdf}  
   \caption{availability of MCU and the peripherals}
   \label{fig:SmallCapWorst_availability}
-\end{subfigure}\hfill
-\begin{subfigure}{.3\textwidth}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.32\textwidth}
  \centering
   % include second image
-  \includegraphics[width=\linewidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff .pdf}  
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff.pdf}  
   \caption{sensing Coverage}
   \label{fig:SmallCapWorst_sensing_Coverage}
 \end{subfigure}
 \caption{The behaviors of the three hardware options under intermittent high harvested energy. This harvested pattern is the LargeCap favorite. (a)The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallCap where they fail frequently. Although radio has more availability in LargeCap compared to \system,  its distributed across the emulation period and was able to communicate all sensed values to the base station. (b) The highest sensing coverage is given by LargeCap solution followed by \system, where SamllCap provides the lowest compared to them due to its small main cap that does not hold the enough energy to survive during the off time that comes after an energy burst. }
 \label{fig:SmallCapWorst}
-\end{figure*}
+\end{figure}
 
 
-\begin{figure*}[ht]
-\begin{subfigure}{.65\textwidth}%.55
+\begin{figure}[t]
+\begin{subfigure}[b]{.46\textwidth}%.55
   \centering
   % include first image
-  \includegraphics[width=\linewidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1 .pdf}  
+  \includegraphics[width=\textwidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1.pdf}  
   \caption{availability of MCU and the peripherals}
   \label{fig:SlushCapBest_availability}
-\end{subfigure}\hfill
-\begin{subfigure}{.3\textwidth} %.32
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.32\textwidth} %.32
  \centering
   % include second image
-  \includegraphics[width=\linewidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s .pdf}  
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
   \caption{sensing Coverage}
   \label{fig:SlushCapBest_sensing_Coverage}
 \end{subfigure}
 \caption{The behaviors of the three hardware options under intermittent high and low harvested energy, where the low traces last till the\SI{720}{second} then the high ones start till the\SI{1200}{second}. Combining both SmallCap and LargeCap favorite harvested conditions is showing \system flexibility and resulted in best availability compared to the two hardware solutions. (a) early startup for MCU, temperature sensor and radio under low harvested energy in both Smallcap and \system. More availability of MCU and temperature sensor in both LargeCap and \system under intermittent high harnessed energy. (b) \system provides the highest sensing coverage compared to the SmallCap and LargeCap hardware solutions. This increasing in sensing coverage is resulted from \system flexibility where it enables the intermittent sensor device to startup early under harvested low energy and takes the advantage of the burst period to extend the system availability without adding any complicated software decision. }
 \label{fig:SlushCapBest}
-\end{figure*}
+\end{figure}
 
 \subsection{Real Energy Traces Experiment}
 We evaluated \system and compared it to SmallCap and LargeCap in mobile application where harnessed energy varies unpredictably to show the flexibility provided by \system under such harvested conditions that resulted in more sensing coverage compared to the other two hardware options. 
@@ -172,9 +175,9 @@ In this real time continuous sensing application, LargeCap behaves the worst as 
 Unlike, SmallCap and \system the received first radio from both showed there were 2 FIFO reading done. 
 \system enhanced the sensing coverage by 12.22\% compared to the LargeCap and by 5.5\% compared to the SmallCap.
 
-\begin{figure}[ht]
+\begin{figure}[t]
  \centering
-  \includegraphics[width=0.7\linewidth]{figs/sensingCoverage_IndoorActivity .pdf}  
+  \includegraphics[width=0.32\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
   \caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.  }
   \label{fig:Indoor_sensing_Coverage}
 \end{figure}
