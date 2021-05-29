@@ -16,22 +16,22 @@ We also completely discharged all capacitors before running each experiment in o
 
 \noindpar{Sensing coverage:}  Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculate the sensing coverage as in~\cite{sorber2007eon} for each hardware option for the entire period of the energy emulation based on the received radio packet at a base station. The radio packet is structured to start with the time stamp of the recent sensor reading followed by the reading value.
 \system uses an internal timer that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i}. 
-Also, we use CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. The covered time window considered covered 
-Every time a sensor reading is taken, an arbitrary amount of time t before and after the reading time stamp is considered “covered.” 
+Also, we use CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. A time is considered covered, 
+T\textsubscript{s} before and after the reading time stamp.
 
-The challenge we face in sensing coverage calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
+The challenge we faced in sensing coverage calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
 To do the mapping, we subtract the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beaning of the energy traces emulation which is recorded using the computer real time clock. 
-To map the timestamp of sensor reading to the emulation time te\textsubscript{i}, we subtract the time stamp of the first reading t\textsubscript{1} from the packet received time in second.
-Then the rest of the sampling time stamps are mapped to the emulation time by subtracting the received timestamp t\textsubscript{i} from the previous mapped emulation timestamp. 
+Then map the timestamp of sensor reading to the emulation time te\textsubscript{i} by subtracting the time stamp of the first reading t\textsubscript{1} from the packet received time in second.
+ The rest of the sampling time stamps are mapped to the emulation time by subtracting the received timestamp t\textsubscript{i} from the previous mapped emulation timestamp. 
 %After getting all sensor reading timestamps mapped to the emulation time, we add and subtract the internal timer fixed time window T\textsubscript{s} to the mapped emulation timestamps to get the time window covered by each sample. 
 %For example, the time window covered by sample r\textsubscript{i} is [(te\textsubscript{i}-T\textsubscript{s}) - (te\textsubscript{i}+T\textsubscript{s})]. 
 %Then we add the time windows that covered by all samples and removed any time overlaps. 
-To get the total sensing coverage we add the time windows that covered by all samples, removed any time overlaps, and subtract the result from the total emulation time. Figure~\ref{fig:sensing_Coverage_Illustration} illustrates sensing coverage calculation. 
+To get the total sensing coverage we add the time windows that covered by all samples, removed any time overlaps, and subtract the result from the total emulation time. Figure~\ref{fig:sensing_Coverage_Illustration} illustrates mapping the sensor reading time stamp to emulation time and sensing coverage calculation. 
 
 \begin{figure}[ht]
  \centering
   \includegraphics[width=\linewidth]{figs/SensingCoverageIllustration.pdf}  
-  \caption[Sensing Coverage Illustration.]{ First: mapping the sensor reading timestamp t\textsubscript{i} to the energy emulation time te\textsubscript{i}by subtracting the first sensor timestamp t\textsubscript{1} from the packet received time T\textsubscript{RP} then the following mapped timestamp is obtained by subtracting the timestamp t\textsubscript{i} from the previous mapped emulation timestamp. Second: adding periodic sensing interval T\textsubscript{s} and removing any time overlaps.}
+  \caption{Sensing Coverage Illustration. First: mapping the sensor reading timestamp t\textsubscript{i} to the energy emulation time te\textsubscript{i} by subtracting the first sensor timestamp t\textsubscript{1} from the packet received time T\textsubscript{RP} then the following mapped timestamp is obtained by subtracting the timestamp t\textsubscript{i} from the previous mapped emulation timestamp te\textsubscript{i-1}. Second: getting the all the total covered time by adding and subtracting a periodic sensing interval T\textsubscript{s} and removing any overlaps.}
   \label{fig:sensing_Coverage_Illustration}
 \end{figure}
 
@@ -173,6 +173,3 @@ beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading
 In this real time continuous sensing application, LargeCap behaves the worst as shown in Figure~\ref{fig:Indoor_sensing_Coverage} because the indoor light level is low and vary where the person was doing activity and that reflects in very slow charge rate in the LargeCap. 
 Unlike, SmallCap and \system the received first radio from both showed there were 2 FIFO reading done. 
 \system enhanced the sensing coverage by 12.22\% compared to the LargeCap and by 5.5\% compared to the SmallCap.
-
-
-
