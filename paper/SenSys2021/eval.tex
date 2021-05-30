@@ -10,14 +10,12 @@ To eliminate the effects of manufacturing- and other board-to-board variations, 
 We also completely discharged all capacitors before running each experiment in order to eliminate any residual energy from prior experiments.
 % 
 
-\noindpar{Availability:} to envision the the charge speed of the MCU and other peripherals in the three hardware options under different harvested pattern, we monitor their availability for the entire  \iv curve emulation using a monitoring tool attached to the hardware setting under evaluation.
+\noindpar{Availability:} to envision the the charge speed of the MCU and other peripherals in the three hardware options under different harvested patterns, we monitor their availability for the entire  \iv curve emulation using a monitoring tool attached to the hardware setting under evaluation.
 
 %\note{Start your discussion of coverage with some motivation for WHY you need it? Why does this metric make sense. You could also cite Eon which uses sensor coverage as a metric, which might help you not have to explain quite so much.}
 
-\noindpar{Sensing coverage:}  Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculate the sensing coverage as in~\cite{sorber2007eon} for each hardware option for the entire period of the energy emulation based on the received radio packet at a base station. The radio packet is structured to start with the time stamp of the recent sensor reading followed by the reading value.
-\system uses an internal timer that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i}. 
-Also, we use CusTARD~\cite{hester2016persistent} to estimate the off time for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. A time is considered covered, 
-T\textsubscript{s} before and after the reading time stamp.
+\noindpar{Sensing coverage:}  Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculate the sensing coverage as in~\cite{sorber2007eon} for the entire period of the energy emulation based on the received radio packet at a base station. The radio packet is structured to have multiple readings along with their timestamps where the recent one is placed at the front. 
+\system uses an internal timer that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i} beside the off time estimated by CusTARD~\cite{hester2016persistent} for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. For each received sensor reading, a T\textsubscript{s} time before and after the reading's time stamp is considered covered.
 
 The challenge we faced in sensing coverage calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
 To do the mapping, we subtract the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beaning of the energy traces emulation which is recorded using the computer real time clock. 
@@ -55,7 +53,7 @@ In this section we show the favorite harvested energy pattern for each hardware 
 
 \noindpar{Application}
 %\note{``Periodic sense and send'' is not an application. It's a style of application. Maybe, start by explaining what your application is, then talk about its behavior as it relates to the experiment. fixed-AA}
- We used indoor temperature sensing application, where the temperature is sensed periodically and send to the base station.  In this application, the MCU wakes up from LPM3 every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor and send the value through the CC1101 radio when it's storage capacitor is charged. When the radio is not available,  readings are stored in FRAM along with their timestamps for latter send.
+ We used indoor temperature sensing application, where the temperature is sensed periodically and send to a  base station.  In this application, the MCU wakes up from LPM3 every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor and send the value through the CC1101 radio when it's storage capacitor is charged. When the radio is not available,  readings are stored in FRAM along with their timestamps for latter send.
 
 \noindpar{Energy traces recording} three different harvested patterns are generated using a light box. 
 The box consists of a car headlight controlled by Arduino Duemilanove and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light. The panel is connected to Ekho~\cite{ekho-sensys} for recording. 
@@ -74,10 +72,9 @@ It takes longer in LargeCap to startup (around \SI{96.09}{\second}).
 the availability of the temperature sensor follows the same pattern where it is charged fast in both SmallCap and \system, and slow in LargeCap. 
 Tempreture sensor is ready to use at \SI{24.66}{\second} in SmallCap and at \SI{28.72}{\second} where it is available at \SI{153.38}{\second} in LargeCap. 
 Radio is not available for the entire \SI{15}{\minute} of the emulation in LargeCap where it is available for the first time during the entire energy emulation period in SmallCap at \SI{122.62}{\second} and at \SI{129.90}{\second}.
-Although the radio is more available%\hey{``slightly more available'' is a fairly vague phrase} 
+Although the radio is more available
 in SmallCap than \system, the difference is not big which is resulted in sending 1 more packet compared to \system setting. 
 As result, the sensing coverage is effected by the early startup of the MCU and the sensor as well as the the radio availability which reflects in higher coverage in SmallCap followed by \system where the latter provides  2.21\% less coverage than the first one, and zero coverage
-%\note{is there a more normal way to say this...like it never turns on?}
  in LargeCap configuration becuse radio never turns on to communicate the sensor readings to the base station as shown in Figure~\ref{fig:LargeCapWorst_sensing_Coverage}.
 
 
