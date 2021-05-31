@@ -14,17 +14,17 @@ We also completely discharged all capacitors before running each experiment in o
 
 %\note{Start your discussion of coverage with some motivation for WHY you need it? Why does this metric make sense. You could also cite Eon which uses sensor coverage as a metric, which might help you not have to explain quite so much.}
 
-\noindpar{Sensing coverage:}  Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculate the sensing coverage as in~\cite{sorber2007eon} for the entire period of the energy emulation based on the received radio packet at a base station. The radio packet is structured to have multiple readings along with their timestamps where the recent one is placed at the front. 
+\noindpar{Sensing coverage:}  Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculated the sensing coverage as in~\cite{sorber2007eon} for the entire period of the energy emulation based on the received radio packet at a base station. The radio packet is structured to have multiple readings along with their timestamps where the recent one is placed at the front. 
 \system uses an internal timer that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i} beside the off time estimated by CusTARD~\cite{hester2016persistent} for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. For each received sensor reading, a T\textsubscript{s} time before and after the reading's time stamp is considered covered.
 
 The challenge we faced in sensing coverage calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
-To do the mapping, we subtract the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beaning of the energy traces emulation which is recorded using the computer real time clock. 
-Then map the timestamp of sensor reading to the emulation time te\textsubscript{i} by subtracting the time stamp of the first reading t\textsubscript{1} from the packet received time in second.
+To do the mapping, we subtracted the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beaning of the energy traces emulation which is recorded using the computer real time clock. 
+Then mapped the timestamp of sensor reading to the emulation time te\textsubscript{i} by subtracting the time stamp of the first reading t\textsubscript{1} from the packet received time in second.
  The rest of the sampling time stamps are mapped to the emulation time by subtracting the received timestamp t\textsubscript{i} from the previous mapped emulation timestamp. 
 %After getting all sensor reading timestamps mapped to the emulation time, we add and subtract the internal timer fixed time window T\textsubscript{s} to the mapped emulation timestamps to get the time window covered by each sample. 
 %For example, the time window covered by sample r\textsubscript{i} is [(te\textsubscript{i}-T\textsubscript{s}) - (te\textsubscript{i}+T\textsubscript{s})]. 
 %Then we add the time windows that covered by all samples and removed any time overlaps. 
-To get the total sensing coverage we add the time windows that covered by all samples, removed any time overlaps, and subtract the result from the total emulation time. Figure~\ref{fig:sensing_Coverage_Illustration} illustrates mapping the sensor reading time stamp to emulation time and sensing coverage calculation. 
+To get the total sensing coverage we added the time windows that covered by all received samples, removed any time overlaps, and subtracted the result from the total emulation time. Figure~\ref{fig:sensing_Coverage_Illustration} illustrates mapping the sensor reading time stamp to emulation time and sensing coverage calculation. 
 
 \begin{figure}[ht]
  \centering
@@ -66,7 +66,6 @@ We repeated these nine experiments \SI{3}times and we calculated the average of 
 
 
 \noindpar{Results:}
-
 \textbf{\textit{Intermittent low Energy Traces}}: Under this harvested condition the small energy buffer behaves the best followed by \system where both turn on early, get sensor reading and send it to the base station due to their small main buffer that charge quickly and allow the other peripherals to charge up. In contrast large buffer struggles in such energy harnessed condition due to its slow charging rate that effecting the other peripheral charging states. Figure~\ref{fig:LargeCapWorst_availability} shows the availability of the microcontroller, temperature senor, and radio in all three hardware settings under low energy harvesting. MCU turns on early in both SmallCap and \system. Around \SI{9.80}{\second} form the beginning of emulation, the MCU is on in SmallCap and at \SI{14.60}{\second}.
 It takes longer in LargeCap to startup (around \SI{96.09}{\second}). 
 the availability of the temperature sensor follows the same pattern where it is charged fast in both SmallCap and \system, and slow in LargeCap. 
@@ -164,6 +163,7 @@ The indoor light level was ranging from 0 to 2000 lux with the present of natura
   \caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.  }
   \label{fig:Indoor_sensing_Coverage}
 \end{figure}
+
 \noindpar{Results:} 
 The first time data is received from LargeCap is at \SI{12.2}{\minute} from the beginning of the emulation while it is at \SI{23.45}{\second} in \system and \SI{23.80}{\second} in SmallCap configurations. 
 beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading counter indicated that it is only read 23 times for \SI{12.2}{\minute} which means only \SI{47.84}{\second} of the \SI{12}{\minute} are covered.
