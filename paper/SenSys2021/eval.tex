@@ -1,67 +1,60 @@
 \section{Evaluation}
 \label{sec:evaluation}
-To show the flexibility provided by \system without adding complicated software decisions under different harvested energy patterns compared to the state of the art solutions, we evaluated \system under both synthetic and real harvested energy traces using Ekho~\cite{ekho-sensys} to record and emulate the \iv curves. 
-In both evaluations, we compared \system to two different hardware configurations: \textit{SmallCap} and \textit{LargeCap} and measure them in terms of availability, and sensing coverage.
+To show the flexibility provided by \system without adding complicated software decisions under different harvested energy patterns compared to the state of the art solutions, we evaluate \system under both synthetic and real harvested energy traces using Ekho~\cite{ekho-sensys} to record and emulate the \iv curves. 
+In both evaluations, we compare \system to two different hardware configurations: \textit{SmallCap} and \textit{LargeCap}.
 Both use the Flicker compute core,  sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.
-The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, and adding a \system peripheral with a \SI{220}{\micro\farad} extra storage capacitor. 
+The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, and adding a \system peripheral with a \SI{220}{\micro\farad} extra storage capacitor.  
 %
-To eliminate the effects of manufacturing- and other board-to-board variations, we used the same Flicker compute core, radio, and analog sensor peripherals for all configurations with respect to each configuration needs.
+To eliminate the effects of manufacturing- and other board-to-board variations, we used the same Flicker compute core, radio, and sensor peripherals for all configurations with respect to each configuration needs.
 %
-We also completely discharged all capacitors before running each experiment in order to eliminate any residual energy from prior experiments.
+We also completely discharge all capacitors before running each experiment in order to eliminate any residual energy from prior experiments.
 % 
 
-\note{this feels very abrupt. Why are you telling me about availability now? Connect this to the rest of the text.}
-\noindpar{Availability:} to envision the the charge speed\hey{why is the charge speed relevant here? This feels like a ``metrics'' section where you're explaining the metrics that you're using for your evaluation. If so, consider defining what you mean by availability.} of the MCU and other peripherals in the three hardware options under different harvested patterns, we monitor their availability for the entire \iv curve emulation using a monitoring tool\hey{which tool? remember someone should be able to read your paper and from that, reproduce your results.} attached to the hardware setting under evaluation.
+%\note{this feels very abrupt. Why are you telling me about availability now? Connect this to the rest of the text.}
+%\noindpar{Availability:} to envision the the charge speed\hey{why is the charge speed relevant here? This feels like a ``metrics'' section where you're explaining the metrics that you're using for your evaluation. If so, consider defining what you mean by availability.} of the MCU and other peripherals in the three hardware options under different harvested patterns, we monitor their availability for the entire \iv curve emulation using a monitoring tool\hey{which tool? remember someone should be able to read your paper and from that, reproduce your results.} attached to the hardware setting under evaluation.
+We measure the three hardware options in terms of availability, and sensing coverage. We monitor the the MCU and other peripherals availability under different harvested patterns to see how it is affected by the hardware choice. In our evaluation, time is a critical aspect of the comparison among the three hardware options. 
+We want to see when the MCU and other peripherals become available from the moment of starting the energy traces emulation. Using unprogrammable monitoring tools that required a manual operation are prone to error and give an inaccurate comparison result.
+We look for a monitoring tool that we can program to start automatic recording simultaneously when the energy traces are emulated.  
+Conventional measurement techniques, like scopes and data acquisition device~(DAQs) have input bias currents that --- while benign in many systems --- significantly affect our experiments.
+As result, we use MSP430FR5994 Launchpad for two reasons. 
+First, it can be powered externally using voltage ranging from \SI{1.8}{\volt} to \SI{3.3}{\volt} that allow us to set the digital pins threshold to match the operating level of \system that operates at \SI{2.2}{\volt}. Second, the Launchpad has USB connection to communicate with the computer which enable us to program it to send the status of the MCU and peripherals availability along the timestamps through UART communication to the computer and be saved into a file for later analysis. 
 
 %\note{Start your discussion of coverage with some motivation for WHY you need it? Why does this metric make sense. You could also cite Eon which uses sensor coverage as a metric, which might help you not have to explain quite so much.}
-
-\noindpar{Sensing coverage:} 
-Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculated the sensing coverage as in~\cite{sorber2007eon} for the entire emulated period based on the received radio packet at a base station. 
-The radio packet contains the most recent \hey{XXX - replace with a number} readings along with their timestamps. 
-\system uses an internal timer\hey{No \system doesn't. \system is a hardware technique that's allowing you to store excess energy. It has nothing to do with your application behavior.} that fires periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i} beside the off time estimated by CusTARD~\cite{hester2016persistent} for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. 
+%\noindpar{Sensing coverage:} 
+Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculate the sensing coverage as in~\cite{sorber2007eon} for the entire emulated period based on the received radio packet at a base station. 
+The radio packet contains the most recent six readings along with their timestamps. 
+In the applications we use to evaluate \system, an internal timer is used to fire periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i} beside the off time estimated by CusTARD~\cite{hester2016persistent} for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. 
 For each received sensor reading, a T\textsubscript{s} time before and after the reading's time stamp is considered covered.
 
 The challenge we faced in sensing coverage calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
-To do the mapping, we subtracted the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beginning of the energy traces emulation which is recorded using the computer real time clock. 
+To do the mapping, we subtract the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beginning of the energy traces emulation which is recorded using the computer real time clock. 
 Then mapped the timestamp of sensor reading to the emulation time te\textsubscript{i} by subtracting the time stamp of the first reading t\textsubscript{1} from the packet received time in second.
  The rest of the sampling time stamps are mapped to the emulation time by subtracting the received timestamp t\textsubscript{i} from the previous mapped emulation timestamp. 
 %After getting all sensor reading timestamps mapped to the emulation time, we add and subtract the internal timer fixed time window T\textsubscript{s} to the mapped emulation timestamps to get the time window covered by each sample. 
 %For example, the time window covered by sample r\textsubscript{i} is [(te\textsubscript{i}-T\textsubscript{s}) - (te\textsubscript{i}+T\textsubscript{s})]. 
 %Then we add the time windows that covered by all samples and removed any time overlaps. 
-To get the total sensing coverage we added the time windows that covered by all received samples, removed any time overlaps, and subtracted the result from the total emulation time. 
-Figure~\ref{fig:sensing_Coverage_Illustration} illustrates mapping the sensor reading time stamp to emulation time and sensing coverage calculation. \hey{for me the figure is super confusing. I think it introduces way more complexity than is needed and will probably create more problems than it solves. I think we either need a simpler figure, or we could remove it. Sensor coverage is intuitively and visually a very simple idea. By mathing it to death, you're making it harder than needs to be. Also, your figure seems to ignore the fact that we're dealing with intermittent systems, which is partially why this metric is useful here. Right?}
-
-\begin{figure}[ht]
- \centering
-  \includegraphics[width=\linewidth]{figs/SensingCoverageIllustration.pdf}  
-  \caption{Sensing Coverage Illustration. First: mapping the sensor reading timestamp t\textsubscript{i} to the energy emulation time te\textsubscript{i} by subtracting the first sensor timestamp t\textsubscript{1} from the packet received time T\textsubscript{RP} then the following mapped timestamp is obtained by subtracting the timestamp t\textsubscript{i} from the previous mapped emulation timestamp te\textsubscript{i-1}. Second: getting the all the total covered time by adding and subtracting a periodic sensing interval T\textsubscript{s} and removing any overlaps.}
-  \label{fig:sensing_Coverage_Illustration}
-\end{figure}
-
-\noindpar{Monitoring tool:}
-In our evaluation, time is a critical aspect of the comparison among the three hardware options. 
-We want to see when the MCU and other peripherals become available from the moment of starting the energy traces emulation. using unprogrammable monitoring tools that required a manual operation are prone to error and give an inaccurate comparison result.
-We look for a monitoring tool that we can program to start automatic recording simultaneously when the energy traces are emulated.  
-We tried programming Measurement Computing USB-201 data acquisition device~(DAQ)~\cite{DAQ_datasheet}, and Teensy\SI{3.6} Analog to Digital Converter (ADC) pins~\cite{Teensy_datasheet}, but both devices kill the system under very low energy traces, due to their current leakage and we were not able to carry on the experiments \hey{Mark Corner quote --- just because it's soaked in your blood sweat and tears doesn't mean anybody cares. Instead of we tried this and this and this and they didn't work, say what you did and why. If you want to justify it, say something like ``conventional measurement techniques, like scopes and DAQs have input bias currents that --- while benign in many systems --- significantly affect our experiments.''}. 
-As result, we use MSP430FR5994 Launchpad for two reasons. 
-First, it can be powered externally using voltage ranging from \SI{1.8}{\volt} to \SI{3.3}{\volt} that allow us to set the digital pins threshold to match the operating level of \system  that operates at \SI{2.2}{\volt}. Second, the Launchpad has USB connection to communicate with the computer which enable us to program it to send the status of the MCU and peripherals availability along the timestamps through UART communication to the computer and be saved into a file for later analysis. 
-
+To get the total sensing coverage we add the time windows that covered by all received samples, remove any time overlaps, and subtract the result from the total emulation time. 
+%Figure~\ref{fig:sensing_Coverage_Illustration} illustrates mapping the sensor reading time stamp to emulation time and sensing coverage calculation. \hey{for me the figure is super confusing. I think it introduces way more complexity than is needed and will probably create more problems than it solves. I think we either need a simpler figure, or we could remove it. Sensor coverage is intuitively and visually a very simple idea. By mathing it to death, you're making it harder than needs to be. Also, your figure seems to ignore the fact that we're dealing with intermittent systems, which is partially why this metric is useful here. Right?}
+%\begin{figure}[ht]
+% \centering
+ % \includegraphics[width=\linewidth]{figs/SensingCoverageIllustration.pdf}  
+  %\caption{Sensing Coverage Illustration. First: mapping the sensor reading timestamp t\textsubscript{i} to the energy emulation time te\textsubscript{i} by subtracting the first sensor timestamp t\textsubscript{1} from the packet received time T\textsubscript{RP} then the following mapped timestamp is obtained by subtracting the timestamp t\textsubscript{i} from the previous mapped emulation timestamp te\textsubscript{i-1}. Second: getting the all the total covered time by adding and subtracting a periodic sensing interval T\textsubscript{s} and removing any overlaps.}
+ % \label{fig:sensing_Coverage_Illustration}
+%\end{figure}
+%
 \subsection{Synthetic Energy Trace Experiments}
-%\note{I'm not sure if Controlled vs Real is the right way to describe these. Both are ``Controlled''. You don't have a single in-the-wild experiment in here where you just put the device on someone and saw what happened. Also, your application is ``Real'' in all cases. Maybe use ``Synthetic''? - fixed AA}
-\note{Also, there is a lot of common ground between your two sections. Have you considered other ways to break this up? Maybe pull out things that are common between the two sets of experiments and describe them before breaking up? Not sure, just something to think about/discuss. I tried to do that but not sure if I did it right. AA}
-In this section we show the favorite\hey{I would not call them ``favorites''. It's too cute and makes your science sound sketchy. Before you call them anything, explain what they are --- example traces with harvesting patterns that illustrate the strengths and weaknesses of each capacitor size.} harvested energy pattern for each hardware configuration and how \system is able to provide a compromise solution in each favorite harvested condition for each hardware option and best-of-both options when their favorite scavenged patterns are combined. 
+%\note{Also, there is a lot of common ground between your two sections. Have you considered other ways to break this up? Maybe pull out things that are common between the two sets of experiments and describe them before breaking up? Not sure, just something to think about/discuss. I tried to do that but not sure if I did it right. AA}
+In this section we show example traces with harvesting patterns that illustrate the strengths and weaknesses of each capacitor size. \system is able to provide a compromise solution in each favorite harvested condition for each hardware option and best-of-both options when their favorite scavenged patterns are combined. 
+%the favorite\hey{I would not call them ``favorites''. It's too cute and makes your science sound sketchy. Before you call them anything, explain what they are --- example traces with harvesting patterns that illustrate the strengths and weaknesses of each capacitor size.} harvested energy pattern for each hardware configuration and how
+
 
 %In order to show the benefit of using \system over large energy buffer for long-running or small capacitor for fast start up, we used an intermittent controlled harvested energy ranges from low to high.
 %\note{This sentence is feels like it's trying to say a lot, maybe too specifically, and it's just confusing. FWIW, I like that it tries to provide motivation! Isn't the point of this section to highlight the different modes---the advantages of smaller and larger capacitors, and \system's ability to provide a compromise or best-of-both option?fixed AA}
-
-
 %\note{Starting a sentence with a part number feels very abrupt. At the very least add an article (``An''), though a motivating clause might also be good. Also, is there any motivation for why we use the launchpad? Or is it an arbitrary choice? Arbitrary is fine, but I just wanted to check, since I seem to recall their being a reasons. }
-
-
-
+%
 \noindpar{Application}
 We used indoor temperature sensing application, where the temperature is sensed periodically and sent to a base station.
-In this application, the MCU wakes up from sleep(LPM3) every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor\hey{cite if you haven't elsewhere} and send the value through the CC1101 radio when it's storage capacitor is charged.\hey{you previously said that you send multiple readings. Be accurate and consistent here.} When the radio is not available, readings are stored in FRAM along with their timestamps and sent later when energy is available.\hey{what happens if you get too great a backlog of data? I like that you're being concise, but make sure you fully explain what you're doing.}
+In this application, the MCU wakes up from sleep(LPM3) every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor~\cite{TMP35_datasheet} and send the value through the CC1101 radio when it's storage capacitor is charged.\hey{you previously said that you send multiple readings. Be accurate and consistent here.} When the radio is not available, readings are stored in FRAM along with their timestamps and sent later when energy is available.\hey{what happens if you get too great a backlog of data? I like that you're being concise, but make sure you fully explain what you're doing.}
 
 \noindpar{Energy traces recording} three different harvested patterns are generated using a light box. 
 The box consists of a car headlight controlled by Arduino Duemilanove and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light. 
@@ -73,7 +66,6 @@ The third energy trace is \SI{20}{\minute} combination of previous two pattern t
 
 We run nine experiments where each one of the three recorded energy traces is emulated for each hardware configurations. 
 We repeated these nine experiments \SI{3}times and we calculated the average availability of both the MCU and peripherals, as well as the sensing coverage.
-
 
 \noindpar{Results:}
 \textbf{\textit{Intermittent low Energy Traces}}: Under this harvested condition the small energy buffer behaves the best followed by \system where both turn on early, get sensor reading and send it to the base station due to their small main buffer that charge quickly and allow the other peripherals to charge up. 
