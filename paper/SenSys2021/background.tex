@@ -22,6 +22,7 @@ for continuous operation several hours of the day when the harvested energy is a
 Although this method attempts to increase the availability and atomic tasks completion, it wastes energy due to supercapacitor high current leakage beside taking long time to charge when the harvested energy is insufficient. Alongside these drawback of using a very large capacitor, the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy resulted in system failure and less completed tasks under unpredictable harvested energy~\cite{jhester:ufop:sensys} \hey{again, why are you telling me this?}.   
 %
 In addition, different components operate at different voltage levels which require extra hardware (\eg~DC booster, voltage regulator) and increase the overall system power consumption.
+
 %2-Capybara
 Therfore, Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and smooth execution of large energy storage to ensure atomic tasks completion by configuring a chain of capacitors during run time.
 This flexibility comes with energy cost that required the microcontroller to be active most of the time to match the tasks with the selected energy banks. Despite they tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time, the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time.
