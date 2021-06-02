@@ -17,44 +17,51 @@ adjustmentValue <- as.integer(args[4])
 MaxTime <- max(max(LargeCap_data$endTime),max(SlushCap_data$endTime), max(SmallCap_data$endTime))
 adjustaxis<- adjustmentValue - MaxTime
 xMax<- MaxTime + adjustaxis
+
+
 p1 <- ggplot(LargeCap_data , aes(color=Part))+geom_segment( aes(x= startTime, xend= endTime , y= Part, yend= Part ), size =4)+ scale_x_continuous(expand = c(0, 0),n.breaks =11, limits=c(0,xMax))+theme(legend.position = "none",
-plot.margin = margin(1, 1, 0.1, 0.5, "cm"),
+plot.margin = unit(c(-2,1,1,0.5),"cm"), #c(bottom,left,top,right)
 panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
-#axis.title.y = element_blank(),
-#axis.text.x = element_blank(),
+#axis.title.x = element_blank(),
+axis.title.y = element_text(hjust= 0.1),
 axis.text.y = element_text(face = "bold", hjust = 0, size = 10),
 axis.line.x = element_line(color="black", size = 0.5),
-plot.title = element_text(size = 16,hjust = 0.45,vjust = 0.5),
-panel.background = element_blank()) +ggtitle("Large Cap")+
-scale_color_manual(values=c("MCU"="darkolivegreen4", "Radio"="coral1", "Sensor"="deepskyblue2"))+
-xlab("Time in (s)")+scale_y_discrete(expand=c(0, 2.2))+ylab("Availability")
+plot.title = element_text(size = 16,hjust = 0.45,vjust = -17)
+,panel.background = element_blank()
+) +ggtitle("LargeCap")+
+scale_color_manual(values=c("MCU"="darkolivegreen4","Sensor"="deepskyblue2","Radio"="coral1"))+
+scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2, 2)), drop=FALSE)+ylab("Availability")+xlab("Time in (s)")
 
 
 p2<- ggplot(SlushCap_data, aes(color=Part) )+geom_segment( aes(x = startTime, xend= endTime, y=Part, yend = Part ), size =4)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax))+theme(legend.position = "none",
-plot.margin = margin(1, 1, 0.1, 0.5, "cm"),
+plot.margin = margin(-2, 1, 1, 0.5, "cm"),  #top, right, bottom, left
 panel.grid = element_blank(),
+#axis.title.x = element_blank(),
+axis.title.y = element_text(hjust= 0.1),
 axis.ticks.y = element_blank(),
-plot.title = element_text(size = 16,hjust = 0.45, vjust = 0.5),
+plot.title = element_text(size = 16,hjust = 0.45, vjust = -17),
 axis.line.x = element_line(color="black", size = 0.5),
 axis.text.y = element_text(face = "bold", hjust = 0, size = 10),
-panel.background = element_blank())+
-ggtitle("Slush Cap")+
-scale_color_manual(values=c("MCU"="darkolivegreen4", "Radio"="coral1", "Sensor"="deepskyblue2"))+
-xlab("Time in (s)")+scale_y_discrete(expand=c(0,2.2))+ylab("Availability")
+panel.background = element_blank()
+)+
+ggtitle("Stash")+
+scale_color_manual(values=c("MCU"="darkolivegreen4", "Sensor"="deepskyblue2", "Radio"="coral1"))+
+scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2, 2) ),drop=FALSE)+ylab("Availability")+xlab("Time in (s)")
 
 
-p3<- ggplot(SmallCap_data,aes(color= Part))+geom_segment( aes(x = startTime , xend= endTime, y= Part , yend= Part), size =4)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax))+ theme(legend.position = "none",
-plot.margin = margin(1,1, 0.1, 0.5, "cm"),  #c(bottom, left, top, right)
+p3<- ggplot(SmallCap_data,aes(color= Part))+geom_segment( aes(x = startTime , xend= endTime, y= Part , yend= Part), size =4)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax),position = "bottom")+ theme(legend.position = "none",
+plot.margin = margin(-2,1, 1, 0.5, "cm"),  #c(bottom, left, top, right)
 panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
-#axis.title.y = element_blank(),
-plot.title = element_text(size = 16,hjust = 0.45, vjust = 0.5),
+axis.title.y = element_text(hjust= 0.1),
+plot.title = element_text(size = 16,hjust = 0.45, vjust = -17),
 axis.line.x = element_line(color="black", size = 0.5),
 axis.text.y = element_text(face = "bold", hjust = 0, size = 10),
-panel.background = element_blank())+
-ggtitle("Small Cap") +xlab("Time in (s)")+scale_y_discrete(expand=c(0, 2.2))+
-scale_color_manual(values=c("MCU"="darkolivegreen4", "Radio"="coral1", "Sensor"="deepskyblue2"))+ylab("Availability")
+panel.background = element_blank()
+)+
+ggtitle("SmallCap") +xlab("Time in (s)")+scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2,2)),drop=FALSE)+
+scale_color_manual(values=c("MCU"="darkolivegreen4",  "Sensor"="deepskyblue2", "Radio"="coral1"))+ylab("Availability")
 
 
 
