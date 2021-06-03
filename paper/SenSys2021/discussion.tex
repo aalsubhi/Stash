@@ -14,9 +14,9 @@ Another limitation of the current prototype is the power overhead of the chargin
 \noindpar{Applications:} \system enables low-power sensing applications that use multiple peripherals operate at different voltage levels. \system is most useful for applications deployed where harvested energy is changing very quickly and unpredictably. This pattern of harvesting can be found in any computational RFID applications \eg inventory management and building and activity monitoring where RF signals come in burst intermittently, as well as solar-powered mobile applications for human activity monitoring and animal tracking. 
 
 \subsection{Future Work}
-We would like to extend our work to take advantage of the energy during the peak time to implement a run time adaptation (\eg increasing the sampling rate), and support lifelong machine learning~\cite{nirjon2018lifelong} without scarifying the main tasks of tiny intermittent systems.  
+We would like to extend our work to take advantage of the energy during periods of energy abundance to implement a run time adaptation (\eg increasing the sampling rate), and support lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main tasks requirements of intermittently powered systems.  
 
-Current \system design uses a single large capacitor to store the excess energy, we are planing to extend it to use multi tears storage similar to the technique used in the time keeper CHRT~\cite{de2020reliable} where each hierarchy is automatically start to charge when the previous one is fully charged. That way the benefit of the excess energy would be maximized without effecting the early start of the system or add any complexity on the software decision. 
+The current \system design uses a single large capacitor to store the excess energy.  We are planing to extend it to use a multi-tear storage similar to the technique used in the time keeper CHRT~\cite{de2020reliable} where each hierarchy is automatically start to charge when the previous one is fully charged. This way the benefit of the excess energy would be maximized without effecting the early startup of the system or add any complexity on the software decision. 
  
  
  
