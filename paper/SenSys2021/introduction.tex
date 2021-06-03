@@ -32,16 +32,20 @@ Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor 
 %
 Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
 %
-however, Capybara ignores harvesting conditions, requires the MCU to be on for the energy storage configuration missing the quick burst when coming at the same time of the system rebooting.
+however, Capybara ignores harvesting conditions and its MCU must be turned on when reconfiguring the device's energy storage.
+%
+This can delay reactions and the device may miss opportunities as energy harvesting conditions fluctuate, and designers must still decide between storing more energy (large capacitor) and taking action quickly (small capacitor)---and many applications benefit from both.
 
-%One difference is that they focus on changing task needs and reactive applications (harvester may not give you the energy you need when you need it), but not the impact of the harvesting conditions. Also, did they look at the cost of compromise (their overhead)?
 
 
  % this is the main motivation in stash
-None of the above proposed methods consider a mobile scenario where the harvested energy is unstable and changing very fast, unpredictably. In such harvesting conditions, intermittent sensors need dynamic energy storage support both low and high harvested energy states without introducing any latency that leads to miss the energy burst. 
-%In such harvesting conditions, the run time configurable energy buffers might miss the quick burst before allocating it to a certain task when coming at the same time of the system rebooting where the MCU tries to reconfigure the power banks.
+None of the above proposed methods consider a mobile scenario where the harvested energy is unstable and changing very fast, unpredictably. 
+In such harvesting conditions, intermittent sensors need dynamic energy storage support both low and high harvested energy states without introducing any latency that leads to miss the energy burst. 
 
-As a result, we present \system, a flexible energy storage approach that improves the availability of intermittent systems. It allows batteryless sensor devices to store excess harvested energy, without sacrificing fast charge-up times and availability for the system and its peripherals under low harvesting condition. Also, \system provides over-voltageprotection for the system with a minimum poweroverhead compared to use a Zener diode that suffers from the  leakeage current, impacting the batteryless sensor performance. \hey{I'm trying to justify why our voltage protection is better than using the commonly used method. Any idea ? AA}
+This paper addresses this issue with \system, a flexible energy storage approach that extends energy storage for times of energy abundance, without sacrificing speedy recovery times and the ability to take advantages of short bursts of harvested energy when energy is scarce. 
+
+
+\hey{I think this overvoltage protection is an afterthought. It's something that we should have added to UFoP or Flicker. We should mention it, but I don't think it goes in the introduction. ``Also, \system provides over-voltageprotection for the system with a minimum poweroverhead compared to use a Zener diode that suffers from the leakeage current, impacting the batteryless sensor performance.'' }
 
 The contributions of this paper include:
 
