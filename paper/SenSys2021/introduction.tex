@@ -36,21 +36,16 @@ however, Capybara ignores harvesting conditions and its MCU must be turned on wh
 %
 This can delay reactions and the device may miss opportunities as energy harvesting conditions fluctuate, and designers must still decide between storing more energy (large capacitor) and taking action quickly (small capacitor)---and many applications benefit from both.
 
-
-
  % this is the main motivation in stash
 None of the above proposed methods consider a mobile scenario where the harvested energy is unstable and changing very fast, unpredictably. 
 In such harvesting conditions, intermittent sensors need dynamic energy storage support both low and high harvested energy states without introducing any latency that leads to miss the energy burst. 
 
 This paper addresses this issue with \system, a flexible energy storage approach that extends energy storage for times of energy abundance, without lengthening recovery times and allowing devices to take advantage of short bursts of harvested energy when energy is scarce. 
 
-
-\hey{I think this overvoltage protection is an afterthought. It's something that we should have added to UFoP or Flicker. We should mention it, but I don't think it goes in the introduction. ``Also, \system provides over-voltageprotection for the system with a minimum poweroverhead compared to use a Zener diode that suffers from the leakeage current, impacting the batteryless sensor performance.'' }
-
 Specifically, this paper makes the following contributions:
 
 \begin{compactenum}
 	\item We describe \system, a new hardware technique that allows batteryless devices to use excess harvested energy without effecting the early start of the batteryless system under low energy.
-	\item We provide a reference \system implementation that extends the Flicker hardware platform, and which will be made available to the research community at the time of publication. 
+	\item We provide a reference \system implementation that extends the Flicker hardware platform~\cite{hester2017flicker}, and which will be made available to the research community at the time of publication. 
 	\item We evaluate \system using a range of synthetic and real recorded solar energy traces and two applications: indoor temperature sensing and human activity monitoring. These experiments compare \system to two other hardware configurations using small and large main capacitors to illustrate both the trade off between starting up quickly and using excess energy to enable longer run times and how \system provides a compromise between these options.
 \end{compactenum}
