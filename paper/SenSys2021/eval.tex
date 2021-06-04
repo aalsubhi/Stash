@@ -149,14 +149,22 @@ We repeat each experiments 3~times and calculate the average availability of bot
 
 \noindpar{Results:}
 
-\textbf{\textit{Sporadic low energy traces}}: Under this harvested condition the small energy buffer behaves the best followed by \system where both turn on early, get sensor reading and send it to the base station due to their small main buffer that charges quickly and allows the other peripherals to charge up quickly. 
-In contrast, a large energy buffer struggles in such energy condition due to its slow charging rate that impacting the other peripherals charging states. Figure~\ref{fig:LargeCapWorst_availability} shows the availability of the microcontroller, temperature senor, and radio in all three hardware settings under low energy harvesting. MCU turns on early in both SmallCap and \system. Around \SI{10}{\second} from the beginning of the \iv emulation, the MCU is on in SmallCap and at \SI{14}{\second} in \system.
-It takes longer in LargeCap to startup (around \SI{96}{\second}). 
-The availability of the temperature sensor follows the same pattern where it is charged fast in both SmallCap and \system, and slow in LargeCap. 
-Temperature sensor is ready to use at \SI{25}{\second} in SmallCap and at \SI{29}{\second} in \system where it is available at \SI{153}{\second} in LargeCap. 
-Radio is not available for the entire \SI{15}{\minute} of the emulation in LargeCap where it is available for the first time during the entire energy emulation period at \SI{123}{\second} and at \SI{130}{\second} in SmallCap and \system respectively.
-Although the radio is more available in SmallCap than \system, the difference is small, resulting in sending 1 more packet compared to \system setting. 
-As result, the sensor coverage is affected by the early startup of the MCU and the sensor as well as the the radio availability which reflects in higher coverage in SmallCap followed by \system where the latter provides 2\% less coverage than the first one, and zero coverage in LargeCap configuration because the radio never turns on to communicate the sensor readings to the base station as shown in Figure~\ref{fig:LargeCapWorst_sensing_Coverage}.
+The \textbf{\textit{sporadic low-energy trace}} results are shown in Figures~\ref{fig:LargeCapWorst_availability} and~\ref{fig:LargeCapWorst_sensing_Coverage}.
+Under these conditions, quick startup is the key to a device's success.
+SmallCap charges most quickly, followed by \system.
+Due to their small main capacitors, both are able to start up, get a sensor reading and send it to the base station, before the available energy expires.
+
+In contrast, the LargeCap configuration struggles.
+Its large main capacitor charges more slowly and leaks more energy.
+This impacts the other peripherals charging states.  
+As shown in Figures~\ref{fig:LargeCapWorst_availability}, it's MCU does eventually charge up, albeit nearly 87~seconds after the others.
+The temperature sensor follows the same pattern, where it is ready use in SmallCap and \system after \SI{25}{\second} and \SI{29}{\second} respectively, but takes \SI{153}{\second} in LargeCap.
+Throughout the entire 15-minute experiment, the LargeCap configuration's radio never becomes available, while both SmallCap and \system are able to start sending packets after roughly 2~minutes. 
+
+Whether we consider availability or sensor coverage, SmallCap has a slight edge over \system.
+The difference is small, amounting to 1~additional packet transmission and a 2\% difference in sensor coverage. 
+%
+This difference is consistent across runs, and is likely due to the overhead of \system's additional components and circuitry which incur a small amount of additional current draw.
 
 \textbf{\textit{Sporadic high energy traces}}: This harvested condition shows the advantage of using LargeCap over the other two hardware configurations, where it behaves the best among them followed by \system. 
 Unlike the small energy buffer which performs poorly under this harvesting condition and is not able to hold the charge to operate during the energy abandoned time that comes after a burst period.   
