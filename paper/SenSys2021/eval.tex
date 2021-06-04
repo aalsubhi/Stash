@@ -1,35 +1,120 @@
 \section{Evaluation}
 \label{sec:evaluation}
-To show the flexibility provided by \system without adding complicated software decisions under different harvested energy patterns compared to the state of the art in managing the harvested energy, we evaluate \system under both synthetic and real harvested energy traces using Ekho~\cite{ekho-sensys} to record and emulate the \iv curves. 
-In both evaluations, we compare \system to two different hardware configurations: \textit{SmallCap} and \textit{LargeCap}.
-Both use the Flicker compute core,  sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.
-The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, and adding a \system peripheral with a \SI{220}{\micro\farad} extra storage capacitor.  
+The goal of \system is to allow intermittent devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions.
 %
-To eliminate the effects of manufacturing- and other board-to-board variations, we used the same Flicker compute core, radio, and sensor peripherals for all configurations with respect to each configuration needs.
+In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real energy traces.
 %
-We also completely discharge all capacitors before running each experiment in order to eliminate any residual energy from prior experiments.
-% 
-We measure the three hardware options in terms of availability, and sensing coverage. We monitor the the MCU and other peripherals availability under different harvested patterns to see how they are affected by the energy storage size. In our evaluation, time is a critical aspect of the comparison among the three hardware options. 
-We want to see when the MCU and other peripherals become available from the moment of starting the energy traces emulation. Using unprogrammable monitoring tools that required a manual operation are prone to error and give an inaccurate comparison result.
-We look for a monitoring tool that we can program to start automatic recording simultaneously when the energy traces are emulated.  
-Conventional measurement techniques, like scopes and data acquisition device~(DAQs) have input bias currents that --- while benign in many systems --- significantly affect our experiments.
-As result, we use MSP430FR5994 Launchpad~\cite{MSP430FR5994} for two reasons. 
-First, it can be powered externally using voltage ranging from \SI{1.8}{\volt} to \SI{3.3}{\volt} that allow us to set the digital pins threshold to match the operating level of \system that operates at \SI{2.2}{\volt}. Second, the Launchpad has USB connection to communicate with the computer which enable us to program it to send the status of the MCU and peripherals availability along the timestamps through UART communication to the computer and be saved into a file for later analysis. 
+For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces and emulate the surfaces for each experimental run.
 
-Since the availability of the MCU and the other peripherals don't indicate a task completion and distribution, we calculate the sensing coverage as in~\cite{sorber2007eon} for the entire emulated period based on the received radio packet at a base station. 
-The radio packet contains the most recent six readings along with their timestamps. 
-In the applications we use to evaluate \system, an internal timer is used to fire periodically at fixed time window T\textsubscript{s} to record the timestamp of the sensor reading t\textsubscript{i} beside the off time estimated by CusTARD~\cite{hester2016persistent} for accurate sensing timestamps and a fair comparison of the sensing coverage of the three hardware configurations. 
-For each received sensor reading, a T\textsubscript{s} time before and after the reading's time stamp is considered covered.
 
-The challenge we face in sensing coverage calculation is mapping the received timestamp for each sensor reading to the energy emulation time. 
-To do the mapping, we subtract the packet received time T\textsubscript{RP} from \iv curve start emulation time to get the packet received time in seconds from the beginning of the energy traces emulation which is recorded using the computer real time clock. 
-Then mapped the timestamp of sensor reading to the emulation time te\textsubscript{i} by subtracting the time stamp of the first reading t\textsubscript{1} from the packet received time in second.
- The rest of the sampling time stamps are mapped to the emulation time by subtracting the received timestamp t\textsubscript{i} from the previous mapped emulation timestamp. 
-To get the total sensing coverage we add the time windows that covered by all received samples, remove any time overlaps, and subtract the result from the total emulation time. 
+\noindpar{Hardware Configurations.} Throughout our evaluation, we compare \system to two different hardware configurations: \textit{SmallCap} and \textit{LargeCap}.
+Both use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.
+The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, except for an additional \system peripheral with a \SI{220}{\micro\farad} storage capacitor.  
+%
+To eliminate the effects of manufacturing and other board-to-board variations, we used the same Flicker compute core, radio, and sensor peripherals for all configurations and varied only the main capacitor sizes and the presence of the \system peripheral.
+%
+We completely discharge all capacitors before each experiment in order to remove any residual energy from prior experiments.
+
+
+\noindpar{Metrics.} 
+In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage. 
+One useful consequence of using federated energy storage is that we are able to record when each system component (MCU,sensors, and radio) is \emph{available}, or charged up enough to use.
+A radio is considered \emph{available} when it has enough energy to send a message.
+A sensor is \emph{available} when it has enough energy to collect a measurement.
+The MCU is available when it is powered on and able to perform computations.
+
+We monitor the availabilty of the MCU, sensor, and radio components throughout each experimental run, by measuring the MCU's regulated power input and the interrupt signal that each federated peripheral uses to notify the MCU when the peripheral is available. 
+%
+The typical input sampling currents for analog measurement devices, like oscilloscopes and data acquisition devices~(DAQs) --- while inconsequential in most system evaluations --- significantly affect our results and the correct operation of our test devices.
+%
+Instead, we use a Texas Instruments MSP430FR5994 Launchpad~\cite{MSP430FR5994}, and measure only digital inputs, which draw much less current. 
+%
+We power the launchpad at \SI{2.2}{\volt} to match the test device's logic levels, and program the launchpad to report pin state changes (from high to low and low to high) and the time stamps of those changes to a connected laptop using its USB connection.
+%
+By reporting state changes only, we are able to monitor availability with sub-\si{\micro\second} accuracy.
+ 
+While the availability of the MCU and the other peripherals provide insights into what a device could do at a particular time, it does not tell us how much useful work the device actually completed. 
+%
+For this, we use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.  
+%
+Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how the sensor readings are distributed). 
+
+
+In our experiments, we use periodic sensing applications that try to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be covered by the reading.
+%
+An internal timer is used to time sensor readings, and a CusTARD-style capacitive timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. 
+%
+To provide redundancy in case of packet loss, each radio packet contains the most recent six readings along with their timestamps. 
+%
+Using both the reading timestamps and the base station receive time, we map each reading to a window of covered time, and compute the sensor coverage of the experimental run by adding up all of the covered windows, minus any overlaps.
+
+
+\begin{figure}[t]
+\begin{subfigure}[b]{0.40\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=\textwidth]{figs/LargeCapWorst_15m_3mLow1p1_3moff_t1.pdf}  
+  \caption{availability of MCU and the peripherals}
+  \label{fig:LargeCapWorst_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.25\textwidth}
+ \centering
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff.pdf}  
+  \caption{Sensor Coverage}
+  \label{fig:LargeCapWorst_sensing_Coverage}
+\end{subfigure}
+\caption{The behaviors of the three hardware options under intermittent low harvested energy. This harvested condition shows the strength of using the SmallCap, the weakness of the LargeCap, and the comprise behavior of \system. (a) MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap setting. (b) SmallCap gives the highest sensing coverage followed by \system where LargeCap has zero coverage because the radio never turned on under this low harvested energy.}
+\label{fig:LargeCapWorst}
+\end{figure}
+
+
+\begin{figure}[t]
+  \centering
+\begin{subfigure}[b]{.40\textwidth}
+  % include first image
+  \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t1.pdf}  
+  \caption{availability of MCU and the peripherals}
+  \label{fig:SmallCapWorst_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.25\textwidth}
+ \centering
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff.pdf}  
+  \caption{Sensor Coverage}
+  \label{fig:SmallCapWorst_sensing_Coverage}
+\end{subfigure}
+\caption{The behaviors of the three hardware options under intermittent high harvested energy. This harvested illustrates the LargeCap's strength, SmallCap's weakness and the comprise solution provided by \system. (a)The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallCap where they fail frequently. Although radio has more availability in LargeCap compared to \system,  it is distributed across the emulation period and \system was able to communicate all sensed values to the base station. (b) The highest sensing coverage is given by LargeCap setting followed by \system, where SamllCap provides the lowest compared to them due to its small main cap that does not hold the enough energy to survive during the off time coming after an energy burst. }
+\label{fig:SmallCapWorst}
+\end{figure}
+
+
+\begin{figure}[t]
+\begin{subfigure}[b]{.4\textwidth}%.40
+  \centering
+  % include first image
+  \includegraphics[width=\textwidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1.pdf}  
+  \caption{availability of MCU and the peripherals}
+  \label{fig:SlushCapBest_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.25\textwidth} %.25
+ \centering
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
+  \caption{sensing Coverage}
+  \label{fig:SlushCapBest_sensing_Coverage}
+\end{subfigure}
+\caption{The behaviors of the three hardware options under intermittent high and low harvested energy, where the low traces last till the\SI{720}{second} then the high ones start till the\SI{1200}{second}. This harvested condition shows \system flexibility which is resulted in best availability compared to the two hardware solutions. (a) early startup for MCU, temperature sensor and radio under low harvested energy in both Smallcap and \system. More availability of MCU and temperature sensor in both LargeCap and \system under intermittent high harnessed energy. (b) \system provides the highest sensing coverage compared to the SmallCap and LargeCap hardware solutions. This increasing in sensing coverage is resulted from \system flexibility where it enables the intermittent sensor device to startup early under harvested low energy and takes the advantage of the burst period to extend the system availability without adding any complicated software decision. }
+\label{fig:SlushCapBest}
+\end{figure}
 
 %
 \subsection{Synthetic Energy Trace Experiments}
-In this section we show example traces with harvesting patterns that illustrate the strengths and weaknesses of each capacitor size. \system is able to provide a compromise solution or best-of-both options. 
+In this section we show example traces with harvesting patterns that illustrate the strengths and weaknesses of each capacitor size. 
+\system is able to provide a compromise solution or best-of-both options. 
 %
 
 \noindpar{Application:}
@@ -77,67 +162,7 @@ The last \SI{8}{\minute} of the harvested energy emulation, \system behaves clos
 MCU and temperature sensors are on the entire \SI{8}{\minute} of energy emulation in both LargeCap and \system where they fail frequently in the SmallCap setting. 
 Despite the availability of the radio is more in LargeCap compared to \system, it is distributed across the period of emulation and was able to send the all sensor readings to the base station. 
 
-\begin{figure}[t]
-\begin{subfigure}[b]{0.40\textwidth}
-  \centering
-  % include first image
-  \includegraphics[width=\textwidth]{figs/LargeCapWorst_15m_3mLow1p1_3moff_t1.pdf}  
-  \caption{availability of MCU and the peripherals}
-  \label{fig:LargeCapWorst_availability}
-\end{subfigure}
-\par
-\begin{subfigure}[b]{.25\textwidth}
- \centering
-  % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff.pdf}  
-  \caption{sensing Coverage}
-  \label{fig:LargeCapWorst_sensing_Coverage}
-\end{subfigure}
-\caption{The behaviors of the three hardware options under intermittent low harvested energy. This harvested condition shows the strength of using the SmallCap, the weakness of the LargeCap, and the comprise behavior of \system. (a) MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap setting. (b) SmallCap gives the highest sensing coverage followed by \system where LargeCap has zero coverage because the radio never turned on under this low harvested energy.}
-\label{fig:LargeCapWorst}
-\end{figure}
 
-
-\begin{figure}[t]
-  \centering
-\begin{subfigure}[b]{.40\textwidth}
-  % include first image
-  \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t1.pdf}  
-  \caption{availability of MCU and the peripherals}
-  \label{fig:SmallCapWorst_availability}
-\end{subfigure}
-\par
-\begin{subfigure}[b]{.25\textwidth}
- \centering
-  % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff.pdf}  
-  \caption{sensing Coverage}
-  \label{fig:SmallCapWorst_sensing_Coverage}
-\end{subfigure}
-\caption{The behaviors of the three hardware options under intermittent high harvested energy. This harvested illustrates the LargeCap's strength, SmallCap's weakness and the comprise solution provided by \system. (a)The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallCap where they fail frequently. Although radio has more availability in LargeCap compared to \system,  it is distributed across the emulation period and \system was able to communicate all sensed values to the base station. (b) The highest sensing coverage is given by LargeCap setting followed by \system, where SamllCap provides the lowest compared to them due to its small main cap that does not hold the enough energy to survive during the off time coming after an energy burst. }
-\label{fig:SmallCapWorst}
-\end{figure}
-
-
-\begin{figure}[t]
-\begin{subfigure}[b]{.4\textwidth}%.40
-  \centering
-  % include first image
-  \includegraphics[width=\textwidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1.pdf}  
-  \caption{availability of MCU and the peripherals}
-  \label{fig:SlushCapBest_availability}
-\end{subfigure}
-\par
-\begin{subfigure}[b]{.25\textwidth} %.25
- \centering
-  % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
-  \caption{sensing Coverage}
-  \label{fig:SlushCapBest_sensing_Coverage}
-\end{subfigure}
-\caption{The behaviors of the three hardware options under intermittent high and low harvested energy, where the low traces last till the\SI{720}{second} then the high ones start till the\SI{1200}{second}. This harvested condition shows \system flexibility which is resulted in best availability compared to the two hardware solutions. (a) early startup for MCU, temperature sensor and radio under low harvested energy in both Smallcap and \system. More availability of MCU and temperature sensor in both LargeCap and \system under intermittent high harnessed energy. (b) \system provides the highest sensing coverage compared to the SmallCap and LargeCap hardware solutions. This increasing in sensing coverage is resulted from \system flexibility where it enables the intermittent sensor device to startup early under harvested low energy and takes the advantage of the burst period to extend the system availability without adding any complicated software decision. }
-\label{fig:SlushCapBest}
-\end{figure}
 
 \subsection{Real Energy Traces Experiment}
 We evaluate \system and compare it to SmallCap and LargeCap in a mobile application where harnessed energy varies unpredictably to show the flexibility provided by \system under such harvested conditions that resulted in more sensing coverage compared to the other two hardware options. 
