@@ -166,14 +166,21 @@ The difference is small, amounting to 1~additional packet transmission and a 2\%
 %
 This difference is consistent across runs, and is likely due to the overhead of \system's additional components and circuitry which incur a small amount of additional current draw.
 
-\textbf{\textit{Sporadic high energy traces}}: This harvested condition shows the advantage of using LargeCap over the other two hardware configurations, where it behaves the best among them followed by \system. 
-Unlike the small energy buffer which performs poorly under this harvesting condition and is not able to hold the charge to operate during the energy abandoned time that comes after a burst period.   
-MCU turns on early in all hardware configurations with small differences: at \SI{2}{\second} in both SmallCap, and \system and at \SI{6}{\second} in LargeCap. 
-Also, temperature sensor is available for first time at \SI{3}{\second} in both SmallCap, and \system and at \SI{9}{\second} in LargeCap.
-The same happens to radio where it is available in all hardware settings at very close time as it appears in Figure~\ref{fig:SmallCapWorst_availability}. 
-The key finding here is that \system benefits from the excess energy and behaves as LargeCap under high intermittent energy patterns and gives the advantage of long execution compared to SmallCap that fails frequently. 
-Even thought the radio is more available in LargeCap than in \system, its availability in \system is distributed along the entire \iv emulation period which guarantees a good coverage similar to LargeCap (only 1\% less coverage than the LargeCap) as shown in Figure~\ref{fig:SmallCapWorst_sensing_Coverage}.  
-SmallCap has the worst sensor coverage among all the three (66\%) due to it is small energy storage that doesn't last long when the energy is abandon. 
+The \textbf{\textit{sporadic high energy traces}} results, shown in Figures~\ref{fig:SmallCapWorst_availability} and~\ref{fig:SmallCapWorst_sensing_Coverage} demonstrates the other side of the capacitor size tradeoff.
+In contrast to the previous trace, now energy is abundant, and the keys to success are storing and using that energy effectively.
+%
+With more light and more energy, all three configurations charge quickly. 
+SmallCap and \system still start first, with their MCUs turning on roughly 4 seconds before LargeCap. 
+%
+Both sensors and radio follow the same pattern.
+%
+And, if the period of abundant energy were to continue indefinitely, SmallCap and \system, would likely still maintain a small and likely insignificant advantage, thanks to their small head start.
+%
+When darkness comes, however, LargeCap and \system's extra stored energy provides a significant advantage, allowing both configurations to continue to operate, while SmallCap quickly loses power until the next energy burst returns.
+
+In terms of both availability and sensor coverage, LargeCap consistently outperforms \system, but once again the difference is small.
+We can see that LargeCap's radio is more available than \system's, but \system's transmission opportunity are still many and well-distributed across the entire emulation period---acheiving a sensor coverage of only 1\% less than LargeCap).
+In contrast, SmallCap consistently trails the other two with significantly worse sensor coverage~(66\%) due to it's more frequent power outages during periods of darkness. 
 
 \textbf{\textit{Intermittent low and high energy traces}}: Combining the harvested conditions that showed the strength of both small and large energy buffers, manifests the advantage of \system over both options in term of providing the best sensor coverage compared to using one of the hardware settings as shown in Figure~\ref{fig:SlushCapBest_sensing_Coverage}. \system enhances the sensor coverage by~12\% and~16\% compared to the large and small main capacitor respectively. The key finding is that \system gives the battryless sensor device the flexibility of operating under low harnessed energy like the small energy bank and increasing the availability when there is excess energy similar to large energy bank as shown in Figure~\ref{fig:SlushCapBest_availability}. 
 
