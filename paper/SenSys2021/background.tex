@@ -4,26 +4,32 @@ Intermittent battery-free sensor systems that operate entirely on harvested ener
 These systems are characterized by their small size, low cost, longevity, and tiny capacitors for energy storage.
 Despite these benefits, batteryless sensing systems are difficult to design, program, debug and deploy due to the intermittent nature of energy harvesting and energy storage limitations.
 Unlike battery-operated devices with constant supply, batteryless systems suffers from multiple and arbitrary power failures, resulting in the lose of volatile memory and time, which further complicates forward progress.
-Consequently, a number of power management techniques have been explored to improve the overall availability of batteryless systems by minimizing the impact of power failures on system's operation.
+Consequently, a number of power management techniques have been explored to improve the overall availability of batteryless systems by minimizing the impact of power failures on system's operation~\cite{jhester:ufop:sensys,colin2018reconfigurable,simjee2006everlast}.
 
 Harvesting energy from sources like solar, RF, and kinetic is usually opportunistic and unpredictable, because the availability of ambient energy typically varies with time in a nondeterministic manner~\cite{kansalpowermanagement}.
-Generally, energy harvesting conditions encompass low, steady/high, or burst periods.
-\textit{Low harvested condition} refers to periods where ambient energy is harvested in trickles due to poor environmental conditions. For example, solar harvesters will experience low harvesting periods on a completely cloudy day.
-Conversely, \textit{high harvesting condition} defines periods of consistent and surplus harvested energy (solar harvesting on a bright sunny day).
-\textit{Burst harvesting condition} refers to harvesting periods where ambient energy source experience rapid fluctuations between low and high harvesting conditions. For example, solar harvesters that are temporarily obstructed by fast moving clouds or leaves of a tree.
-These changes in these harvesting conditions affects the availability and performance of intermittent battery-free systems.
+Generally, energy harvesting conditions range from periods of scarcity to abundance.
+During the period of \textit{scarcity}, devices harvest less ambient energy than is needed due to poor environmental conditions. For example, solar harvesters operating on a completely cloudy day.
+Systems operating under in this condition usually experience suboptimal performance and availability if the power management system is poorly designed.
+Conversely, during the period of \textit{abundance}, there is a surplus of ambient harvested energy such that devices can save more energy than is needed.
+We also refer to this abundance period as \textit{burst periods} through the rest of this paper.
+
 
 \noindpar{Energy buffer sizing implications and trade-offs.}
 Intermittent battery-free sensors operate by storing harvested energy in small capacitor(s), and the storage capacity of these buffers defines the active operating time and recharge duration~\cite{colin2018reconfigurable}.
 Also, these systems operate on the assumptions that charging is insignificant during active operation and that buffer charging time is considerably longer that discharge time (during active operation).
-Selecting smaller capacitors for energy storage
+Selecting smaller capacitors for energy storage will enable fast charging and allows the system to recover quickly from power failures and respond to events (\textit{reactivity}).
+However, small capacitors are unable to buffer enough energy to execute power-hungry tasks without interruption.
+Alternatively, larger capacitors enable complete execution of expensive tasks atomically without interruption (\textit{atomicity}).
+But, large capacitors take time to charge, thereby incurring longer power outages~\cite{jhester:ufop:sensys}.
 
-
-\noindpar{Power management techniques.}
-This subsection talks about current power management techniques for intermittent systems. 1) Centralized 2) Decentralized and 3) Harware-Software Codesign
+\noindpar -\hey{Perhaps include additional details about Capybara and ufop here}
 
 \noindpar{Sensor coverage.}
-This part defines sensor coverage and how it relates to energy harvesting conditions and system performance. It further summarizes the gaps in existing works and opens the way for \system.
+This is a metric we use in evaluating the performance of \system across different energy harvested conditions.
+Sensor coverage refers to .....\hey{sensor coverage definition goes here}
+Prior works have explored various techniques for designing power systems for energy harvesting sensors, and the excess energy available during the burst periods are not usually harnessed for better sensing coverage.
+\system is motivated by the need to harness excess energy in the period of abundance for better availability and coverage during the periods of scacity.
+
 
 \begin{comment}
 
