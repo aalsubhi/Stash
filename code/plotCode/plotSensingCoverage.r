@@ -14,6 +14,7 @@ scale_fill_manual(values=c("SlushCap"="darkolivegreen4","SmallCap"="deepskyblue2
 scale_y_continuous(expand = c(0, 0),n.breaks =10,limits=c(0,100))+
 theme(legend.position = "none",
 aspect.ratio = 1,
+panel.border = element_blank(),
 panel.grid = element_blank(),
 panel.background = element_blank(),
 axis.ticks.x= element_blank(),
@@ -24,7 +25,7 @@ axis.line.x = element_line(color="black", size = 0.1),
 axis.text.x = element_text(size =9,face ="bold"),
 plot.background = element_rect(
    fill = "NA",
-   colour = "black",
+   colour = "white",
    size = 0.2)
 )+
 ylab("Sensor Coverage (%)") #ggtitle("Sensing Coverage")+
