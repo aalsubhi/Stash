@@ -187,20 +187,35 @@ When faced with energy conditions that vary between those that favor small capac
 %
 Without performing any computation, \system adapts to the changing energy harvesting conditions. 
 It rarely outperforms the ideal capacitor size for a particular situation, but closely approximates it.
-And, in conditions where energy harvesting pattersn change, \system gives a batteryless sensor device the flexibility to operate under low-energy periods like a small capacitor device and effectively utilize excess energy like a large capacitor device when energy is abundant. 
+And, in conditions where energy harvesting patterns change, \system gives a batteryless sensor device the flexibility to operate under low-energy periods like a small capacitor device and effectively utilize excess energy like a large capacitor device when energy is abundant. 
+
 
 
 \subsection{Real Energy Traces Experiment}
-We evaluate \system and compare it to SmallCap and LargeCap in a mobile application where harnessed energy varies unpredictably to show the flexibility provided by \system under such harvested conditions that resulted in more sensor coverage compared to the other two hardware options. 
+In case you're wondering if the large capacitor small capacitor tradeoff occurs in real harvesting scenarios, we also evaluate \system head-to-head against SmallCap and LargeCap in a wearable activity monitoring application using a real recorded energy trace.
 
-\noindpar{Application:} We develop a continuous real time human activity monitoring application using ADXL362~\cite{ADXL362_datasheet} accelerometer. 
-Since ADXL362 consumes less than \SI{3}{\micro\ampere} at the the maximum \SI{400}{\hertz} data rate and it is needed to power continuously for the activity monitoring, we power it from Flicker VCC rather than using federated energy. 
-We set the sampling rate of ADXL362 to \SI{12.5}{\hertz} and configured the FIFO interrupt when the sample size reach 26 samples. The MCU stays in LPM4 (consumes around \SI{400}{\nano\ampere}) until received an interrupt every \SI{2.08}{\second} to read, process the acceleration data and estimate the human energy. The estimated human energy value is stored in FRAM with its timestamp as well as a global counter for number of FIFO reading which is only reset at the beginning of each experiment. Maximum 7 readings are saved in FRAM, where a new value is replacing the oldest one in the queue. 
-These values are sent to a base station when the radio's UFoP capacitor is charged and new value is placed in the queue. 
 
-\noindpar{Energy traces recording:} We record \SI{20}{\minute} of \iv curves using Ekho. 
-We place a solar panel around a user wrist and ask her to do some activity including typing, setting, and walking while recording.  
-The indoor light level was ranging from 0 to 2000~lux with the present of natural light coming from the windows. The fact that the user long sleeve that might cover the solar cell partially or completely and placing the hand in a position, \eg under the desk that bring the light level to a very low level or none. 
+\noindpar{Application:} For this experiment, we developed a continuous realtime human activity monitoring application that uses an ADXL362~\cite{ADXL362_datasheet} accelerometer to quantify the wearer's current level of activity.
+This provides sensing, processing, and communication behaviors comparable to step counters, calorie counters, and other commercially-available activity monitors. 
+
+Since the ADXL362 consumes around \SI{1.3}{\micro\ampere} at the sampling rates we use and is most energy efficient when powered continuously, using its FIFO, and waking up the MCU when it's buffer is full, we power it directly from Flicker's VCC rather than using federated energy.
+This means that it is available whenever the MCU is available.
+%
+We set the ADXL362's sampling rate to \SI{12.5}{\hertz} and configure the FIFO to interrupt the MCU when after 26 samples have been gathered. 
+The MCU stays in deep sleep~(LPM4, which consumes around \SI{400}{\nano\ampere}) until it receives an interrupt.
+When the interrupt fires (every \SI{2.08}{\second}), it reads and processes the acceleration data and estimates the wearer's activity level by summing the absolute values of the measured accelerations. 
+The estimated activity level value is stored in FRAM with its timestamp, along with a global counter, which keeps track of the number of FIFO reading which is only reset at the beginning of each experiment. 
+A maximum of 7 readings are saved in FRAM, where new values replace the oldest value in the queue when it is full. 
+These values are sent to a base station when the radio's capacitor is sufficiently charged and there is at least one new value in the queue. 
+
+\noindpar{Energy trace:} For this experiment, we recorded a 20-minute \iv surface using a body-worn Ekho. 
+We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.  
+The surface was recorded indoors under mixed light conditions that included both artificial light and natural light.
+Light levels ranged from 0~lux, when her sleeve partially or completely covered the panel or her hand was positioned under a desk, to 2000~lux, when working near a window.
+
+
+
+
 \begin{figure}[t]
  \centering
   \includegraphics[width=0.30\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
@@ -208,9 +223,10 @@ The indoor light level was ranging from 0 to 2000~lux with the present of natura
   \label{fig:Indoor_sensing_Coverage}
 \end{figure}
 
-\noindpar{Results:} 
+\noindpar{Results:} The results of this experiment are shown in Figure~\ref{fig:Indoor_sensing_Coverage}.
+
 The first time data is received from LargeCap is at \SI{12}{\minute} from the beginning of the emulation while it is at \SI{23}{\second} in both \system and SmallCap configurations. 
 Beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading counter indicated that it is only read 23 times for \SI{12.2}{\minute} which means only \SI{48}{\second} of the \SI{12}{\minute} are covered.
-In this real time continuous sensing application, LargeCap behaves the worst as shown in Figure~\ref{fig:Indoor_sensing_Coverage} because the indoor light level is low and vary where the person was doing activity and that reflects in very slow charge rate in the LargeCap. 
+In this real time continuous sensing application, LargeCap behaves the worst as shown in Figure~\ref{fig:Indoor_sensing_Coverage} because the indoor light level is low and varies depending on the person's location was doing activity and that reflects in very slow charge rate in the LargeCap. 
 Unlike, SmallCap and \system the first received radio packet from both showed there were 2 FIFO readings are taken as early as \SI{4}{\second} from the beginning of the energy traces emulation. 
 \system enhanced the sensor coverage by 12\% compared to the LargeCap and by 5\% compared to the SmallCap.
