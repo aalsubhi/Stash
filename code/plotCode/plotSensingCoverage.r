@@ -27,10 +27,10 @@ plot.background = element_rect(
    colour = "black",
    size = 0.2)
 )+
-ylab("Sensing Coverage Percentage(%)") #ggtitle("Sensing Coverage")+
+ylab("Sensor Coverage (%)") #ggtitle("Sensing Coverage")+
 
 output<-args[2]
-outputname <-(file= paste(output ,".pdf"))
+outputname <-(file= paste(output ,".pdf", sep=""))
 ggsave(filename = outputname,
        height = 3, width = 3, plot = p1, device='pdf'
       )
