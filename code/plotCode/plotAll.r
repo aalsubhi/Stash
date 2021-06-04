@@ -66,7 +66,7 @@ scale_color_manual(values=c("MCU"="darkolivegreen4",  "Sensor"="deepskyblue2", "
 
 
 output<-args[5]
-pdf(file= paste(output ,".pdf"))
+pdf(file= paste(output ,".pdf",sep=""))
 
 #png(file=paste(path,basename(dirname(args[1])),".png"))
 
