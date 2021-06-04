@@ -40,7 +40,7 @@ For this, we use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.
 Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how the sensor readings are distributed). 
 
 
-In our experiments, we use periodic sensing applications that try to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be covered by the reading.
+In our experiments, we use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be covered by the reading.
 %
 An internal timer is used to time sensor readings, and a CusTARD-style capacitive timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. 
 %
@@ -65,7 +65,7 @@ Using both the reading timestamps and the base station receive time, we map each
   \caption{Sensor Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{The behaviors of the three hardware options under intermittent low harvested energy. This harvested condition shows the strength of using the SmallCap, the weakness of the LargeCap, and the comprise behavior of \system. (a) MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap setting. (b) SmallCap gives the highest sensing coverage followed by \system where LargeCap has zero coverage because the radio never turned on under this low harvested energy.}
+\caption{The behaviors of the three hardware options under intermittent low harvested energy. This harvested condition shows the strength of using the SmallCap, the weakness of the LargeCap, and the comprise behavior of \system. (a) MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap setting. (b) SmallCap gives the highest sensor coverage followed by \system where LargeCap has zero coverage because the radio never turned on under this low harvested energy.}
 \label{fig:LargeCapWorst}
 \end{figure}
 
@@ -86,7 +86,7 @@ Using both the reading timestamps and the base station receive time, we map each
   \caption{Sensor Coverage}
   \label{fig:SmallCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{The behaviors of the three hardware options under intermittent high harvested energy. This harvested illustrates the LargeCap's strength, SmallCap's weakness and the comprise solution provided by \system. (a)The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallCap where they fail frequently. Although radio has more availability in LargeCap compared to \system,  it is distributed across the emulation period and \system was able to communicate all sensed values to the base station. (b) The highest sensing coverage is given by LargeCap setting followed by \system, where SmallCap provides the lowest compared to them due to its small main cap that does not hold the enough energy to survive during the off time coming after an energy burst. }
+\caption{The behaviors of the three hardware options under intermittent high harvested energy. This harvested illustrates the LargeCap's strength, SmallCap's weakness and the comprise solution provided by \system. (a)The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallCap where they fail frequently. Although radio has more availability in LargeCap compared to \system, it is distributed across the emulation period and \system was able to communicate all sensed values to the base station. (b) The highest sensor coverage is given by LargeCap setting followed by \system, where SmallCap provides the lowest compared to them due to its small main cap that does not hold the enough energy to survive during the off time coming after an energy burst. }
 \label{fig:SmallCapWorst}
 \end{figure}
 
@@ -104,10 +104,10 @@ Using both the reading timestamps and the base station receive time, we map each
  \centering
   % include second image
   \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
-  \caption{sensing Coverage}
+  \caption{Sensor Coverage}
   \label{fig:SlushCapBest_sensing_Coverage}
 \end{subfigure}
-\caption{The behaviors of the three hardware options under intermittent high and low harvested energy, where the low traces last till the\SI{720}{second} then the high ones start till the\SI{1200}{second}. This harvested condition shows \system flexibility which is resulted in best availability compared to the two hardware solutions. (a) early startup for MCU, temperature sensor and radio under low harvested energy in both Smallcap and \system. More availability of MCU and temperature sensor in both LargeCap and \system under intermittent high harnessed energy. (b) \system provides the highest sensing coverage compared to the SmallCap and LargeCap hardware solutions. This increasing in sensing coverage is resulted from \system flexibility where it enables the intermittent sensor device to startup early under harvested low energy and takes the advantage of the burst period to extend the system availability without adding any complicated software decision. }
+\caption{The behaviors of the three hardware options under intermittent high and low harvested energy, where the low traces last till the\SI{720}{second} then the high ones start till the\SI{1200}{second}. This harvested condition shows \system flexibility which is resulted in best availability compared to the two hardware solutions. (a) early startup for MCU, temperature sensor and radio under low harvested energy in both Smallcap and \system. More availability of MCU and temperature sensor in both LargeCap and \system under intermittent high harnessed energy. (b) \system provides the highest sensor coverage compared to the SmallCap and LargeCap hardware solutions. This increasing in sensor coverage is resulted from \system flexibility where it enables the intermittent sensor device to startup early under harvested low energy and takes the advantage of the burst period to extend the system availability without adding any complicated software decision. }
 \label{fig:SlushCapBest}
 \end{figure}
 
@@ -118,7 +118,7 @@ In this section, we show example traces with harvesting patterns that illustrate
 %
 
 \noindpar{Application:}
-We use indoor temperature sensing application, where the temperature is sensed periodically and sent to a base station.
+We use indoor temperature sensing application where the temperature is sensed periodically and sent to a base station.
 In this application, the MCU wakes up from sleep~(LPM3) every \SI{10}{\second} using a timer to sense the temperature using TMP35 sensor~\cite{TMP35_datasheet} and sends the new value along with five previous readings (if there are any) through the CC1101 radio when it's storage capacitor is charged. 
 When the radio is not available, a maximum of six readings are stored in FRAM along with their timestamps---a new reading replaces the oldest one in the queue if the queue is full---and sent later when energy is available.  
 
@@ -127,11 +127,11 @@ The box consists of a car headlight controlled by Arduino Duemilanove~\cite{Ardu
 The panel is connected to Ekho~\cite{ekho-sensys} for recording. 
 In the first energy trace, the light was dim (around 240~lux) for \SI{3}{\minute} and off for the following \SI{3}{\minute} to produce \textit{intermittent low energy traces} which illustrates the SmallCap strength. 
 This pattern is repeated for \SI{15}{\minute}. 
-In the second energy recording the light is brightened (arround 2786~lux) for \SI{10}{\second} and off for the followed \SI{20}{\second}, the pattern is recorded for \SI{15}{\minute} to generate \textit{intermittent high energy traces} which shows the advantage of the LargeCap. 
+In the second energy recording the light is brightened (around 2,786~lux) for \SI{10}{\second} and off for the followed \SI{20}{\second}, the pattern is recorded for \SI{15}{\minute} to generate \textit{intermittent high energy traces} which shows the advantage of the LargeCap. 
 The third energy trace is a \SI{20}{\minute} combination of previous two pattern to make \textit{intermittent low and high Energy trace} where the first low lasts for \SI{12}{\minute} and the high one lasts for \SI{8}{\minute}. \hey{I'm not 100\% sure, but it might be helpful to visually represent these patterns.}\hey{I included the lux measurements for clarification. AA}
 
 We run nine experiments where each one of the three recorded energy traces is emulated for each hardware configurations. 
-We repeat these nine experiments \SI{3}times and we calculate the average availability of both the MCU and peripherals, as well as the sensing coverage.
+We repeat these nine experiments \SI{3}times and we calculate the average availability of both the MCU and peripherals, as well as the sensor coverage.
 
 \noindpar{Results:}
 
@@ -141,9 +141,8 @@ It takes longer in LargeCap to startup (around \SI{96}{\second}).
 The availability of the temperature sensor follows the same pattern where it is charged fast in both SmallCap and \system, and slow in LargeCap. 
 Temperature sensor is ready to use at \SI{25}{\second} in SmallCap and at \SI{29}{\second} in \system where it is available at \SI{153}{\second} in LargeCap. 
 Radio is not available for the entire \SI{15}{\minute} of the emulation in LargeCap where it is available for the first time during the entire energy emulation period at \SI{123}{\second} and at \SI{130}{\second} in SmallCap and \system respectively.
-Although the radio is more available
-in SmallCap than \system, the difference is small, resulting in sending 1 more packet compared to \system setting. 
-As result, the sensing coverage is affected by the early startup of the MCU and the sensor as well as the the radio availability which reflects in higher coverage in SmallCap followed by \system where the latter provides 2\% less coverage than the first one, and zero coverage in LargeCap configuration because the radio never turns on to communicate the sensor readings to the base station as shown in Figure~\ref{fig:LargeCapWorst_sensing_Coverage}.
+Although the radio is more available in SmallCap than \system, the difference is small, resulting in sending 1 more packet compared to \system setting. 
+As result, the sensor coverage is affected by the early startup of the MCU and the sensor as well as the the radio availability which reflects in higher coverage in SmallCap followed by \system where the latter provides 2\% less coverage than the first one, and zero coverage in LargeCap configuration because the radio never turns on to communicate the sensor readings to the base station as shown in Figure~\ref{fig:LargeCapWorst_sensing_Coverage}.
 
 \textbf{\textit{Intermittent high energy traces}}: This harvested condition shows the advantage of using LargeCap over the other two hardware configurations, where it behaves the best among them followed by \system. 
 Unlike the small energy buffer which performs poorly under this harvesting condition and is not able to hold the charge to operate during the energy abandoned time that comes after a burst period.   
@@ -152,9 +151,9 @@ Also, temperature sensor is available for first time at \SI{3}{\second} in both 
 The same happens to radio where it is available in all hardware settings at very close time as it appears in Figure~\ref{fig:SmallCapWorst_availability}. 
 The key finding here is that \system benefits from the excess energy and behaves as LargeCap under high intermittent energy patterns and gives the advantage of long execution compared to SmallCap that fails frequently. 
 Even thought the radio is more available in LargeCap than in \system, its availability in \system is distributed along the entire \iv emulation period which guarantees a good coverage similar to LargeCap (only 1\% less coverage than the LargeCap) as shown in Figure~\ref{fig:SmallCapWorst_sensing_Coverage}.  
-SmallCap has the worst sensing coverage among all the three (66\%) due to it is small energy storage that doesn't last long when the energy is abandon. 
+SmallCap has the worst sensor coverage among all the three (66\%) due to it is small energy storage that doesn't last long when the energy is abandon. 
 
-\textbf{\textit{Intermittent low and high energy traces}}: Combining the harvested conditions that showed the strength of both small and large energy buffers, manifests the advantage of \system over both options in term of providing the best sensing coverage compared to using one of the hardware settings as shown in Figure~\ref{fig:SlushCapBest_sensing_Coverage}. \system enhances the sensing coverage by~12\% and~16\% compared to the large and small main capacitor respectively. The key finding is that \system gives the battryless sensor device the flexibility of operating under low harnessed energy like the small energy bank and increasing the availability when there is excess energy similar to large energy bank as shown in Figure~\ref{fig:SlushCapBest_availability}. 
+\textbf{\textit{Intermittent low and high energy traces}}: Combining the harvested conditions that showed the strength of both small and large energy buffers, manifests the advantage of \system over both options in term of providing the best sensor coverage compared to using one of the hardware settings as shown in Figure~\ref{fig:SlushCapBest_sensing_Coverage}. \system enhances the sensor coverage by~12\% and~16\% compared to the large and small main capacitor respectively. The key finding is that \system gives the battryless sensor device the flexibility of operating under low harnessed energy like the small energy bank and increasing the availability when there is excess energy similar to large energy bank as shown in Figure~\ref{fig:SlushCapBest_availability}. 
 
 During the first \SI{12}{\minute} of the emulated low intermittent harvested energy,  MCU, the temperature sensor and radio are available early in \system similar to SmallCap option. MCU turns on at \SI{10}{\second} in both SmallCap and \system. The temperature sensor is available for first time at \SI{25}{\second} and \SI{26}{\second} in SmallCap and \system respectively. In addition, radio was able to send the first packet at \SI{127}{\second} in SmallCap setting and \SI{12}{\second} latter in \system. In contrast, LargeCap takes long time to charge up and turns on at \SI{98}{\second} which is late by \SI{90}{\second} compared to both SmallCap and \system.  As result, temperature sensor takes \SI{134}{\second} longer to be available compared to SmallCap and \system, where radio is not available in the first \SI{12}{\minute} of the \iv emulation. 
 
@@ -165,13 +164,16 @@ Despite the availability of the radio is more in LargeCap compared to \system, i
 
 
 \subsection{Real Energy Traces Experiment}
-We evaluate \system and compare it to SmallCap and LargeCap in a mobile application where harnessed energy varies unpredictably to show the flexibility provided by \system under such harvested conditions that resulted in more sensing coverage compared to the other two hardware options. 
+We evaluate \system and compare it to SmallCap and LargeCap in a mobile application where harnessed energy varies unpredictably to show the flexibility provided by \system under such harvested conditions that resulted in more sensor coverage compared to the other two hardware options. 
 
-\noindpar{Application:} We develop a continuous real time human activity monitoring application using ADXL362~\cite{ADXL362_datasheet} accelerometer.  Since ADXL362 consumes less than  \SI{3}{\micro\ampere} at the the maximum \SI{400}{\hertz} data rate and it is needed to power continuously for the activity monitoring , we power it from Flicker VCC rather than using federated energy. We set the sampling rate of ADXL362 to \SI{12.5}{\hertz} and configured the FIFO interrupt when the sample size reach 26 samples. MCU stays in LPM4 (consumes around \SI{400}{\nano\ampere}) until received an interrupt every \SI{2.08}{\second} to read, process the acceleration data and estimate the human energy. The estimated human energy value is stored in FRAM with its timestamp as well as a global counter for number of FIFO reading which is only reset at the beginning of each experiment. Maximum 7 readings are saved in FRAM, where a new value is replacing the oldest one in the queue.  These values are sent to a base station when the radio's UFOP capacitor is charged and new value is placed in the queue. 
+\noindpar{Application:} We develop a continuous real time human activity monitoring application using ADXL362~\cite{ADXL362_datasheet} accelerometer. 
+Since ADXL362 consumes less than \SI{3}{\micro\ampere} at the the maximum \SI{400}{\hertz} data rate and it is needed to power continuously for the activity monitoring, we power it from Flicker VCC rather than using federated energy. 
+We set the sampling rate of ADXL362 to \SI{12.5}{\hertz} and configured the FIFO interrupt when the sample size reach 26 samples. The MCU stays in LPM4 (consumes around \SI{400}{\nano\ampere}) until received an interrupt every \SI{2.08}{\second} to read, process the acceleration data and estimate the human energy. The estimated human energy value is stored in FRAM with its timestamp as well as a global counter for number of FIFO reading which is only reset at the beginning of each experiment. Maximum 7 readings are saved in FRAM, where a new value is replacing the oldest one in the queue. 
+These values are sent to a base station when the radio's UFoP capacitor is charged and new value is placed in the queue. 
 
 \noindpar{Energy traces recording:} We record \SI{20}{\minute} of \iv curves using Ekho. 
 We place a solar panel around a user wrist and ask her to do some activity including typing, setting, and walking while recording.  
-The indoor light level was ranging from 0 to 2000 lux with the present of natural light coming from the windows . The fact that the user long sleeve that might cover the solar cell partially or completely and placing the hand in a position, \eg under the desk that bring the light level to a very low level or none. 
+The indoor light level was ranging from 0 to 2000~lux with the present of natural light coming from the windows. The fact that the user long sleeve that might cover the solar cell partially or completely and placing the hand in a position, \eg under the desk that bring the light level to a very low level or none. 
 \begin{figure}[t]
  \centering
   \includegraphics[width=0.30\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
@@ -184,4 +186,4 @@ The first time data is received from LargeCap is at \SI{12}{\minute} from the be
 Beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading counter indicated that it is only read 23 times for \SI{12.2}{\minute} which means only \SI{48}{\second} of the \SI{12}{\minute} are covered.
 In this real time continuous sensing application, LargeCap behaves the worst as shown in Figure~\ref{fig:Indoor_sensing_Coverage} because the indoor light level is low and vary where the person was doing activity and that reflects in very slow charge rate in the LargeCap. 
 Unlike, SmallCap and \system the first received radio packet from both showed there were 2 FIFO readings are taken as early as \SI{4}{\second} from the beginning of the energy traces emulation. 
-\system enhanced the sensing coverage by 12\% compared to the LargeCap and by 5\% compared to the SmallCap.
+\system enhanced the sensor coverage by 12\% compared to the LargeCap and by 5\% compared to the SmallCap.
