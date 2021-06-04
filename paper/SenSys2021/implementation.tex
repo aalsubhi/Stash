@@ -4,7 +4,7 @@
 %Why did we implement \system ? Why did we use Flicker? Motivate everything. fixed-AA
 % you need to motivate WHY you're talking about CusTARD. fixed-AA
 
-In order to evaluate the efficacy of our approach we implemented \system as an extension and peripheral to Flicker~\cite{hester2017flicker}. 
+In order to evaluate the efficacy of our approach we implemented \system as an extension and peripheral to Flicker hardware platform~\cite{hester2017flicker}. 
 %why did we use flicker?
 Flicker provides an ideal starting point for \system since it is coupled with the necessary hardware components to operate using harvested energy and supports federated energy. Furthermore,  Flicker's modularity allows us to use two different sensors peripherals to support two applications without changing the core computation board and common peripherals like radio and \system. 
 
@@ -21,9 +21,9 @@ Most of the intermittent sensors use a fixed sampling rate. Without the time kee
 \end{figure}
 
 %what custom boards did we use?
-We customized the radio board, analog sensor board, and \system board as Flicker peripherals as shown in Figure~\ref{fig:Stash_board} to use static charging thresholds eliminating the latency caused by setting up the charging thresholds leading to miss the energy burst when it comes at the same time of the system rebooting, since Flicker uses a dynamic ones adjusted during run time. %\hey{is the fact that the thresholds are static relevant to your evaluation? If not, we should remove it. Otherwise, explain why it matters.}\note{ yes it matters it simplify the software , reduce the power consumption required to setup the digital potentiometer beside trying to avoid any latency in setting up the charging threshold that might miss the burst when it comes at the same time of system rebooting. AA}
+We customized the radio, sensor, and \system boards as Flicker peripherals as shown in Figure~\ref{fig:Stash_board} to use static charging thresholds eliminating the latency caused by setting up the charging thresholds leading to miss the energy burst when it comes at the same time of the system rebooting, since Flicker uses a dynamic ones that required to be adjusted during run time. 
 Flicker's compute core board consists of MSP430FR5989 with integrated \SI{128}KB FRAM. %\hey{Is this information in the Flicker paper that you cited above? yes it mentioned in the implementation section -AA.}
-This microcontroller consumes \SI{100}{\micro\ampere\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode (LPM3) when the Low-Power Low-Frequency Internal Clock~(VLO) is used for periodic wakeups.
+This microcontroller consumes \SI{100}{\micro\ampere\/\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode (LPM3) when the Low-Power Low-Frequency Internal Clock (VLO) is used for periodic wakeups.
 %
 
 \system PCB board interfaces with Flicker's charging controller, leading to an increase in the board size and cost. The current \system board is \SI{13}{\milli\meter}x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by a half when integrating \system into a custom board. Also, more  \system board size reduction can be achived by replacing the trimmer potentiometers by surface mount resistors. We use these trimmer potentiometers to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications.
@@ -32,8 +32,6 @@ The charging controller unit in \system prioritizes the charge in cascading meth
 The analog sensor board starts to charge the \SI{10}{\micro\farad} capacitor next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
 Then the CC1101 radio board charges the \SI{100}{\micro\farad} capacitor at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}. 
 Lastly, \system charges the \SI{220}{\micro\farad} at \SI{4}{\volt} and the overvoltage protection is activated at \SI{5}{\volt}.% \hey{\textbf{motivation!} it's not clear why you're sharing these numbers. Justify your text.}\note{I tried to show that the priority of charging for each system peripheral-AA}
-
-%\note{you don't really talk about the \system board, how it's a custom printed circuit board that uses the Flicker peripheral interface (or why that made sense). You might mention the board size, and show a photo of it, while making clear that the size is a product of Flicker and when integrated into a custom board it would be smaller. You might also talk about how many additional components \system adds to a device, or estimate what that might cost (particularly at scale). } \note{I added it. AA}
 
 \note{I'm wondering if you should describe the applications in the implementation section. } \note{not sure if it fits here. AA}
 
