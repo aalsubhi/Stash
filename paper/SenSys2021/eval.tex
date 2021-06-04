@@ -135,17 +135,21 @@ The light box can generate a nearly-infinite range of possible harvesting patter
 We create this trace by alternating between a dim light setting (around 240~lux) for 3 minutes and darkness (light off) for 3 minutes for a total duration of 15 minutes.
 This sort of \textit{sporadic low-energy trace} favors smaller capacitors which charge quickly and typically have lower energy leakage, and is challenging for larger capacitors, which may not harvest enough energy to start up.
 
-\noindpar{Trace 2.} The second energy trace alternates between brighter energy-rich bursts of light (around 2,786~lux) for 10 seconds and darkness (light off) for the following 20 seconds, also repeated for a total of 15 minutes.
+\noindpar{Trace 2.} The second energy trace alternates between brighter energy-rich bursts of light (around 2,786~lux) for 10~seconds and darkness (light off) for the the next 20~seconds.
+This pattern is also repeated for a total of 15~minutes.
 %
-, the pattern is recorded for \SI{15}{\minute} to generate \textit{intermittent high energy traces} which shows the advantage of the LargeCap. 
-The third energy trace is a \SI{20}{\minute} combination of previous two pattern to make \textit{intermittent low and high Energy trace} where the first low lasts for \SI{12}{\minute} and the high one lasts for \SI{8}{\minute}. \hey{I'm not 100\% sure, but it might be helpful to visually represent these patterns.}\hey{I included the lux measurements for clarification. AA}
+These \textit{sporadic high energy traces} favor large capacitors, which will now charge quickly and store more energy that can be used during periods of scarcity, during which a smaller capacitor will quickly discharge.
 
-We run nine experiments where each one of the three recorded energy traces is emulated for each hardware configurations. 
-We repeat these nine experiments \SI{3}times and we calculate the average availability of both the MCU and peripherals, as well as the sensor coverage.
+\noindpar{Trace 3.} The third energy trace is a 20-minute combination of the previous two traces.
+It starts with the first pattern (from Trace~1), which lasts for 12 minutes, followed by the more energy-abundant pattern (from Trace~2) for the final 8 minutes.  
+
+
+We run nine experiments, using Ekho to emulate each of the three recorded energy traces to power each of our three hardware configurations. 
+We repeat each experiments 3~times and calculate the average availability of both the MCU and peripherals, as well as the sensor coverage.
 
 \noindpar{Results:}
 
-\textbf{\textit{Intermittent low energy traces}}: Under this harvested condition the small energy buffer behaves the best followed by \system where both turn on early, get sensor reading and send it to the base station due to their small main buffer that charges quickly and allows the other peripherals to charge up quickly. 
+\textbf{\textit{Sporadic low energy traces}}: Under this harvested condition the small energy buffer behaves the best followed by \system where both turn on early, get sensor reading and send it to the base station due to their small main buffer that charges quickly and allows the other peripherals to charge up quickly. 
 In contrast, a large energy buffer struggles in such energy condition due to its slow charging rate that impacting the other peripherals charging states. Figure~\ref{fig:LargeCapWorst_availability} shows the availability of the microcontroller, temperature senor, and radio in all three hardware settings under low energy harvesting. MCU turns on early in both SmallCap and \system. Around \SI{10}{\second} from the beginning of the \iv emulation, the MCU is on in SmallCap and at \SI{14}{\second} in \system.
 It takes longer in LargeCap to startup (around \SI{96}{\second}). 
 The availability of the temperature sensor follows the same pattern where it is charged fast in both SmallCap and \system, and slow in LargeCap. 
@@ -154,7 +158,7 @@ Radio is not available for the entire \SI{15}{\minute} of the emulation in Large
 Although the radio is more available in SmallCap than \system, the difference is small, resulting in sending 1 more packet compared to \system setting. 
 As result, the sensor coverage is affected by the early startup of the MCU and the sensor as well as the the radio availability which reflects in higher coverage in SmallCap followed by \system where the latter provides 2\% less coverage than the first one, and zero coverage in LargeCap configuration because the radio never turns on to communicate the sensor readings to the base station as shown in Figure~\ref{fig:LargeCapWorst_sensing_Coverage}.
 
-\textbf{\textit{Intermittent high energy traces}}: This harvested condition shows the advantage of using LargeCap over the other two hardware configurations, where it behaves the best among them followed by \system. 
+\textbf{\textit{Sporadic high energy traces}}: This harvested condition shows the advantage of using LargeCap over the other two hardware configurations, where it behaves the best among them followed by \system. 
 Unlike the small energy buffer which performs poorly under this harvesting condition and is not able to hold the charge to operate during the energy abandoned time that comes after a burst period.   
 MCU turns on early in all hardware configurations with small differences: at \SI{2}{\second} in both SmallCap, and \system and at \SI{6}{\second} in LargeCap. 
 Also, temperature sensor is available for first time at \SI{3}{\second} in both SmallCap, and \system and at \SI{9}{\second} in LargeCap.
