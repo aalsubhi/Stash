@@ -148,7 +148,6 @@ We run nine experiments, using Ekho to emulate each of the three recorded energy
 We repeat each experiments 3~times and calculate the average availability of both the MCU and peripherals, as well as the sensor coverage.
 
 \noindpar{Results:}
-
 The \textbf{\textit{sporadic low-energy trace}} results are shown in Figures~\ref{fig:LargeCapWorst_availability} and~\ref{fig:LargeCapWorst_sensing_Coverage}.
 Under these conditions, quick startup is the key to a device's success.
 SmallCap charges most quickly, followed by \system.
@@ -216,17 +215,31 @@ Light levels ranged from 0~lux, when her sleeve partially or completely covered 
 
 
 
+
+
 \begin{figure}[t]
+\begin{subfigure}[b]{.4\textwidth}%.40
+  \centering
+  % include first image
+  \includegraphics[width=\textwidth]{figs/indoorActivity_t1.pdf}  
+  \caption{Availability of MCU and the peripherals}
+  \label{fig:Indoor_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.25\textwidth} %.25
  \centering
-  \includegraphics[width=0.30\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
-  \caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.}
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
+  \caption{Sensor Coverage}
   \label{fig:Indoor_sensing_Coverage}
+\end{subfigure}
+\caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.}
+\label{fig:Indoor_sensing}
 \end{figure}
 
-\noindpar{Results:} The results of this experiment are shown in Figure~\ref{fig:Indoor_sensing_Coverage}.
 
-The first time data is received from LargeCap is at \SI{12}{\minute} from the beginning of the emulation while it is at \SI{23}{\second} in both \system and SmallCap configurations. 
-Beside the late radio sending in the LargeCap, the received ADXL362 FIFO reading counter indicated that it is only read 23 times for \SI{12.2}{\minute} which means only \SI{48}{\second} of the \SI{12}{\minute} are covered.
-In this real time continuous sensing application, LargeCap behaves the worst as shown in Figure~\ref{fig:Indoor_sensing_Coverage} because the indoor light level is low and varies depending on the person's location was doing activity and that reflects in very slow charge rate in the LargeCap. 
-Unlike, SmallCap and \system the first received radio packet from both showed there were 2 FIFO readings are taken as early as \SI{4}{\second} from the beginning of the energy traces emulation. 
-\system enhanced the sensor coverage by 12\% compared to the LargeCap and by 5\% compared to the SmallCap.
+\noindpar{Results:} The results of this experiment, shown in Figure~\ref{fig:Indoor_sensing}, show an outcome similar to the the last synthetic trace.
+Early on in the trace, under low light levels, SmallCap and \system are able to gather, process, and deliver some data, while LargeCap fails to charge up enough to send a packet for over 10 minutes.
+Later when the user moves closer to a window and energy becomes more abundant, the LargeCap and \system configurations occasionally outperform SmallCap.
+
+Across the whole 20-minute trace, \system achieves 5\% better sensor coverage than SmallCap and 12\% better coverage than LargeCap.
