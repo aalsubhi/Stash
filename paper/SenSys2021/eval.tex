@@ -183,15 +183,11 @@ We can see that LargeCap's radio is more available than \system's, but \system's
 In contrast, SmallCap consistently trails the other two with significantly worse sensor coverage~(66\%) due to it's more frequent power outages during periods of darkness. 
 
 The \textbf{\textit{hybrid energy trace}} results, shown in Figures~\ref{fig:SlushCapBest_availability} and~\ref{fig:SlushCapBest_sensing_Coverage} demonstrate the advantage of \system.
-When faced with energy conditions that vary between those that favor small capacitors and those that favor larger capacitors, \system's sensor coverage exceeded LargeCap and SmallCap by~12\% and~16\% respectively. 
-\system gives a batteryless sensor device the flexibility of operating under low harnessed energy like the small capacitor device and effectively utilize excess energy like a large capacitor when energy is abundant. 
-
-  During the first \SI{12}{\minute} of the emulated low intermittent harvested energy,  MCU, the temperature sensor and radio are available early in \system similar to SmallCap option. MCU turns on at \SI{10}{\second} in both SmallCap and \system. The temperature sensor is available for first time at \SI{25}{\second} and \SI{26}{\second} in SmallCap and \system respectively. In addition, radio was able to send the first packet at \SI{127}{\second} in SmallCap setting and \SI{12}{\second} latter in \system. In contrast, LargeCap takes long time to charge up and turns on at \SI{98}{\second} which is late by \SI{90}{\second} compared to both SmallCap and \system.  As result, temperature sensor takes \SI{134}{\second} longer to be available compared to SmallCap and \system, where radio is not available in the first \SI{12}{\minute} of the \iv emulation. 
-
-The last \SI{8}{\minute} of the harvested energy emulation, \system behaves close to the LargeCap where the burst energy is available intermittently. 
-MCU and temperature sensors are on the entire \SI{8}{\minute} of energy emulation in both LargeCap and \system where they fail frequently in the SmallCap setting. 
-Despite the availability of the radio is more in LargeCap compared to \system, it is distributed across the period of emulation and was able to send the all sensor readings to the base station. 
-
+When faced with energy conditions that vary between those that favor small capacitors and those that favor larger capacitors, \system's sensor coverage exceeded LargeCap and SmallCap by~12\% and~16\% respectively.
+%
+Without performing any computation, \system adapts to the changing energy harvesting conditions. 
+It rarely outperforms the ideal capacitor size for a particular situation, but closely approximates it.
+And, in conditions where energy harvesting pattersn change, \system gives a batteryless sensor device the flexibility to operate under low-energy periods like a small capacitor device and effectively utilize excess energy like a large capacitor device when energy is abundant. 
 
 
 \subsection{Real Energy Traces Experiment}
