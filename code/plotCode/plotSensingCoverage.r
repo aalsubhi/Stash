@@ -10,7 +10,7 @@ SenseingCoverage<- read.csv(file=args[1])
 p1<- ggplot(SenseingCoverage, aes(Hardware,coverage_percentage, fill =Hardware)) +
 geom_bar(stat = "identity", width = 0.5, position = position_dodge(width=0.9))+
 geom_text(aes(label=paste0(coverage_percentage,"%"), vjust = -.5))+
-scale_fill_manual(values=c("SlushCap"="darkolivegreen4","SmallCap"="deepskyblue2", "LargeCap"="coral1"))+
+scale_fill_manual(values=c("Stash"="darkolivegreen4","SmallCap"="deepskyblue2", "LargeCap"="coral1"))+
 scale_y_continuous(expand = c(0, 0),n.breaks =10,limits=c(0,100))+
 theme(legend.position = "none",
 aspect.ratio = 1,
