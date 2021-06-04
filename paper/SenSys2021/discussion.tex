@@ -5,12 +5,11 @@ Operating under both synthetic and real harvested energy, \system gives both the
 As a result of this flexibility, a \system capable system can provide more sensing coverage under variable harnessed energy compared to systems with a fixed small or large capacitor. 
 
 \note{I think these headings could be different or removed entirely, maybe. - NT}
-\noindpar{Limitations:} There are a few limitations to the current reference design of \system.  One limitation is that the energy stored in \system is not used when the harvester produces voltage above the stored threshold. 
-%The current \system reference design has some limitations. The energy stored in \system is not used when the harvester produces voltage above the stored one. 
-This can be solved by adding a voltage monitoring to use the stored energy while the harvested energy is available to complete extra tasks \eg send more radio packets or increase the sensor sampling rate. We leave this for the future work.
+\noindpar{Limitations:} There are a few limitations to the current reference design of \system.  One limitation is that the energy stored in \system is not used when the harvester produces voltage above the stored one which is found in a steady high harvested energy. In such a harvested condition the large capacitor performs better than \system. To overcome this limitation,
+a comparator can be used to notify the system MCU when there is a stored energy in \system while harvester is producing sufficient energy to complete extra tasks \eg send more radio packets or increase the sensor sampling rate to extend the benefit of \system under a high steady energy. We leave this for the future work.
 
 Another limitation of the current prototype is the power overhead of the charging controller threshold of \system. 
-Although the overhead is negligible (around \SI{1.4}{\micro\ampere}), it might cause the system not to work under very low-harvested energy while the SmallCap setting could still work.  
+Although the overhead is negligible (around \SI{110}{\nano\ampere}), it might cause the system not to work under very low-harvested energy while the SmallCap setting could still work.  
 Additionally, extra hardware is required to implement \system compared to using the SmallCap or LargeCap implementations. 
 
 \noindpar{Applications:} \system enables low-power sensing applications that use multiple peripherals operate at different voltage levels. \system is most useful for applications deployed where harvested energy is changing very quickly and unpredictably. This pattern of harvesting can be found in any computational RFID applications \eg inventory management and building and activity monitoring where RF signals come in burst intermittently, as well as solar-powered mobile applications for human activity monitoring and animal tracking. 
