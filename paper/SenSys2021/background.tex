@@ -1,43 +1,64 @@
-\section{Intermittent Systems}
+\section{Intermittent Sensing Systems}
 \label{sec:background}
+Intermittent battery-free sensor systems that operate entirely on harvested energy have recently emerged as a viable approach to enabling long-term and maintenance-free sensing applications.
+These systems are characterized by their small size, low cost, longevity, and tiny capacitors for energy storage.
+Despite these benefits, batteryless sensing systems are difficult to design, program, debug and deploy due to the intermittent nature of energy harvesting and energy storage limitations.
+Unlike battery-operated devices with constant supply, batteryless systems suffers from multiple and arbitrary power failures, resulting in the lose of volatile memory and time, which further complicates forward progress.
+Consequently, a number of power management techniques have been explored to improve the overall availability of batteryless systems by minimizing the impact of power failures on system's operation.
+
+Harvesting energy from sources like solar, RF, and kinetic is usually opportunistic and unpredictable, because the availability of ambient energy typically varies with time in a nondeterministic manner~\cite{kansalpowermanagement}.
+Generally, energy harvesting conditions encompass low, steady/high, or burst periods.
+\textit{Low harvested condition} refers to periods where ambient energy is harvested in trickles due to poor environmental conditions. For example, solar harvesters will experience low harvesting periods on a completely cloudy day.
+Conversely, \textit{high harvesting condition} defines periods of consistent and surplus harvested energy (solar harvesting on a bright sunny day).
+\textit{Burst harvesting condition} refers to harvesting periods where ambient energy source experience rapid fluctuations between low and high harvesting conditions. For example, solar harvesters that are temporarily obstructed by fast moving clouds or leaves of a tree.
+These changes in these harvesting conditions affects the availability and performance of intermittent battery-free systems.
+
+\noindpar{Energy buffer sizing implications and trade-offs.}
+Intermittent battery-free sensors operate by storing harvested energy in small capacitor(s), and the storage capacity of these buffers defines the active operating time and recharge duration~\cite{colin2018reconfigurable}.
+Also, these systems operate on the assumptions that charging is insignificant during active operation and that buffer charging time is considerably longer that discharge time (during active operation).
+Selecting smaller capacitors for energy storage
+
+
+\noindpar{Power management techniques.}
+This subsection talks about current power management techniques for intermittent systems. 1) Centralized 2) Decentralized and 3) Harware-Software Codesign
+
+\noindpar{Sensor coverage.}
+This part defines sensor coverage and how it relates to energy harvesting conditions and system performance. It further summarizes the gaps in existing works and opens the way for \system.
+
+\begin{comment}
 
 %\hey{Perhaps, we can describe the impact of energy buffer sizing on system operation using the following terms from Capybara(Intro): Atomicity--for capacity constrained tasks and Reactivity--for temporally constrained tasks. -SB --- I think this is a good idea, and I'm not seeing where this was addressed in the section. Once it is, remove the comment. -JMS)}
 
 \note{My \#1 concern with this section, right now, is that it meanders. It feels more like a random survey paper about intermittent systems. The point of a background section is to help provide the critical background that the reader needs to really understand and appreciate what you're going to tell them in the next section (what you did). They need to leave this section in such a state that when they hear what you did, it makes perfect sense to them. Right now, it feels like ``here are a few random facts about intermittent systems''. -JMS}
 
-\note{Not the end of the world, but this paragraph is basically a repeat of your first introduction paragraph. There doesn't seem to be any new information here. Consider removing or morphing. Your reader should feel like you're taking them on a journey, not a ferris wheel.}
-%the benefits of the batteryless systems 
-Battery free systems harvest energy from their environment and store it in small capacitors to execute tasks intermittently. 
-The longer lifetime, and tiny size characteristic of the capacitors and the free energy provided by the environment in the batteryless system open the doors to many new sensing applications that were not as accessible to researchers before (\eg wildlife tracking and volcanic eruptions monitoring), and make the maintenance free data gathering possible in impractical locations at large scale. 
-
 %the intermittency issue in the batteryless systems
-Despite these benefits, batteryless systems are difficult to design, program, debug and deploy because they lose power frequently and unpredictably. 
-During a power outage, devices lose the contents of their volatile memory and sense of time, which can lead to data corruption and tasks incompletion. 
-When the a device harvests enough energy (when the harvested voltage reaches the predefined threshold), it turns on and starts executing its code from the beginning. 
-This charging and discharging--intermittent execution--prevents forward progress and wastes energy in restarting tasks. The computational state of the system can be saved in the non volatile memory~\cite{ransford2011mementos,colin2016chain,balsamo2015hibernus} before the power failures occur and resume from were left off after recovering from the power outages. However, these checkpoints can not be used to resume other tasks due to their hardware and time constraints such as  transmitting a radio packet or sampling sensor.  As result, managing the harvested energy efficiently to complete tasks atomically---getting work done on a single charging cycle-- and minimizing the charge time for more availability under unpredictable harvesting conditions are challenging. 
+Despite these benefits, batteryless systems are difficult to design, program, debug and deploy because they lose power frequently and unpredictably.
+During a power outage, devices lose the contents of their volatile memory and sense of time, which can lead to data corruption and tasks incompletion.
+When the a device harvests enough energy (when the harvested voltage reaches the predefined threshold), it turns on and starts executing its code from the beginning.
+This charging and discharging--intermittent execution--prevents forward progress and wastes energy in restarting tasks. The computational state of the system can be saved in the non volatile memory~\cite{ransford2011mementos,colin2016chain,balsamo2015hibernus} before the power failures occur and resume from were left off after recovering from the power outages. However, these checkpoints can not be used to resume other tasks due to their hardware and time constraints such as  transmitting a radio packet or sampling sensor.  As result, managing the harvested energy efficiently to complete tasks atomically---getting work done on a single charging cycle-- and minimizing the charge time for more availability under unpredictable harvesting conditions are challenging.
 \note{ What do they need to understand to be ready to digest what you're about to tell them about what you did? --JMS}
 \hey{AA (this note for myself to think straight !) What are the issues in energy harvesting management and how other work addressed them and what \system tries to improve?
 1-  availability distribution matters in different harvested condition. using very large capacitor where it is available for long time when the harvested energy is ample and might never turn on during low energy availability ( Capybara and UFOP address this)
 2- estimating the tasks energy to choose the capacitors in both UFoP and Capybara size is hard
-3- excess energy is not utilize efficiently. 
+3- excess energy is not utilize efficiently.
 }
 
 \noindpar{The availability and completed task distribution matters:} \hey{we use sensing coverage metric in \system eval to show that when the system is sporadically available in different harvested conditions, it gives more coverage than the system that is available more in one particular harvested condition and not the others like super capacitor. }
 % 1- using centralized energy (super capacitor) which might not turn on when the harvested energy is insufficient.
-buffering the harvested energy in a single supercapacitor ~\cite{truong2018capband,jackson2019capacity,fraternali2018pible,luo2019spoton,fraternali2020ember} enables the intermittent systems to operate continuously several hours of the day when the harvested energy is ample, ensuring task completion, but it takes long time to charge when the harvested energy is insufficient and might not turn on leading to miss important events. And even if it turns on 
-the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy resulted in system failure and incompleted tasks under this low harvested energy~\cite{jhester:ufop:sensys}. Therefore, Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and long execution of large energy storage to ensure a distributed availability and atomic tasks completion by configuring a chain of capacitors during run time. This flexibility comes with cost; requiring the microcontroller to be active most of the time to match the tasks with the selected energy banks and adding some software complexity for the developers to deal with.   
-Thus, UFoP~\cite{jhester:ufop:sensys} allows devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral to perform more tasks; requiring developers to estimate the capacitors sizes. 
+buffering the harvested energy in a single supercapacitor ~\cite{truong2018capband,jackson2019capacity,fraternali2018pible,luo2019spoton,fraternali2020ember} enables the intermittent systems to operate continuously several hours of the day when the harvested energy is ample, ensuring task completion, but it takes long time to charge when the harvested energy is insufficient and might not turn on leading to miss important events. And even if it turns on
+the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy resulted in system failure and incompleted tasks under this low harvested energy~\cite{jhester:ufop:sensys}. Therefore, Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and long execution of large energy storage to ensure a distributed availability and atomic tasks completion by configuring a chain of capacitors during run time. This flexibility comes with cost; requiring the microcontroller to be active most of the time to match the tasks with the selected energy banks and adding some software complexity for the developers to deal with.
+Thus, UFoP~\cite{jhester:ufop:sensys} allows devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral to perform more tasks; requiring developers to estimate the capacitors sizes.
 %
 
-\noindpar{Task energy estimation is prone to error:} even though UFOP \cite{jhester:ufop:sensys} and Capybara~\cite{colin2018reconfigurable} provide better harvested energy management options compared to using a single large capacitor in term of distribution task completion and availability , 
+\noindpar{Task energy estimation is prone to error:} even though UFOP \cite{jhester:ufop:sensys} and Capybara~\cite{colin2018reconfigurable} provide better harvested energy management options compared to using a single large capacitor in term of distribution task completion and availability ,
 they required developers to estimate the energy for each peripheral or task carefully to choose the right storage size, ensuring the task completion on a single charging cycle while minimizing the charge time.
 Under task energy estimation causes wasting the harvested energy in incomplete tasks, and overestimation might resulted in choosing a bigger energy buffer that delaying the tasks which might reducing the number of tasks compared to choose the right energy size. \hey{not sure how to reword or explain that although Stash is based on UFOP, there is no concern about the under estimation. The extra dumped energy in Stash will work as a backup to complete the task. AA}
 
 \noindpar{Excess energy is not utilized efficiently:} harvested energy is changing overtime ranging from low to high availability. During the the high availability--burst time--intermittent systems benefit from it to complete their tasks, but don't save any extra energy to be used when the energy is abandonment. Capybara~\cite{colin2018reconfigurable}
  tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time,but the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time.
 
-%\hey{It would be nice to provide more details about the problem Capybara is trying to solve and how it solves it. In addition to the points raised about the weaknesses of Capybara, we can also consider the following: 1) Capybara was mostly designed for task based programming model 2) It requires the developer to be proficient in defining the absolute amount of energy required to execute a task, and 3) Using the config() mode introduces a latency(charging period) between the initiation of the runtime config command the actual execution of the tasks --SB} 
-%\hey{I was thinking about including the second reason but even choosing the right capacitors size in UFOP required similar effort and knowledge from the developers. right? for the third reason I'm afraid if we include it , the reviewers will be looking for a comparison between stash and Capybara, plus we don't have any time critical application to show that stash is latency free compared to Capybara. I tried to say that Capybara it might miss the burst due to the configuration process in the coming paragraph-AA} 
+%\hey{It would be nice to provide more details about the problem Capybara is trying to solve and how it solves it. In addition to the points raised about the weaknesses of Capybara, we can also consider the following: 1) Capybara was mostly designed for task based programming model 2) It requires the developer to be proficient in defining the absolute amount of energy required to execute a task, and 3) Using the config() mode introduces a latency(charging period) between the initiation of the runtime config command the actual execution of the tasks --SB}
+%\hey{I was thinking about including the second reason but even choosing the right capacitors size in UFOP required similar effort and knowledge from the developers. right? for the third reason I'm afraid if we include it , the reviewers will be looking for a comparison between stash and Capybara, plus we don't have any time critical application to show that stash is latency free compared to Capybara. I tried to say that Capybara it might miss the burst due to the configuration process in the coming paragraph-AA}
 
 
 
@@ -45,3 +66,5 @@ Under task energy estimation causes wasting the harvested energy in incomplete t
 %\note{that's the wrong question? What do they need to understand to be ready to digest what you're about to tell them about what you did? --JMS}
 
 Consequently, the space of intermittent systems energy management needs a more efficient and flexible solution that enables the sensor to operate under low harvested energy and store the excess energy for later use when the energy is insufficient for more distributed availability and completed tasks; without adding any software complexity or latency.
+
+\end{comment}
