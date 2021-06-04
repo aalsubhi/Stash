@@ -1,6 +1,7 @@
 library(grid)
 library(gridExtra)
 library(ggplot2)
+
 args <- commandArgs(trailingOnly=TRUE)
 
 # read input
@@ -12,7 +13,8 @@ SmallCap_data<- read.csv(file= paste(normalizePath(dirname(args[1])),"/", args[3
 
 adjustmentValue <- as.integer(args[4])
 #path <- file.path(paste(normalizePath(dirname(args[1])),"/", sep = ""))
-
+config_label_size <- 14
+title_size <- 18
 
 MaxTime <- max(max(LargeCap_data$endTime),max(SlushCap_data$endTime), max(SmallCap_data$endTime))
 adjustaxis<- adjustmentValue - MaxTime
@@ -25,9 +27,9 @@ panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
 #axis.title.x = element_blank(),
 axis.title.y = element_text(hjust= 0.1),
-axis.text.y = element_text(face = "bold", hjust = 0, size = 10),
+axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 axis.line.x = element_line(color="black", size = 0.5),
-plot.title = element_text(size = 16,hjust = 0.45,vjust = -17)
+plot.title = element_text(size = title_size,hjust = 0.45,vjust = -17)
 ,panel.background = element_blank()
 ) +ggtitle("LargeCap")+
 scale_color_manual(values=c("MCU"="darkolivegreen4","Sensor"="deepskyblue2","Radio"="coral1"))+
@@ -40,9 +42,9 @@ panel.grid = element_blank(),
 #axis.title.x = element_blank(),
 axis.title.y = element_text(hjust= 0.1),
 axis.ticks.y = element_blank(),
-plot.title = element_text(size = 16,hjust = 0.45, vjust = -17),
+plot.title = element_text(size = title_size,hjust = 0.45, vjust = -17),
 axis.line.x = element_line(color="black", size = 0.5),
-axis.text.y = element_text(face = "bold", hjust = 0, size = 10),
+axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 panel.background = element_blank()
 )+
 ggtitle("Stash")+
@@ -55,9 +57,9 @@ plot.margin = margin(-2,1, 1, 0.5, "cm"),  #c(bottom, left, top, right)
 panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
 axis.title.y = element_text(hjust= 0.1),
-plot.title = element_text(size = 16,hjust = 0.45, vjust = -17),
+plot.title = element_text(size = title_size,hjust = 0.45, vjust = -17),
 axis.line.x = element_line(color="black", size = 0.5),
-axis.text.y = element_text(face = "bold", hjust = 0, size = 10),
+axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 panel.border = element_blank(),
 panel.background = element_blank()
 )+
