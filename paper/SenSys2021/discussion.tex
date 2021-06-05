@@ -4,7 +4,6 @@ In this paper, we demonstrated a hardware solution that allows intermittently po
 Operating under both synthetic and real harvested energy, \system gives both the advantage of earlier startup like in cases of using a small energy capacitor due to a quick charge and the long execution time available to systems using a large capacitor when there is an abundance of harvestable energy. 
 As a result of this flexibility, a \system capable system can provide more sensing coverage under variable harnessed energy compared to systems with a fixed small or large capacitor. 
 
-\note{I think these headings could be different or removed entirely, maybe. - NT}
 \noindpar{Limitations:} There are a few limitations to the current reference design of \system.  One limitation is that the energy stored in \system is not used when the harvester produces a voltage above the stored one - this case is found in a steady high energy harvesting state. In such a harvesting condition, the large capacitor performs better than \system. To overcome this limitation, a comparator can be used to notify the system MCU when there is additional stored energy in \system while harvester is producing sufficient energy to complete extra tasks \eg send more radio packets or increase the sensor sampling rate to extend the benefit of \system under a high steady energy. We leave this for the future work.
 
 Another limitation of the current prototype is the power overhead of the charging controller threshold of \system. 
