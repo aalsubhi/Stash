@@ -40,36 +40,20 @@ UFoP allows for faster startup times, but still uses fixed capacitor sizes that 
 
 Capybara~\cite{colin2018reconfigurable}, another multi-capacitor energy management approach, uses a switchable bank of capacitors to effectively create a variable-sized capacitor.
 At runtime, the processor can adjust the size of the variable capacitor, reducing capacitance to provide faster start times when shorter tasks are required, and increasing capacitance when the device wants to perform longer computational tasks.  
+While Capybara focused completely on accomodating program tasks and ignored the impact of energy harvesting conditions, this runtime-adjustable capacitor would allow a device to adjust its energy storage capacity in response to changing energy harvesting conditions.
+Unfortunately, adjusting energy capacity in Capybara requires its MCU be powered on. 
+The device would need to expend energy to predict energy harvesting conditions in software, and mispredictions (like setting the capacitance too large) could produce long delays before the device would be able to adapt.
+
+
+\noindpar{Excess energy is not utilized efficiently:} 
+When energy is abundant, and the device harvests more energy than it needs, that excess energy is often wasted.
+With Capybara~\cite{colin2018reconfigurable}, we could increase the capacitor size, but that would sacrifice the device's ability to startup quickly and operating under low-energy conditions. 
+
+
+The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy, to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change.
 
 
 
-
-
-Unlike battery-operated devices with constant supply, batteryless systems suffers from multiple and arbitrary power failures, resulting in the lose of volatile memory and time, which further complicates forward progress.
-Consequently, a number of power management techniques have been explored to improve the overall availability of batteryless systems by minimizing the impact of power failures on system's operation~\cite{jhester:ufop:sensys,colin2018reconfigurable,simjee2006everlast}.
-
-
-\noindpar{Task energy estimation is error prone.} Even though the federated energy (UFOP) \cite{jhester:ufop:sensys} and Capybara~\cite{colin2018reconfigurable} provide better harvested energy management options to balance of the effect of energy buffer size on system reactivity and task atomicity,
-they required developers to estimate the energy for each peripheral or task carefully to choose the right storage size.
-Under task energy estimation causes wasting the harvested energy in incomplete tasks, and overestimation might resulted in choosing a bigger energy buffer that delaying the tasks which might reducing the number of tasks compared to choose the right energy size.
-
-\noindpar{Excess energy is not utilized efficiently:} During the the period of energy abundance, intermittent systems benefit from it to complete their tasks, but don't save any extra energy to be used when the energy is scarce. Capybara~\cite{colin2018reconfigurable}
- tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time,but the rest of the system does not benefit from the excess energy to perform more tasks and extend the system availability.
- %and certain tasks are tied for the burst time and not be done in other time.
- 
-\noindpar{ Scattered Sensing matters.}
-In batteryless system deployment, sporadic sensing under different harvested condition is batter than consecutive sensing under abundant energy condition only which effected by the selected energy buffer.  As result, if the system get sensor readings sporadically is more likely to capture most of the important events and giving better sensor coverage through the entire period of the deployment compered to the system is only sampling during energy burst. 
-
-%This sporadic sensing gives better sensor coverage during for the entire period of the deployment. 
-
-
-%This is a metric we use in evaluating the performance of \system across different energy harvested conditions.
-%Sensor coverage refers to .....\hey{sensor coverage definition goes here}
-
-%Prior works have explored various techniques for designing power systems for energy harvesting sensors, and the excess energy available during the burst periods are not usually harnessed for better sensing coverage.
-%\system is motivated by the need to harness excess energy in the period of abundance for better availability and coverage during the periods of scarcity.
-
-Consequently, the space of intermittent systems energy management needs a more efficient and flexible solution that enables the sensor to operate under low harvested energy and store the excess energy for later use when the energy is insufficient for more  availability and sensor coverage; without adding any software complexity or latency.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{comment}
