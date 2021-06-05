@@ -1,0 +1,450 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{00}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{{\tt DOI:}\penalty0{#1}\ }
+  \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       #1{#1}          \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[\protect\citeauthoryear{Afanasov, Bhatti, Campagna, Caslini, Centonze,
+  Dolui, Maioli, Barone, Alizai, Siddiqui, et~al\mbox{.}}{Afanasov
+  et~al\mbox{.}}{2020}]%
+        {afanasov2020battery}
+\bibfield{author}{\bibinfo{person}{Mikhail Afanasov},
+  \bibinfo{person}{Naveed~Anwar Bhatti}, \bibinfo{person}{Dennis Campagna},
+  \bibinfo{person}{Giacomo Caslini}, \bibinfo{person}{Fabio~Massimo Centonze},
+  \bibinfo{person}{Koustabh Dolui}, \bibinfo{person}{Andrea Maioli},
+  \bibinfo{person}{Erica Barone}, \bibinfo{person}{Muhammad~Hamad Alizai},
+  \bibinfo{person}{Junaid~Haroon Siddiqui}, {and} \bibinfo{person}{others}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Battery-less zero-maintenance embedded sensing at
+  the mithr{\ae}um of circus maximus}. In \bibinfo{booktitle}{{\em Proceedings
+  of the 18th Conference on Embedded Networked Sensor Systems}}.
+  \bibinfo{pages}{368--381}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Arduino}{Arduino}{2009}]%
+        {Arduino_Duemilanove}
+\bibfield{author}{\bibinfo{person}{Arduino}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \bibinfo{title}{Arduino Duemilanove}.
+\newblock   (\bibinfo{year}{2009}).
+\newblock
+\showURL{%
+Retrieved March 1, 2020 from
+  \url{https://www.arduino.cc/en/Main/arduinoBoardDuemilanove}}
+
+
+\bibitem[\protect\citeauthoryear{Cao, Fesehaye, Pham, Sarwar, and
+  Abdelzaher}{Cao et~al\mbox{.}}{2008}]%
+        {cao2008virtual}
+\bibfield{author}{\bibinfo{person}{Qing Cao}, \bibinfo{person}{Debessay
+  Fesehaye}, \bibinfo{person}{Nam Pham}, \bibinfo{person}{Yusuf Sarwar}, {and}
+  \bibinfo{person}{Tarek Abdelzaher}.} \bibinfo{year}{2008}\natexlab{}.
+\newblock \showarticletitle{Virtual battery: An energy reserve abstraction for
+  embedded sensor networks}. In \bibinfo{booktitle}{{\em 2008 Real-Time Systems
+  Symposium}}. IEEE, \bibinfo{pages}{123--133}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Chen, Liu, Sayana, and Li}{Chen
+  et~al\mbox{.}}{2013}]%
+        {chennhua}
+\bibfield{author}{\bibinfo{person}{Runhua Chen}, \bibinfo{person}{Lingjia Liu},
+  \bibinfo{person}{Krishna Sayana}, {and} \bibinfo{person}{Hongxiang Li}.}
+  \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Energy-Efficient Wireless Communications with
+  Future Networks and Diverse Devices}.
+\newblock \bibinfo{journal}{{\em Journal of Computer Networks and
+  Communications\/}}  \bibinfo{volume}{2013} (\bibinfo{date}{03}
+  \bibinfo{year}{2013}).
+\newblock
+\showDOI{%
+\url{https://doi.org/10.1155/2013/897029}}
+
+
+\bibitem[\protect\citeauthoryear{Colin, Ruppel, and Lucia}{Colin
+  et~al\mbox{.}}{2018}]%
+        {colin2018reconfigurable}
+\bibfield{author}{\bibinfo{person}{Alexei Colin}, \bibinfo{person}{Emily
+  Ruppel}, {and} \bibinfo{person}{Brandon Lucia}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{A reconfigurable energy storage architecture for
+  energy-harvesting devices}. In \bibinfo{booktitle}{{\em Proceedings of the
+  Twenty-Third International Conference on Architectural Support for
+  Programming Languages and Operating Systems}}. \bibinfo{pages}{767--781}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{de~Winkel, Delle~Donne, Yildirim,
+  Pawe{\l}czak, and Hester}{de~Winkel et~al\mbox{.}}{2020}]%
+        {de2020reliable}
+\bibfield{author}{\bibinfo{person}{Jasper de Winkel}, \bibinfo{person}{Carlo
+  Delle~Donne}, \bibinfo{person}{Kasim~Sinan Yildirim},
+  \bibinfo{person}{Przemys{\l}aw Pawe{\l}czak}, {and} \bibinfo{person}{Josiah
+  Hester}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Reliable timekeeping for intermittent computing}.
+  In \bibinfo{booktitle}{{\em Proceedings of the Twenty-Fifth International
+  Conference on Architectural Support for Programming Languages and Operating
+  Systems}}. \bibinfo{pages}{53--67}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Electronics}{Electronics}{2020}]%
+        {solarcell}
+\bibfield{author}{\bibinfo{person}{Digi-Key Electronics}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \bibinfo{title}{AM-5610CAR: AMORPHOUS SOLAR CELL 16.8MW 5.1V}.
+\newblock   (\bibinfo{year}{2020}).
+\newblock
+\showURL{%
+Retrieved January 1, 2021 from
+  \url{https://www.digikey.com/product-detail/en/panasonic-bsg/AM-5610CAR/869-1009-ND/2165194}}
+
+
+\bibitem[\protect\citeauthoryear{Gomez, Sigrist, Magno, Benini, and
+  Thiele}{Gomez et~al\mbox{.}}{2016}]%
+        {gomez2016dynamic}
+\bibfield{author}{\bibinfo{person}{Andres Gomez}, \bibinfo{person}{Lukas
+  Sigrist}, \bibinfo{person}{Michele Magno}, \bibinfo{person}{Luca Benini},
+  {and} \bibinfo{person}{Lothar Thiele}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Dynamic energy burst scaling for transiently
+  powered systems}. In \bibinfo{booktitle}{{\em 2016 Design, Automation \& Test
+  in Europe Conference \& Exhibition (DATE)}}. IEEE, \bibinfo{pages}{349--354}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Hester, Scott, and Sorber}{Hester
+  et~al\mbox{.}}{2014}]%
+        {ekho-sensys}
+\bibfield{author}{\bibinfo{person}{J. Hester}, \bibinfo{person}{T. Scott},
+  {and} \bibinfo{person}{J. Sorber}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{{E}kho: {R}ealistic and {R}epeatable
+  {E}xperimentation for {T}iny {E}nergy-{H}arvesting {S}ensors}. In
+  \bibinfo{booktitle}{{\em Proc. 12th ACM Conf. Embedded Network Sensor Systems
+  (SenSys'14)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{Memphis, TN, USA},
+  \bibinfo{pages}{1--15}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Hester, Sitanayah, and Sorber}{Hester
+  et~al\mbox{.}}{2015}]%
+        {jhester:ufop:sensys}
+\bibfield{author}{\bibinfo{person}{Josiah Hester}, \bibinfo{person}{Lanny
+  Sitanayah}, {and} \bibinfo{person}{Jacob Sorber}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Tragedy of the Coulombs: Federating Energy Storage
+  for Tiny, Intermittently-Powered Sensors}. In \bibinfo{booktitle}{{\em
+  Proceedings of the 13th ACM Conference on Embedded Networked Sensor Systems}}
+  {\em (\bibinfo{series}{SenSys '15})}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{5--16}.
+\newblock
+\showISBNx{978-1-4503-3631-4}
+\showDOI{%
+\url{https://doi.org/10.1145/2809695.2809707}}
+
+
+\bibitem[\protect\citeauthoryear{Hester and Sorber}{Hester and Sorber}{2017}]%
+        {hester2017flicker}
+\bibfield{author}{\bibinfo{person}{Josiah Hester} {and} \bibinfo{person}{Jacob
+  Sorber}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Flicker: Rapid prototyping for the batteryless
+  internet-of-things}. In \bibinfo{booktitle}{{\em Proceedings of the 15th ACM
+  Conference on Embedded Network Sensor Systems}}. \bibinfo{pages}{1--13}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Hester, Tobias, Rahmati, Sitanayah, Holcomb,
+  Fu, Burleson, and Sorber}{Hester et~al\mbox{.}}{2016}]%
+        {hester2016persistent}
+\bibfield{author}{\bibinfo{person}{Josiah Hester}, \bibinfo{person}{Nicole
+  Tobias}, \bibinfo{person}{Amir Rahmati}, \bibinfo{person}{Lanny Sitanayah},
+  \bibinfo{person}{Daniel Holcomb}, \bibinfo{person}{Kevin Fu},
+  \bibinfo{person}{Wayne~P Burleson}, {and} \bibinfo{person}{Jacob Sorber}.}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Persistent Clocks for Batteryless Sensing Devices}.
+\newblock \bibinfo{journal}{{\em ACM Transactions on Embedded Computing Systems
+  (TECS)\/}} \bibinfo{volume}{15}, \bibinfo{number}{4} (\bibinfo{year}{2016}).
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Inc.}{Inc.}{2012}]%
+        {ADXL362_datasheet}
+\bibfield{author}{\bibinfo{person}{Analog~Devices Inc.}}
+  \bibinfo{year}{2012}\natexlab{}.
+\newblock \bibinfo{title}{ADXL362 datasheet}.
+\newblock   (\bibinfo{year}{2012}).
+\newblock
+\showURL{%
+Retrieved April 1, 2021 from
+  \url{https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf}}
+
+
+\bibitem[\protect\citeauthoryear{Inc}{Inc}{2015}]%
+        {TMP35_datasheet}
+\bibfield{author}{\bibinfo{person}{Analog~Devices Inc}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \bibinfo{title}{Low Voltage Temperature Sensors Data sheet (Rev. H)}.
+\newblock   (\bibinfo{year}{2015}).
+\newblock
+\showURL{%
+Retrieved January 1, 2021 from
+  \url{https://www.analog.com/media/en/technical-documentation/data-sheets/TMP35_36_37.pdf}}
+
+
+\bibitem[\protect\citeauthoryear{Instruments}{Instruments}{2019}]%
+        {MSP430FR5994}
+\bibfield{author}{\bibinfo{person}{Texas Instruments}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \bibinfo{title}{MSP430FR5994 LaunchPad Development Kit}.
+\newblock   (\bibinfo{year}{2019}).
+\newblock
+\showURL{%
+Retrieved April 5, 2020 from \url{https://www.ti.com/tool/MSP-EXP430FR5994}}
+
+
+\bibitem[\protect\citeauthoryear{Jackson, Adkins, and Dutta}{Jackson
+  et~al\mbox{.}}{2019}]%
+        {jackson2019capacity}
+\bibfield{author}{\bibinfo{person}{Neal Jackson}, \bibinfo{person}{Joshua
+  Adkins}, {and} \bibinfo{person}{Prabal Dutta}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Capacity over capacitance for reliable energy
+  harvesting sensors}. In \bibinfo{booktitle}{{\em Proceedings of the 18th
+  International Conference on Information Processing in Sensor Networks}}.
+  \bibinfo{pages}{193--204}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Jiang, Polastre, and Culler}{Jiang
+  et~al\mbox{.}}{2005}]%
+        {jiang2005perpetual}
+\bibfield{author}{\bibinfo{person}{Xiaofan Jiang}, \bibinfo{person}{Joseph
+  Polastre}, {and} \bibinfo{person}{David Culler}.}
+  \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{Perpetual environmentally powered sensor networks}.
+  In \bibinfo{booktitle}{{\em IPSN 2005. Fourth International Symposium on
+  Information Processing in Sensor Networks, 2005.}} IEEE,
+  \bibinfo{pages}{463--468}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Kansal, Hsu, Zahedi, and Srivastava}{Kansal
+  et~al\mbox{.}}{2007}]%
+        {kansalpowermanagement}
+\bibfield{author}{\bibinfo{person}{Aman Kansal}, \bibinfo{person}{Jason Hsu},
+  \bibinfo{person}{Sadaf Zahedi}, {and} \bibinfo{person}{Mani~B. Srivastava}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Power Management in Energy Harvesting Sensor
+  Networks}.
+\newblock \bibinfo{journal}{{\em ACM Trans. Embed. Comput. Syst.\/}}
+  \bibinfo{volume}{6}, \bibinfo{number}{4} (\bibinfo{date}{Sept.}
+  \bibinfo{year}{2007}), \bibinfo{pages}{32–es}.
+\newblock
+\showISSN{1539-9087}
+\showDOI{%
+\url{https://doi.org/10.1145/1274858.1274870}}
+
+
+\bibitem[\protect\citeauthoryear{MINAMI, MORITO, Morikawa, and Aoyama}{MINAMI
+  et~al\mbox{.}}{2005}]%
+        {solarbiscuit}
+\bibfield{author}{\bibinfo{person}{Masateru MINAMI}, \bibinfo{person}{Takashi
+  MORITO}, \bibinfo{person}{Hiroyuki Morikawa}, {and} \bibinfo{person}{Tomonori
+  Aoyama}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{Solar Biscuit: A Battery-less Wireless Sensor
+  Network System for Environmental Monitoring Applications}.
+\newblock \bibinfo{journal}{{\em INSS\/}} (\bibinfo{date}{01}
+  \bibinfo{year}{2005}).
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Muramatsu and Koizumi}{Muramatsu and
+  Koizumi}{2010}]%
+        {Muramatsu5684935}
+\bibfield{author}{\bibinfo{person}{Masaki Muramatsu} {and}
+  \bibinfo{person}{Hirotaka Koizumi}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{An experimental result using RF energy harvesting
+  circuit with Dickson charge pump}. In \bibinfo{booktitle}{{\em 2010 IEEE
+  International Conference on Sustainable Energy Technologies (ICSET)}}.
+  \bibinfo{pages}{1--4}.
+\newblock
+\showDOI{%
+\url{https://doi.org/10.1109/ICSET.2010.5684935}}
+
+
+\bibitem[\protect\citeauthoryear{Nirjon}{Nirjon}{2018}]%
+        {nirjon2018lifelong}
+\bibfield{author}{\bibinfo{person}{Shahriar Nirjon}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Lifelong learning on harvested energy}. In
+  \bibinfo{booktitle}{{\em Proceedings of the 16th Annual International
+  Conference on Mobile Systems, Applications, and Services}}.
+  \bibinfo{pages}{500--501}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Park and Chou}{Park and Chou}{2004}]%
+        {parkpuma}
+\bibfield{author}{\bibinfo{person}{Chulsung Park} {and} \bibinfo{person}{Pai~H.
+  Chou}.} \bibinfo{year}{2004}\natexlab{}.
+\newblock \showarticletitle{Power Utility Maximization for Multiple-Supply
+  Systems by a Load-Matching Switch}. In \bibinfo{booktitle}{{\em Proceedings
+  of the 2004 International Symposium on Low Power Electronics and Design}}
+  {\em (\bibinfo{series}{ISLPED '04})}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{168–173}.
+\newblock
+\showISBNx{1581139292}
+\showDOI{%
+\url{https://doi.org/10.1145/1013235.1013281}}
+
+
+\bibitem[\protect\citeauthoryear{Park and Chou}{Park and Chou}{2006}]%
+        {park2006ambimax}
+\bibfield{author}{\bibinfo{person}{Chulsung Park} {and} \bibinfo{person}{Pai~H
+  Chou}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{Ambimax: Autonomous energy harvesting platform for
+  multi-supply wireless sensor nodes}. In \bibinfo{booktitle}{{\em 2006 3rd
+  annual IEEE communications society on sensor and ad hoc communications and
+  networks}}, Vol.~\bibinfo{volume}{1}. IEEE, \bibinfo{pages}{168--177}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Pasha, Derrien, and Sentieys}{Pasha
+  et~al\mbox{.}}{2009}]%
+        {powergating}
+\bibfield{author}{\bibinfo{person}{Muhammad~Adeel Pasha},
+  \bibinfo{person}{Steven Derrien}, {and} \bibinfo{person}{Olivier Sentieys}.}
+  \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Toward ultra low-power hardware specialization of a
+  Wireless Sensor Network node}. In \bibinfo{booktitle}{{\em 2009 IEEE 13th
+  International Multitopic Conference}}. \bibinfo{pages}{1--6}.
+\newblock
+\showDOI{%
+\url{https://doi.org/10.1109/INMIC.2009.5383135}}
+
+
+\bibitem[\protect\citeauthoryear{Raghunathan, Kansal, Hsu, Friedman, and
+  Srivastava}{Raghunathan et~al\mbox{.}}{2005}]%
+        {raghunathan2005design}
+\bibfield{author}{\bibinfo{person}{Vijay Raghunathan}, \bibinfo{person}{Aman
+  Kansal}, \bibinfo{person}{Jason Hsu}, \bibinfo{person}{Jonathan Friedman},
+  {and} \bibinfo{person}{Mani Srivastava}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{Design considerations for solar energy harvesting
+  wireless embedded systems}. In \bibinfo{booktitle}{{\em IPSN 2005. Fourth
+  International Symposium on Information Processing in Sensor Networks, 2005.}}
+  IEEE, \bibinfo{pages}{457--462}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Simjee and Chou}{Simjee and Chou}{2006}]%
+        {simjee2006everlast}
+\bibfield{author}{\bibinfo{person}{Farhan Simjee} {and} \bibinfo{person}{Pai~H
+  Chou}.} \bibinfo{year}{2006}\natexlab{}.
+\newblock \showarticletitle{Everlast: long-life, supercapacitor-operated
+  wireless sensor node}. In \bibinfo{booktitle}{{\em Proceedings of the 2006
+  international symposium on Low power electronics and design}}.
+  \bibinfo{pages}{197--202}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Sorber, Kostadinov, Garber, Brennan, Corner,
+  and Berger}{Sorber et~al\mbox{.}}{2007}]%
+        {sorber2007eon}
+\bibfield{author}{\bibinfo{person}{Jacob Sorber}, \bibinfo{person}{Alexander
+  Kostadinov}, \bibinfo{person}{Matthew Garber}, \bibinfo{person}{Matthew
+  Brennan}, \bibinfo{person}{Mark~D Corner}, {and} \bibinfo{person}{Emery~D
+  Berger}.} \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Eon: a language and runtime system for perpetual
+  systems}. In \bibinfo{booktitle}{{\em Proceedings of the 5th international
+  conference on Embedded networked sensor systems}}. \bibinfo{pages}{161--174}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Truong, Zhang, Muncuk, Nguyen, Bui, Nguyen,
+  Lv, Chowdhury, Dinh, and Vu}{Truong et~al\mbox{.}}{2018}]%
+        {truong2018capband}
+\bibfield{author}{\bibinfo{person}{Hoang Truong}, \bibinfo{person}{Shuo Zhang},
+  \bibinfo{person}{Ufuk Muncuk}, \bibinfo{person}{Phuc Nguyen},
+  \bibinfo{person}{Nam Bui}, \bibinfo{person}{Anh Nguyen}, \bibinfo{person}{Qin
+  Lv}, \bibinfo{person}{Kaushik Chowdhury}, \bibinfo{person}{Thang Dinh}, {and}
+  \bibinfo{person}{Tam Vu}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Capband: Battery-free successive capacitance
+  sensing wristband for hand gesture recognition}. In \bibinfo{booktitle}{{\em
+  Proceedings of the 16th ACM Conference on Embedded Networked Sensor
+  Systems}}. \bibinfo{pages}{54--67}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Yildiz and Yildirim}{Yildiz and
+  Yildirim}{2020}]%
+        {yildiz2020defragmenting}
+\bibfield{author}{\bibinfo{person}{Eren Yildiz} {and}
+  \bibinfo{person}{Kasim~Sinan Yildirim}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Defragmenting Energy Storage in Batteryless Sensing
+  Devices}. In \bibinfo{booktitle}{{\em Proceedings of the 8th International
+  Workshop on Energy Harvesting and Energy-Neutral Sensing Systems}}.
+  \bibinfo{pages}{36--42}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zhan, Merrett, and Weddell}{Zhan
+  et~al\mbox{.}}{2021}]%
+        {zhan2021exploring}
+\bibfield{author}{\bibinfo{person}{Jie Zhan}, \bibinfo{person}{Geoff~V
+  Merrett}, {and} \bibinfo{person}{Alex~S Weddell}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Exploring the Effect of Energy Storage Sizing on
+  Intermittent Computing System Performance}.
+\newblock \bibinfo{journal}{{\em IEEE Transactions on Computer-Aided Design of
+  Integrated Circuits and Systems\/}} (\bibinfo{year}{2021}).
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zhu, Gu, He, and Zhang}{Zhu
+  et~al\mbox{.}}{2010}]%
+        {zhu2010eshare}
+\bibfield{author}{\bibinfo{person}{Ting Zhu}, \bibinfo{person}{Yu Gu},
+  \bibinfo{person}{Tian He}, {and} \bibinfo{person}{Zhi-Li Zhang}.}
+  \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{eShare: A capacitor-driven energy storage and
+  sharing network for long-term operation}. In \bibinfo{booktitle}{{\em
+  Proceedings of the 8th ACM Conference on Embedded Networked Sensor Systems}}.
+  \bibinfo{pages}{239--252}.
+\newblock
+
+
+\end{thebibliography}
