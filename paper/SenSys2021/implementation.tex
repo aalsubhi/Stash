@@ -1,15 +1,10 @@
 \section{Implementation}
 \label{sec:implementation}
-% Jacob's notes:
-%Why did we implement \system ? Why did we use Flicker? Motivate everything. fixed-AA
-% you need to motivate WHY you're talking about CusTARD. fixed-AA
-
-In order to evaluate the efficacy of our approach we implemented \system as an extension and peripheral to Flicker hardware platform~\cite{hester2017flicker}. 
+In order to evaluate the efficacy of our approach we implement \system as an extension and peripheral to Flicker hardware platform~\cite{hester2017flicker}. 
 %why did we use flicker?
 Flicker provides an ideal starting point for \system since it is coupled with the necessary hardware components to operate using harvested energy and supports federated energy. Furthermore,  Flicker's modularity allows us to use two different sensors peripherals to support two applications without changing the core computation board and common peripherals like radio and \system. 
 
 Flicker also provides a RC-based timekeeping technique called CusTARD~\cite{hester2016persistent} to track time during power failures when the system internal clocks are not working. CusTARD starts charging when the MCU turns on and after recovering from power failure, the off time is estimated based on the remaining charge in the capacitor.  We use CusTARD in \system implementation with \SI{1}{\micro\farad} capacitor to estimate how long the system been off for accurate sensing distribution across power failures.
-%\hey{also the following sentences use a LOT of words to provide a simple example. Tighten it up a bit} \hey{I tried to tighten it. AA}
 Most of the intermittent sensors use a fixed sampling rate. Without the time keeping, one of the two scenarios could happen. Over-sampling whenever the system reboots would get a sensor reading, wasting energy in getting more samples instead of spending it to complete other tasks. The other scenario is under-sampling, the sampling interval will be extended since the internal timer is completely off during power loss.
 
 \begin{figure}[ht]
@@ -26,13 +21,13 @@ Flicker's compute core board consists of MSP430FR5989 with integrated \SI{128}KB
 This microcontroller consumes \SI{100}{\micro\ampere\/\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode (LPM3) when the Low-Power Low-Frequency Internal Clock (VLO) is used for periodic wakeups.
 %
 
-\system PCB board interfaces with Flicker's charging controller, leading to an increase in the board size and cost. The current \system board is \SI{13}{\milli\meter} x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by a half when integrating \system into a custom board. Also, more  \system board size reduction can be achieved by replacing the trimmer potentiometers by surface mount resistors. We use these trimmer potentiometers to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications.
+\system PCB board interfaces with Flicker's charging controller, leading to an increase in the board size and cost. The current \system board is \SI{13}{\milli\meter} x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by a half when integrating \system into a custom board. Also, more  \system board size reduction can be achieved by replacing the trimmer potentiometers by fixed surface mount resistors. We use these trimmer potentiometers to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications.
 
 The charging controller unit in \system prioritizes the charge in cascading method,  an MIC841 chip is used to start charge the main capacitor first at \SI{2.7}{\volt}. 
 The analog sensor board starts to charge the \SI{10}{\micro\farad} capacitor next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
 Then the CC1101 radio board charges the \SI{100}{\micro\farad} capacitor at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}. 
 Lastly, \system charges the \SI{220}{\micro\farad} at \SI{4}{\volt} and the overvoltage protection is activated at \SI{5}{\volt}.% \hey{\textbf{motivation!} it's not clear why you're sharing these numbers. Justify your text.}\note{I tried to show that the priority of charging for each system peripheral-AA}
 
-\note{I'm wondering if you should describe the applications in the implementation section. } \note{not sure if it fits here. AA}
+%\note{I'm wondering if you should describe the applications in the implementation section. } \note{not sure if it fits here. AA}
 
 
