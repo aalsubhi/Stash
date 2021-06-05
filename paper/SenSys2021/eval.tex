@@ -50,7 +50,7 @@ Using both the node-assigned and base station-assigned timestamps we map each re
 
 
 \begin{figure}[t]
-\begin{subfigure}[b]{0.40\textwidth}
+\begin{subfigure}[b]{0.5\textwidth}
   \centering
   % include first image
   \includegraphics[width=\textwidth]{figs/LargeCapWorst_15m_3mLow1p1_3moff_t1.pdf}  
@@ -58,28 +58,28 @@ Using both the node-assigned and base station-assigned timestamps we map each re
   \label{fig:LargeCapWorst_availability}
 \end{subfigure}
 \par
-\begin{subfigure}[b]{.25\textwidth}
+\begin{subfigure}[b]{.3\textwidth}
  \centering
   % include second image
   \includegraphics[width=\textwidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff.pdf}  
   \caption{Sensor Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap setting. (b)~SmallCap gives the highest sensor coverage followed by \system, while LargeCap was unable to harvest charge up enough to send data.}
+\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap setting. (b)~SmallCap gives the highest sensor coverage followed by \system, while LargeCap was unable to charge up enough to send data.}
 \label{fig:LargeCapWorst}
 \end{figure}
 
 
 \begin{figure}[t]
   \centering
-\begin{subfigure}[b]{.40\textwidth}
+\begin{subfigure}[b]{.5\textwidth}
   % include first image
   \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t1.pdf}  
   \caption{Availability of MCU and the peripherals}
   \label{fig:SmallCapWorst_availability}
 \end{subfigure}
 \par
-\begin{subfigure}[b]{.25\textwidth}
+\begin{subfigure}[b]{.3\textwidth}
  \centering
   % include second image
   \includegraphics[width=\textwidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff.pdf}  
@@ -92,7 +92,7 @@ Using both the node-assigned and base station-assigned timestamps we map each re
 
 
 \begin{figure}[t]
-\begin{subfigure}[b]{.4\textwidth}%.40
+\begin{subfigure}[b]{.5\textwidth}%.40
   \centering
   % include first image
   \includegraphics[width=\textwidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1.pdf}  
@@ -100,14 +100,14 @@ Using both the node-assigned and base station-assigned timestamps we map each re
   \label{fig:SlushCapBest_availability}
 \end{subfigure}
 \par
-\begin{subfigure}[b]{.25\textwidth} %.25
+\begin{subfigure}[b]{.3\textwidth} %.25
  \centering
   % include second image
   \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
   \caption{Sensor Coverage}
   \label{fig:SlushCapBest_sensing_Coverage}
 \end{subfigure}
-\caption{The behaviors of the three hardware options under intermittent high and low harvested energy, where the low traces last till the\SI{720}{second} then the high ones start till the\SI{1200}{second}. This harvested condition shows \system flexibility which is resulted in best availability compared to the two hardware solutions. (a) early startup for MCU, temperature sensor and radio under low harvested energy in both Smallcap and \system. More availability of MCU and temperature sensor in both LargeCap and \system under intermittent high harnessed energy. (b) \system provides the highest sensor coverage compared to the SmallCap and LargeCap hardware solutions. This increase in sensor coverage results from \system flexibility where it enables the intermittent sensor device to startup early under harvested low energy and takes the advantage of the burst period to extend the system availability without adding any complicated software decision. }
+\caption{Temperature sensing results using the hybrid energy trace. (a)~The MCU and the temperature sensor are available earlier in both SmallCap and \system compared to LargeCap. Radio availability in Stash is close to SmallCap where it is on in the LargeCap 10 minutes latter . The availability of MCU and temperature sensor in \system becomes similar to LargeCap after 12 minutes, unlike SmallCap thst loses power frequently due to its limited energy storage. (b) \system achieves the best sensor coverage followed by LargeCap option where SmallCap has the lowest sensor coverage.}
 \label{fig:SlushCapBest}
 \end{figure}
 
@@ -212,11 +212,6 @@ We attached a small solar panel to a user's wrist and recorded the harvested ene
 The surface was recorded indoors under mixed light conditions that included both artificial light and natural light.
 Light levels ranged from 0~lux, when her sleeve partially or completely covered the panel or her hand was positioned under a desk, to 2000~lux, when working near a window.
 
-
-
-
-
-
 \begin{figure}[t]
 \begin{subfigure}[b]{.5\textwidth}%.40
   \centering
@@ -233,12 +228,12 @@ Light levels ranged from 0~lux, when her sleeve partially or completely covered 
   \caption{Sensor Coverage}
   \label{fig:Indoor_sensing_Coverage}
 \end{subfigure}
-\caption{Sensing coverage for indoor human activity using three energy storage solutions that operated by emulating real indoor harvested energy traces. \system gives the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enable intermittent sensor operating under very low energy and extended the availability under burst energy.}
+\caption{Real time human activity monitoring results using real energy traces. (a)~The MCU, accelerometer and radio are more available in both SmallCap and \system compared to LargeCap. Radio is not available for over 10 in LargeCap setting. (b)~\system achieve the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enables intermittent sensor operating under very low energy and extended the availability under burst energy.}
 \label{fig:Indoor_sensing}
 \end{figure}
 
 
-\noindpar{Results:} The results of this experiment, shown in Figure~\ref{fig:Indoor_sensing}, show an outcome similar to the the last synthetic trace.
+\noindpar{Results:} The results of this experiment, shown in Figures~\ref{fig:Indoor_availability} and~\ref{fig:Indoor_sensing_Coverage}, show an outcome similar to the the last synthetic trace.
 Early on in the trace, under low light levels, SmallCap and \system are able to gather, process, and deliver some data, while LargeCap fails to charge up enough to send a packet for over 10 minutes.
 Later when the user moves closer to a window and energy becomes more abundant, the LargeCap and \system configurations occasionally outperform SmallCap.
 
