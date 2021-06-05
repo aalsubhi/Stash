@@ -11,34 +11,34 @@ In this section, we provide a detailed summary of existing power management tech
 \noindpar{Centralized Power Management.}
 This technique adopts a single energy storage as the main source of power for all the components in a system.
 Components like sensors, processors, radios and other peripherals are powered from a main storage which could be a battery or capacitor~\cite{jhester:ufop:sensys}.
-Prometheus ~\cite{jiang2005perpetual}, Everlast ~\cite{simjee2006everlast}, Heliomote~\cite{raghunathan2005design}, Permamote~\cite{jackson2019capacity}, and Solar Biscuit~\cite{solarbiscuit} operate on a centralized power source.
-Despite the simplicity of this approach, it reduces system's flexibility and complicates both the atomicity and reactivity of intermittently-powered battery-free systems~\cite{colin2018reconfigurable}.
+Prometheus ~\cite{jiang2005perpetual}, Everlast ~\cite{simjee2006everlast}, Heliomote~\cite{raghunathan2005design}, Permamote \cite{jackson2019capacity}, and Solar Biscuit~\cite{solarbiscuit} operate on a centralized power source.
+Despite the simplicity of this approach, it reduces system's flexibility and complicates both the atomicity and reactivity of intermittently-powered battery-free systems~\cite{colin2018reconfigurable} due to the long charge time and the unfairness energy distribution among peripherals which makes any hungry energy task or components to consume most of the harvested energy~\cite{jhester:ufop:sensys}.
 
 
 \noindpar{Federated Approach.}
-The federated approach allows harvested energy to be stored in different independent tiny capacitors, such that each peripheral has a dedicated energy storage.
+The federated approach allows harvested energy to be stored in different independent capacitors, such that each peripheral or harvester has a dedicated energy storage.
 UFoP~\cite{jhester:ufop:sensys} provides the first implementation of energy federation on batteryless systems.
-AmbiMax~\cite{park2006ambimax} manages energy harvested from multiple sources into an array of capacitors while PUMA~\cite{parkpuma} explores power defragmentation by routing multiple power sources to multiple subsystems.
+AmbiMax~\cite{park2006ambimax} manages energy harvested from multiple sources into an array of supercapacitors with a backup battery to power the system when the supercapacitors are exhausted. PUMA~\cite{parkpuma} explores power defragmentation by routing multiple power sources to multiple subsystems.
 Federating energy storage enables increased flexibility, lower energy consumption, fewer power failures, better reactivity and atomicity among other benefits.
-Nevertheless, it requires additional hardware for both the charge and peripheral control circuits.
+Nevertheless, these work do not utilize the energy abundant period efficiently to achieve more reactivity and atomicity in the intermittent system performance. 
 
 \noindpar{Hardware Methods.}
-Both centralized and federated power management techniques can be controlled using purely hardware-based approach.
+Both centralized and federated power management techniques can be controlled using purely hardware based approach.
 This involves direct routing of power from source to the appropriate subsystems or peripherals.
 Power-gating, power-matching, and leakage gating techniques~\cite{powergating,chennhua} have been explored as hardware centric approaches for gating power to different blocks of a low-power sensing system.
-Hardware-based power management techniques are fast and free from software related complexities, but not robust enough to handle task level power management.
+Hardware based power management techniques are fast and free from software related complexities, but not robust enough to handle task level power management.
 
 \noindpar{Software Methods.}
 Software controlled power management techniques have been proposed for low-power sensing system.
 For example, Virtual Battery~\cite{cao2008virtual} explores an OS level abstraction of energy reserves that virtualizes energy sources for different applications from a main storage (battery).
 In \cite{kansalpowermanagement}, abstractions were developed to characterize the complex time varying nature of harvested energy to achieve energy-neutral operation in energy-harvesting sensor networks.
-Software techniques are flexible but may not be as fast as hardware techniques.
+Software techniques are flexible but may not be as fast as hardware techniques to manage the quick changes the harvested energy beside leaving the programmers to complex decisions to make during software development.
 
 \noindpar{Harware-Software Codesign.}
-Co-designed hardware and software power systems are more flexible, reconfigurable, and well suited to address the atomicity and reactivity issues faced by intermittent battery-free systems.
-Capybara~\cite{colin2018reconfigurable}, GRANT~\cite{yildiz2020defragmenting}, eShare~\cite{zhu2010eshare} and DEBS~\cite{gomez2016dynamic} all explore the hardware-software codesign approach for power management.
-In spite of the benefits of this approach, it still incur additional overhead compared to a hardware or software only approach.
+Co-designed hardware and software power systems are more flexible, reconfigurable, and well suited to address the atomicity and reactivity issues faced by intermittent battery free systems.
+Capybara~\cite{colin2018reconfigurable}, GRANT~\cite{yildiz2020defragmenting}, eShare~\cite{zhu2010eshare} and DEBS~\cite{gomez2016dynamic} all explore the hardware -software codesign approach for power management.
+In spite of the benefits of this approach, it still incur additional overhead compared to a hardware or software only approach that might resulted in  introducing latency in managing the unpredictable harvested energy efficiently.
 
 
 \system on the other hand, adopts the hardware approach for power management due to its simplicity and low-latency feature.
-\system provides a new way to utilize the excess harvested energy during burst periods without affecting the atomicity and reactivity characteristics of the system.
+\system provides a new way to utilize the excess harvested energy during burst periods without impacting the atomicity and reactivity characteristics of the system.
