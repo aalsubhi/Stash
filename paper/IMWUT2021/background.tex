@@ -1,0 +1,85 @@
+\section{Powering Intermittent Systems}
+\label{sec:background}
+
+
+Batteryless, energy-harvesting computing devices have a peculiar relationship with energy.
+%
+They operate entirely on environmental harvested energy, which often varies widely and unpredictably, and they typically store very little of the energy they collect, in capacitors that are many orders of magnitude smaller than a typical rechargeable battery.
+%
+And, unlike traditional battery-powered devices, changes in harvested energy or the size of a batteryless sensor device's storage capacitor can have a dramatic impact on when the device will be able to turn on, what data it can gather, and what tasks it can perform.
+%
+A device may operate continuously when energy is abundant, and not at all, when energy is scarce.
+Often, devices operate intermittently, saving up energy to perform tasks during short periods of active computation, punctuated by sporadic power outages.
+
+
+
+Intermittent operation makes devices more difficult to design, program, debug, and deploy, and while a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failiures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a particular device is still a challenging task.
+
+
+Conventional wisdom favors larger capacitors that store more energy, and large capacitors do have advantages.
+They allow devices to run longer without harvesting more energy,  perform more complicated tasks without fear of being interrupted by a power outage, and avoid some power outages altogether.
+Unfortunately, larger capacitors also have drawbacks. 
+They take longer to charge and recover from power outages.
+When harvested energy is scarce and sporadic, a larger capacitor may cause a device to miss important events or just never charge up enough for the device to turn on.
+
+
+In contrast, smaller capacitors charge more quickly, allowing the devices that use them to turn on quickly and start sampling sensors and detecting events, even at lower energy levels. 
+%
+But, these benefits come at a cost. 
+Devices with smaller capacitors store less energy, are less reliabile and more likely to lose power with every short-lived dip in harvested energy. 
+
+
+This tension between responsiveness and fast charging (smaller capacitors) and more reliability and complicated tasks (larger capacitors) leaves device designers to choose capacitor sizes that match their computational tasks and the energy harvesting conditions they expect their devices to encounter when deployed.
+Determining per-task energy requirements is challenging.
+Predicting future energy harvesting is often impossible, and when energy harvesting conditions are highly variable, there is likely no single capacitor size that will work well all of the time.
+
+
+Federated energy storage techniques, like UFoP~\cite{jhester:ufop:sensys}, distribute energy storage among device components. 
+The device's main processor and individual peripherals (like sensors and radios) each have their own capacitor, and those capacitors are charged in priority order, which allows the device to start up quickly, while allowing more power-hungry components to charge up enough to be used.
+UFoP allows for faster startup times, but still uses fixed capacitor sizes that may work better or worse under different energy harvesting conditions.
+
+Capybara~\cite{colin2018reconfigurable}, another multi-capacitor energy management approach, uses a switchable bank of capacitors to effectively create a variable-sized capacitor.
+At runtime, the processor can adjust the size of the variable capacitor, reducing capacitance to provide faster start times when shorter tasks are required, and increasing capacitance when the device wants to perform longer computational tasks.  
+While Capybara focused completely on accomodating program tasks and ignored the impact of energy harvesting conditions, this runtime-adjustable capacitor would allow a device to adjust its energy storage capacity in response to changing energy harvesting conditions.
+Unfortunately, adjusting energy capacity in Capybara requires its MCU be powered on. 
+The device would need to expend energy to predict energy harvesting conditions in software, and mispredictions (like setting the capacitance too large) could produce long delays before the device would be able to adapt.
+
+
+\noindpar{Excess energy is not utilized efficiently:} 
+When energy is abundant, and the device harvests more energy than it needs, that excess energy is often wasted.
+With Capybara~\cite{colin2018reconfigurable}, we could increase the capacitor size, but that would sacrifice the device's ability to startup quickly and operating under low-energy conditions. 
+
+
+The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy, to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{comment}
+
+
+%the intermittency issue in the batteryless systems
+Despite these benefits, batteryless systems are difficult to design, program, debug and deploy because they lose power frequently and unpredictably.
+During a power outage, devices lose the contents of their volatile memory and sense of time, which can lead to data corruption and tasks incompletion.
+When the a device harvests enough energy (when the harvested voltage reaches the predefined threshold), it turns on and starts executing its code from the beginning.
+This charging and discharging--intermittent execution--prevents forward progress and wastes energy in restarting tasks. The computational state of the system can be saved in the non volatile memory~\cite{ransford2011mementos,colin2016chain,balsamo2015hibernus} before the power failures occur and resume from were left off after recovering from the power outages. However, these checkpoints can not be used to resume other tasks due to their hardware and time constraints such as  transmitting a radio packet or sampling sensor.  As result, managing the harvested energy efficiently to complete tasks atomically---getting work done on a single charging cycle-- and minimizing the charge time for more availability under unpredictable harvesting conditions are challenging.
+
+}
+
+\noindpar{The availability and completed task distribution matters:} \hey{we use sensing coverage metric in \system eval to show that when the system is sporadically available in different harvested conditions, it gives more coverage than the system that is available more in one particular harvested condition and not the others like super capacitor. }
+% 1- using centralized energy (super capacitor) which might not turn on when the harvested energy is insufficient.
+buffering the harvested energy in a single supercapacitor ~\cite{truong2018capband,jackson2019capacity,fraternali2018pible,luo2019spoton,fraternali2020ember} enables the intermittent systems to operate continuously several hours of the day when the harvested energy is ample, ensuring task completion, but it takes long time to charge when the harvested energy is insufficient and might not turn on leading to miss important events. And even if it turns on
+the centralized energy bank suffers from unfairness energy distribution among peripherals which make any hungry energy task or components to consume most of the harvested energy resulted in system failure and incompleted tasks under this low harvested energy~\cite{jhester:ufop:sensys}. Therefore, Capybara~\cite{colin2018reconfigurable} attempts to use the advantages of the quick charging of the small capacitor and long execution of large energy storage to ensure a distributed availability and atomic tasks completion by configuring a chain of capacitors during run time. This flexibility comes with cost; requiring the microcontroller to be active most of the time to match the tasks with the selected energy banks and adding some software complexity for the developers to deal with.
+Thus, UFoP~\cite{jhester:ufop:sensys} allows devices to start up quickly, harvest energy more efficiently and simplify software decision making by using multiple small capacitors for microcontroller and each peripheral to perform more tasks; requiring developers to estimate the capacitors sizes.
+%
+
+\noindpar{Task energy estimation is prone to error:} even though UFOP \cite{jhester:ufop:sensys} and Capybara~\cite{colin2018reconfigurable} provide better harvested energy management options compared to using a single large capacitor in term of distribution task completion and availability ,
+they required developers to estimate the energy for each peripheral or task carefully to choose the right storage size, ensuring the task completion on a single charging cycle while minimizing the charge time.
+Under task energy estimation causes wasting the harvested energy in incomplete tasks, and overestimation might resulted in choosing a bigger energy buffer that delaying the tasks which might reducing the number of tasks compared to choose the right energy size. \hey{not sure how to reword or explain that although Stash is based on UFOP, there is no concern about the under estimation. The extra dumped energy in Stash will work as a backup to complete the task. AA}
+
+\noindpar{Excess energy is not utilized efficiently:} harvested energy is changing overtime ranging from low to high availability. During the high availability--burst time--intermittent systems benefit from it to complete their tasks, but don't save any extra energy to be used when the energy is abandonment. Capybara~\cite{colin2018reconfigurable}
+ tried to benefit from the energy burst by assigning energy hungry tasks to be run during that time,but the rest of the system does not benefit from the excess energy and certain tasks are tied for the burst time and not be done in other time.
+
+
+\end{comment}

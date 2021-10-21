@@ -1,0 +1,235 @@
+\section{Evaluation}
+\label{sec:evaluation}
+The goal of \system is to allow intermittent devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions.
+%
+In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real energy traces.
+%
+For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces and emulate the surfaces for each experimental run.
+
+
+\noindpar{Hardware Configurations.} Throughout our evaluation, we compare \system to two different hardware configurations: \textit{SmallCap} and \textit{LargeCap}.
+Both use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary only in the size of the main capacitor---using \SI{22}{\micro\farad} and \SI{220}{\micro\farad} main capacitors respectively.
+The \textit{\system} configuration is identical to the \textit{SmallCap} configuration, using a \SI{22}{\micro\farad} main capacitor, except for an additional \system peripheral with a \SI{220}{\micro\farad} storage capacitor.  
+%
+To eliminate the effects of manufacturing and other board-to-board variations, we used the same Flicker compute core, radio, and sensor peripherals for all configurations and varied only the main capacitor sizes and the presence of the \system peripheral.
+%
+We completely discharge all capacitors before each experiment in order to remove any residual energy from prior experiments.
+
+
+\noindpar{Metrics.} 
+In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage. 
+One useful consequence of using federated energy storage is that we are able to record when each system component (MCU,sensors, and radio) is \emph{available}, or charged up enough to use.
+A radio is considered \emph{available} when it has enough energy to send a message.
+A sensor is \emph{available} when it has enough energy to collect a measurement.
+The MCU is available when it is powered on and able to perform computations.
+
+We monitor the availabilty of the MCU, sensor, and radio components throughout each experimental run, by measuring the MCU's regulated power input and the interrupt signal that each federated peripheral uses to notify the MCU when the peripheral is available. 
+%
+The typical input sampling currents for analog measurement devices, like oscilloscopes and data acquisition devices~(DAQs) --- while inconsequential in most system evaluations --- significantly affect our results and the correct operation of our test devices.
+%
+Instead, we use a Texas Instruments MSP430FR5994 Launchpad~\cite{MSP430FR5994}, and measure only digital inputs, which draw much less current. 
+%
+We power the launchpad externally at \SI{2.2}{\volt} to match the test device's logic levels, and program the launchpad to report pin state changes (from high to low and low to high) and the time stamps of those changes to a connected laptop using its USB connection.
+%
+By reporting state changes only, we are able to monitor availability with sub-\si{\micro\second} accuracy.
+ 
+While the availability of the MCU and the other peripherals provide insights into what a device could do at a particular time, it does not tell us how much useful work the device actually completed. 
+%
+For this, we use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.  
+%
+Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how the sensor readings are distributed). 
+
+In our experiments, we use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be covered by the reading.
+%
+An internal timer is used to time sensor readings, and a CusTARD-style capacitive timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. 
+%
+To provide redundancy in case of packet loss, each radio packet contains the most recent six readings along with their timestamps. 
+%
+Using both the node-assigned and base station-assigned timestamps we map each reading to a window of covered time, and compute the sensor coverage of the experimental run by adding up all of the covered windows, minus any overlaps.
+
+%
+\subsection{Synthetic Energy Trace Experiments}
+In order to understand how energy harvesting conditions impact \system's performance, we evaluate our \system prototype using example solar energy traces with harvesting patterns that favor the strengths and weaknesses of different capacitor sizes.
+%
+The purpose is both to provide intuition about how different harvesting characteristics impact device performance and to evaluate how well \system is able to adapt to those different scenarios.
+
+\begin{figure}[t]
+\begin{subfigure}[b]{0.5\textwidth}
+  \centering
+  % include first image
+  \includegraphics[width=\textwidth]{figs/LargeCapWorst_15m_3mLow1p1_3moff_t1.pdf}  
+  \caption{Availability of MCU and the peripherals}
+  \label{fig:LargeCapWorst_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.3\textwidth}
+ \centering
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff.pdf}  
+  \caption{Sensor Coverage}
+  \label{fig:LargeCapWorst_sensing_Coverage}
+\end{subfigure}
+\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both SmallCap and \system compared to LargeCap. Radio availability in \system is close to SmallCap where it never turned on in the LargeCap setting. (b)~SmallCap gives the highest sensor coverage followed by \system, while LargeCap was unable to charge up enough to send data.}
+\label{fig:LargeCapWorst}
+\end{figure}
+
+\noindpar{Application:}
+In this first experiment, we use an indoor temperature sensing application periodically collects temperature readings and sends those readings to a base station.
+In this application the MCU wakes up from sleep~(LPM3) every 10 seconds using a timer to sense the temperature using a TMP35 sensor~\cite{TMP35_datasheet} and transmits the new value along with the five previous readings (if there are any) using the CC1101 radio when its storage capacitor is sufficiently charged. 
+When the radio is not available, it will continue to gather data, keeping up to six prior readings and their corresponding timestamps in a circular queue in nonvolatile FRAM, to be sent later when more energy is harvested and the radio becomes available.
+Once the queue is full, each new reading is added to the front of the queue and the oldest reading is discarded.  
+
+\noindpar{Energy traces.} For these experiments, we generate three different energy harvesting patterns using a programmable light box. 
+The box consists of a car headlight controlled by Arduino Duemilanove~\cite{Arduino_Duemilanove} and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light. 
+A laptop, connected over USB to the Arduino, sends commands to adjust the light intensity over time, and the panel is connected to an Ekho~\cite{ekho-sensys}, which records current-voltage (\iv) pairs as light levels change.
+We use the Ekho software tools to generate \iv surfaces from the collected pairs, which can then be emulated or played back, repeatedly, to test devices. 
+
+The light box can generate a nearly-infinite range of possible harvesting patterns, but we focus on the following three traces that effectively capture the tradeoff between small and large capacitors:
+
+\noindpar{Trace 1.} The first energy trace represents a energy-scarce environment where little energy arrives for short periods of time.
+We create this trace by alternating between a dim light setting (around 240~lux) for 3 minutes and darkness (light off) for 3 minutes for a total duration of 15 minutes.
+This sort of \textit{sporadic low-energy trace} favors smaller capacitors which charge quickly and typically have lower energy leakage, and is challenging for larger capacitors, which may not harvest enough energy to start up.
+
+\noindpar{Trace 2.} The second energy trace alternates between brighter energy-rich bursts of light (around 2,786~lux) for 10~seconds and darkness (light off) for the next 20~seconds.
+This pattern is also repeated for a total of 15~minutes.
+%
+These \textit{sporadic high energy traces} favor large capacitors, which will now charge quickly and store more energy that can be used during periods of scarcity, during which a smaller capacitor will quickly discharge.
+
+\noindpar{Trace 3.} The third energy trace is a 20-minute combination of the previous two traces.
+It starts with the first pattern (from Trace~1), which lasts for 12 minutes, followed by the more energy-abundant pattern (from Trace~2) for the final 8 minutes.  
+
+We run nine experiments, using Ekho to emulate each of the three recorded energy traces to power each of our three hardware configurations. 
+We repeat each experiments 3~times and calculate the average availability of both the MCU and peripherals, as well as the sensor coverage.
+
+\begin{figure}[t]
+  \centering
+\begin{subfigure}[b]{.5\textwidth}
+  % include first image
+  \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t1.pdf}  
+  \caption{Availability of MCU and the peripherals}
+  \label{fig:SmallCapWorst_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.3\textwidth}
+ \centering
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff.pdf}  
+  \caption{Sensor Coverage}
+  \label{fig:SmallCapWorst_sensing_Coverage}
+\end{subfigure}
+\caption{Temperature sensing results using the sporadic high-energy trace. (a)~The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallCap which loses power frequently due to limited energy storage. (b)~LargeCap achieves the best sensor coverage, followed by \system, while SmallCap falls behind due to more frequent power failures when energy is scarce. }
+\label{fig:SmallCapWorst}
+\end{figure}
+
+\noindpar{Results:}
+
+The \textbf{\textit{sporadic low-energy trace}} results are shown in Figures~\ref{fig:LargeCapWorst_availability} and~\ref{fig:LargeCapWorst_sensing_Coverage}.
+Under these conditions, quick startup is the key to a device's success.
+SmallCap charges most quickly, followed by \system.
+Due to their small main capacitors, both are able to start up, get a sensor reading and send it to the base station, before the available energy expires.
+
+In contrast, the LargeCap configuration struggles.
+Its large main capacitor charges more slowly and leaks more energy.
+This impacts the other peripherals charging states.  
+As shown in Figures~\ref{fig:LargeCapWorst_availability}, it's MCU does eventually charge up, albeit nearly 87~seconds after the others.
+The temperature sensor follows the same pattern, where it is ready to use in SmallCap and \system after \SI{25}{\second} and \SI{29}{\second} respectively, but takes \SI{153}{\second} in LargeCap.
+Throughout the entire 15-minute experiment, the LargeCap configuration's radio never becomes available, while both SmallCap and \system are able to start sending packets after roughly 2~minutes. 
+
+Whether we consider availability or sensor coverage, SmallCap has a slight edge over \system.
+The difference is small, amounting to 1~additional packet transmission and a 2\% difference in sensor coverage. 
+%
+This difference is consistent across runs, and is likely due to the overhead of \system's additional components and circuitry which incur a small amount of additional current draw.
+
+The \textbf{\textit{sporadic high energy trace}} results, shown in Figures~\ref{fig:SmallCapWorst_availability} and~\ref{fig:SmallCapWorst_sensing_Coverage} demonstrates the other side of the capacitor size tradeoff.
+In contrast to the previous trace, now energy is abundant, and the keys to success are storing and using that energy effectively.
+%
+With more light and more energy, all three configurations charge quickly. 
+SmallCap and \system still start first, with their MCUs turning on roughly 4 seconds before LargeCap. 
+%
+Both sensors and radio follow the same pattern.
+%
+And, if the period of abundant energy were to continue indefinitely, SmallCap and \system, would likely still maintain a small and likely insignificant advantage, thanks to their small head start.
+%
+When darkness comes, however, LargeCap and \system's extra stored energy provides a significant advantage, allowing both configurations to continue to operate, while SmallCap quickly loses power until the next energy burst returns.
+
+In terms of both availability and sensor coverage, LargeCap consistently outperforms \system, but once again the difference is small.
+We can see that LargeCap's radio is more available than \system's, but \system's transmission opportunity are still many and well-distributed across the entire emulation period---acheiving a sensor coverage of only 1\% less than LargeCap).
+In contrast, SmallCap consistently trails the other two with significantly worse sensor coverage~(66\%) due to it's more frequent power outages during periods of darkness. 
+
+\begin{figure}[t]
+\begin{subfigure}[b]{.5\textwidth}%.40
+  \centering
+  % include first image
+  \includegraphics[width=\textwidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1.pdf}  
+  \caption{Availability of MCU and the peripherals}
+  \label{fig:SlushCapBest_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.3\textwidth} %.25
+ \centering
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
+  \caption{Sensor Coverage}
+  \label{fig:SlushCapBest_sensing_Coverage}
+\end{subfigure}
+\caption{Temperature sensing results using the hybrid energy trace. (a)~The MCU and the temperature sensor are available earlier in both SmallCap and \system compared to LargeCap. Radio availability in Stash is close to SmallCap where it is on in the LargeCap 12 minutes behind . The availability of MCU and temperature sensor in \system becomes similar to LargeCap after 12 minutes, unlike SmallCap loses power frequently due to its limited energy storage. (b) \system achieves the best sensor coverage followed by LargeCap option where SmallCap has the lowest sensor coverage.}
+\label{fig:SlushCapBest}
+\end{figure}
+
+The \textbf{\textit{hybrid energy trace}} results, shown in Figures~\ref{fig:SlushCapBest_availability} and~\ref{fig:SlushCapBest_sensing_Coverage} demonstrate the advantage of \system.
+When faced with energy conditions that vary between those that favor small capacitors and those that favor larger capacitors, \system's sensor coverage exceeded LargeCap and SmallCap by~12\% and~16\% respectively.
+%
+Without performing any computation, \system adapts to the changing energy harvesting conditions. 
+It rarely outperforms the ideal capacitor size for a particular situation, but closely approximates it.
+And, in conditions where energy harvesting patterns change, \system gives a batteryless sensor device the flexibility to operate under low-energy periods like a small capacitor device and effectively utilize excess energy like a large capacitor device when energy is abundant. 
+
+\subsection{Real Energy Traces Experiment}
+In case you're wondering if the large capacitor small capacitor tradeoff occurs in real harvesting scenarios, we also evaluate \system head-to-head against SmallCap and LargeCap in a wearable activity monitoring application using a real recorded energy trace.
+
+
+\noindpar{Application:} For this experiment, we developed a continuous realtime human activity monitoring application that uses an ADXL362~\cite{ADXL362_datasheet} accelerometer to quantify the wearer's current level of activity.
+This provides sensing, processing, and communication behaviors comparable to step counters, calorie counters, and other commercially-available activity monitors. 
+
+Since the ADXL362 consumes around \SI{1.3}{\micro\ampere} at the sampling rates we use and is most energy efficient when powered continuously, using its FIFO, and waking up the MCU when it's buffer is full, we power it directly from Flicker's VCC rather than using federated energy.
+This means that it is available whenever the MCU is available.
+%
+We set the ADXL362's sampling rate to \SI{12.5}{\hertz} and configure the FIFO to interrupt the MCU when after 26 samples have been gathered. 
+The MCU stays in deep sleep~(LPM4, which consumes around \SI{400}{\nano\ampere}) until it receives an interrupt.
+When the interrupt fires (every \SI{2.08}{\second}), it reads and processes the acceleration data and estimates the wearer's activity level by summing the absolute values of the measured accelerations. 
+The estimated activity level value is stored in FRAM with its timestamp, along with a global counter, which keeps track of the number of FIFO reading which is only reset at the beginning of each experiment. 
+A maximum of 7 readings are saved in FRAM, where new values replace the oldest value in the queue when it is full. 
+These values are sent to a base station when the radio's capacitor is sufficiently charged and there is at least one new value in the queue. 
+
+\noindpar{Energy trace:} For this experiment, we recorded a 20-minute \iv surface using a body-worn Ekho. 
+We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.  
+The surface was recorded indoors under mixed light conditions that included both artificial light and natural light.
+Light levels ranged from 0~lux, when her sleeve partially or completely covered the panel or her hand was positioned under a desk, to 2000~lux, when working near a window.
+
+
+\noindpar{Results:} 
+
+The results of this experiment, shown in Figures~\ref{fig:Indoor_availability} and~\ref{fig:Indoor_sensing_Coverage}, show an outcome similar to the the last synthetic trace.
+Early on in the trace, under low light levels, SmallCap and \system are able to gather, process, and deliver some data, while LargeCap fails to charge up enough to send a packet for over 10 minutes.
+Later when the user moves closer to a window and energy becomes more abundant, the LargeCap and \system configurations occasionally outperform SmallCap.
+
+Across the whole 20-minute trace, \system achieves 5\% better sensor coverage than SmallCap and 12\% better coverage than LargeCap.
+
+\begin{figure}[t]
+\begin{subfigure}[b]{.5\textwidth}%.40
+  \centering
+  % include first image
+  \includegraphics[width=\textwidth]{figs/indoorActivity_t1.pdf}  
+  \caption{Availability of MCU and the peripherals}
+  \label{fig:Indoor_availability}
+\end{subfigure}
+\par
+\begin{subfigure}[b]{.3\textwidth} %.25
+ \centering
+  % include second image
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
+  \caption{Sensor Coverage}
+  \label{fig:Indoor_sensing_Coverage}
+\end{subfigure}
+\caption{Real time human activity monitoring results using real energy traces. (a)~The MCU, accelerometer and radio are more available in both SmallCap and \system compared to LargeCap. Radio is not available in LargeCap for over 10 minutes from the start of the experiment. (b)~\system achieves the highest coverage compared to the two other options. This improvement in the sensing comes from the flexibility afforded by \system design that enables intermittent sensor operating under very low energy and extended the availability under burst energy.}
+\label{fig:Indoor_sensing}
+\end{figure}
