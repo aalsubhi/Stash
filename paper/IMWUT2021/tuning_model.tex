@@ -1,2 +1,31 @@
 \section{Capacitor Tuning Model}
 \label{sec:model}
+In this section, we describe a capacitor tuning model that can be used to estimate both centralized and federated energy storage for an intermittent system. We apply this model to estimate capacitors in an example sense and send application. Additionally, we demonstrate how different assumptions about harvested energy affect how centralized and federated energy storage behave for the given sense and send application example. 
+
+In order to estimate the minimum capacitance needed to complete a certain task, first we need to know the amount of energy required by the task and how much energy a capacitor can hold. A task's required energy can be calculated by utilizing equation~\ref{energy_task}. A microcontroller or sensor datasheet can provide the current~(I) consumed by a task in Amp. Where V denotes the system voltage in volts. A task's time(t) in second can be measured at development stage by monitoring the state of the sensor power gate or a GIOP pin that can be pulled high before starting to perform a task in the software and then pulled low when completed.  The energy a capacitor can hold can be calculated by using equation~\ref{energy_capacitor} where C is the capacitance in Farad and V is voltage stored in the capacitor. 
+
+\begin{equation} \label{energy_task}
+ E _{task} = I*V*t \\
+\end{equation}
+
+\begin{equation} \label{energy_capacitor}
+ E _{capacitor} = \frac{C*V^2}{2}\\
+\end{equation}
+
+In case of centralized capacitor, the selected capacitor should be providing enough energy to complete all system tasks. As result, the energy difference between the system voltage on and off  thresholds should be grater than the energy required to complete all system tasks as in equation~\ref{sysyem_capacitor1}. 
+
+\begin{equation} \label{sysyem_capacitor1}
+E_{sys\_on} - E_{sys\_off}  \ge  E_{tasks}  
+\end{equation}
+
+The energy on the centralized capacitor at system on and off voltage level is calculated by equation~\ref{energy_capacitor}.  
+
+\begin{equation} \label{sysyem_capacitor2}
+\frac{C*V_{sys\_on}^2}{2} - \frac{C*V_{sys\_off} ^2}{2} \ge  E_{tasks}  
+\end{equation}
+ 
+ Solving equation~\ref{sysyem_capacitor2} for C:
+ 
+ \begin{equation} \label{sysyem_capacitor_final}
+C \ge  \frac{E_{tasks}*2}{V_{sys\_on}^2 - V_{sys\_off}^2}
+\end{equation}
