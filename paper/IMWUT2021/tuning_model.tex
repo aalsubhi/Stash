@@ -1,30 +1,35 @@
 \section{Capacitor Tuning Model}
 \label{sec:model}
-In this section, we describe a capacitor tuning model that can be used to estimate both centralized and federated energy storage for an intermittent system. We apply this model to estimate capacitors in an example sense and send application. Additionally, we demonstrate how different assumptions about harvested energy affect how centralized and federated energy storage behave for the given sense and send application example. 
+% how developers usually decided the right capacitor for the system under development 
+Intermittent system designers spend considerable time determining the appropriate capacitor size for the system under development, balancing availability and task completion under the harvested state in which the system will be deployed through an analytical and experimental approach~\cite{afanasov2020battery, jhester:ufop:sensys, ma2017dynamic}. We propose a capacitor tuning model that helps developers estimate the capacitor size that meets application requirements and provides an estimated charge time under different harvest conditions. 
 
-In order to estimate the minimum capacitance needed to complete a certain task, first we need to know the amount of energy required by the task and how much energy a capacitor can hold. A task's required energy can be calculated by utilizing equation~\ref{energy_task}. A microcontroller or sensor datasheet can provide the current~(I) consumed by a task in Amp. Where V denotes the system voltage in volts. A task's time(t) in second can be measured at development stage by monitoring the state of the sensor power gate or a GIOP pin that can be pulled high before starting to perform a task in the software and then pulled low when completed.  The energy a capacitor can hold can be calculated by using equation~\ref{energy_capacitor} where C is the capacitance in Farad and V is voltage stored in the capacitor. 
+We use the proposed model to determine the centralized and federated energy storage requirements of an intermittent system for a  sense-and-send application. To assist developers in choosing what energy storage approach fits the intermittent system application and the harvested condition for the send-and-send example, we further demonstrate how different assumptions about harvested energy affect centralized and distributed energy storage options.
+
+The capacitor must be able to store at least as much energy as the task requires in order to ensure task completion. A task's energy consumption can be calculated with equation~\ref{energy_task}, where it is the product of current consumed~(I) in Amp, the system operating voltage~(V), and time required (t) to complete the task. From the datasheets of system components, such as microcontrollers and sensors, developers can estimate the task current consumption. During development stages, a task's time can be determined by monitoring the sensor power gate or by monitoring a GIOP pin that can be pulled high before the task begins in the software and pulled low when done.
 
 \begin{equation} \label{energy_task}
  E _{task} = I*V*t \\
 \end{equation}
 
+ The amount of energy  a capacitor can store is calculated by using equation~\ref{energy_capacitor} where C is the capacitance in Farad and V is voltage stored in the capacitor. 
+
 \begin{equation} \label{energy_capacitor}
  E _{capacitor} = \frac{C*V^2}{2}\\
 \end{equation}
 
-In case of centralized capacitor, the selected capacitor should be providing enough energy to complete all system tasks. As result, the energy difference between the system voltage on and off  thresholds should be grater than the energy required to complete all system tasks as in equation~\ref{sysyem_capacitor1}. 
+When selecting a centralized capacitor option, the capacitor should provide enough energy to complete all system tasks. Therefore, the energy difference between the on and off thresholds of the system should be greater than the energy needed to perform all system tasks as in equation~\ref{sysyem_capacitor1}. 
 
 \begin{equation} \label{sysyem_capacitor1}
 E_{sys\_on} - E_{sys\_off}  \ge  E_{tasks}  
 \end{equation}
 
-The energy on the centralized capacitor at system on and off voltage level is calculated by equation~\ref{energy_capacitor}.  
+The energy of the centralized capacitor at the on and off levels of the system voltage can be calculated from equation~\ref{energy_capacitor} . By substituting in equation~\ref{sysyem_capacitor1} the energy stored in a centralized capacitor at both voltage levels, equation~\ref{sysyem_capacitor2} is obtained.
 
 \begin{equation} \label{sysyem_capacitor2}
 \frac{C*V_{sys\_on}^2}{2} - \frac{C*V_{sys\_off} ^2}{2} \ge  E_{tasks}  
 \end{equation}
  
- Solving equation~\ref{sysyem_capacitor2} for C:
+ Solving equation~\ref{sysyem_capacitor2} for the capacitance C, equation~\ref{sysyem_capacitor_final} gives the minimum centralized capacitor for the intermittent system under development. 
  
  \begin{equation} \label{sysyem_capacitor_final}
 C \ge  \frac{E_{tasks}*2}{V_{sys\_on}^2 - V_{sys\_off}^2}
