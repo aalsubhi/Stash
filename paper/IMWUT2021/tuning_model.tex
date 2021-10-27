@@ -1,11 +1,14 @@
 \section{Capacitor Tuning Model}
 \label{sec:model}
+% I'm thinking that placing the model before presenting Stash would give the readers an idea the benefit of Stash under certain harvested condition. Also, it will prepare the readers to understand why Stash uses federated energy instead of a large/small capacitor.
+
 % how developers usually decided the right capacitor for the system under development 
 Intermittent system designers spend considerable time determining the appropriate capacitor size for the system under development, balancing availability and task completion under the harvested state in which the system will be deployed through an analytical and experimental approach~\cite{afanasov2020battery, jhester:ufop:sensys, ma2017dynamic}. We propose a capacitor tuning model that helps developers estimate the capacitor size that meets application requirements and provides an estimated charge time under different harvest conditions. 
 
-We use the proposed model to determine the centralized and federated energy storage requirements of an intermittent system for a  sense-and-send application. To assist developers in choosing what energy storage approach fits the intermittent system application and the harvested condition for the send-and-send example, we further demonstrate how different assumptions about harvested energy affect centralized and distributed energy storage options.
 
-The capacitor must be able to store at least as much energy as the task requires in order to ensure task completion. A task's energy consumption can be calculated with equation~\ref{energy_task}, where it is the product of current consumed~(I) in Amp, the system operating voltage~(V), and time required (t) to complete the task. From the datasheets of system components, such as microcontrollers and sensors, developers can estimate the task current consumption. During development stages, a task's time can be determined by monitoring the sensor power gate or by monitoring a GIOP pin that can be pulled high before the task begins in the software and pulled low when done.
+We use the proposed model to determine the centralized and federated energy storage requirements of an intermittent system for a  sense-and-send application. To assist developers in choosing what energy storage approach fits the intermittent system application and the harvested condition for the sense-and-send example, we further demonstrate how different assumptions about harvested energy affect centralized and distributed energy storage options.
+
+The capacitor must be able to store at least as much energy as the task requires in order to ensure task completion. A task's energy consumption can be calculated with equation~\ref{energy_task}, where it is the product of current consumed~(I) in Amp, the system operating voltage~(V), and time required (t) to complete the task. From the datasheets of system components, such as microcontroller and sensors, developers can estimate the task current consumption. During development stages, a task's time can be determined by monitoring the sensor power gate or by monitoring a GIOP pin that can be pulled high before the task begins in the software and pulled low when the task is completed. In addition, the energy stored in any bypass capacitor used for the microcontroller or the peripherals must be added to the task's energy and calculated by equation~\ref{energy_capacitor}.
 
 \begin{equation} \label{energy_task}
  E _{task} = I*V*t \\
@@ -17,20 +20,60 @@ The capacitor must be able to store at least as much energy as the task requires
  E _{capacitor} = \frac{C*V^2}{2}\\
 \end{equation}
 
-When selecting a centralized capacitor option, the capacitor should provide enough energy to complete all system tasks. Therefore, the energy difference between the on and off thresholds of the system should be greater than the energy needed to perform all system tasks as in equation~\ref{sysyem_capacitor1}. 
 
-\begin{equation} \label{sysyem_capacitor1}
+\textbf{Centralized capacitor option:} The capacitor should provide enough energy to complete all system tasks. Therefore, the energy difference between the on and off thresholds of the system should be greater than the energy needed to perform all system tasks as in equation~\ref{system_capacitor1}. 
+
+\begin{equation} \label{system_capacitor1}
 E_{sys\_on} - E_{sys\_off}  \ge  E_{tasks}  
 \end{equation}
 
-The energy of the centralized capacitor at the on and off levels of the system voltage can be calculated from equation~\ref{energy_capacitor} . By substituting in equation~\ref{sysyem_capacitor1} the energy stored in a centralized capacitor at both voltage levels, equation~\ref{sysyem_capacitor2} is obtained.
+The energy of the centralized capacitor at the on and off levels of the system voltage can be calculated from equation~\ref{energy_capacitor} . By substituting in equation~\ref{system_capacitor1} the energy stored in a centralized capacitor at both voltage levels, equation~\ref{system_capacitor2} is obtained.
 
-\begin{equation} \label{sysyem_capacitor2}
+\begin{equation} \label{system_capacitor2}
 \frac{C*V_{sys\_on}^2}{2} - \frac{C*V_{sys\_off} ^2}{2} \ge  E_{tasks}  
 \end{equation}
  
- Solving equation~\ref{sysyem_capacitor2} for the capacitance C, equation~\ref{sysyem_capacitor_final} gives the minimum centralized capacitor for the intermittent system under development. 
+ Solving equation~\ref{system_capacitor2} for the capacitance C, equation~\ref{system_capacitor_final} gives the minimum centralized capacitor for the intermittent system under development. 
  
- \begin{equation} \label{sysyem_capacitor_final}
+ \begin{equation} \label{system_capacitor_final}
 C \ge  \frac{E_{tasks}*2}{V_{sys\_on}^2 - V_{sys\_off}^2}
 \end{equation}
+
+For example in the sense-and-send application, the measured energy to complete all tasks--including system initialization, get the temperature reading and send the reading through the radio-- is \SI{300.80}{\micro\joule}. The system turn on at \SI{2.8}{\volt} and off at \SI{2.4}{\volt}. The minimum capacitor size can be used in this case is equal or grater than \SI{289.23}{\micro\farad}. 
+
+
+
+
+
+\textbf{Federated Energy option:} the microcontroller and each peripheral has its own capacitor to complete the required task. Thus, the minimum capacitor size should be store enough energy to complete certain tasks. For instance the main capacitor must have enough energy to initialize the system, get the temperature reading and send data to the radio peripheral which is about~\SI{9.321}{\micro\joule}. Using equation~\ref{system_capacitor_final}, the \SI{6.40}{\micro\farad} capacitor is the minimum capacitance required to complete all tasks related to the MCU. The capacitors for other peripherals are calculated in the same manner instead of using the the on and off system voltage level, the interrupt voltage level indicating that the peripheral's capacitor is fully charge, and the voltage level when the peripheral stop operating are used as in equation~\ref{peripheral_capacitor}.
+ \begin{equation} \label{peripheral_capacitor}
+C _{peripheral} \ge  \frac{E_{task}*2}{V_{peripheral\_INT}^2 - V_{peripheral\_off}^2}
+\end{equation}
+
+The temperature sensor consumes~\SI{554.4}{\nano\joule},  its interrupt threshold is  \SI{3.2}{\volt} and the off voltage is 2.7 V, resulting in~\SI{375.86}{\nano\farad} capacitor to complete the sensing task. Sensing radio packet consumes~\SI{290.93}{\micro\joule}, where interrupt threshold is \SI{3.6}{\volt} and the off voltage is the system regulated voltage~\SI{2.2}{\volt} since radio communicates to MCU through SPI and both should operate at the same voltage level. A~~\SI{71.66}{\micro\farad} is required for completing the sending task.
+
+
+\textbf{Charging time:} The charging time from \SI{0}{\volt} to the system turning on /peripheral interrupt  voltage level for the estimated capacitor can be calculated using equation~\ref{charging_time_from_0V} and charging time for the next cycle can be calculated using equation~\ref{charging_time_next_cycle}
+ \begin{equation} \label{charging_time_from_0V}
+t  = -R*C*ln (1- \frac{V_{sys\_on/peripheral\_INT}}{V_{harvester}})
+\end{equation}
+
+ \begin{equation} \label{charging_time_next_cycle}
+t  = -R*C*ln (1- \frac{V_{harvester} - V_{sys\_on}}{V_{harvester} - V_{sys\_off}})
+\end{equation}
+
+To show how the charging time is effected by each energy storage option under different harvesting condition, we assumed in all three harvested conditions, the harvester produces the same voltage(\SI{3.7}{\volt}) and different current in each condition. We assume that in all conditions the harvester produces a constant voltage and current over time.   First, assumed condition is low with \SI{10}{\micro\ampere} current. Second is a medium harvested energy with~\SI{50}{\micro\ampere} current. Third is a high harvested energy with~\SI{100}{\micro\ampere} current. To use equation~\ref{charging_time_from_0V} and \ref{charging_time_next_cycle}, the resistance(R) can be computed based on the harvester condition assumption using equation
+ \begin{equation} \label{ohm's_law}
+R= \frac{V}{I}
+\end{equation}
+
+The centralized capacitor takes~\SI{151.29}{\second}, ~\SI{30.26}{\second},~\SI{15.13}{\second} to charge from~\SI{0}{\volt}, under the low, medium and high assumed harvesting conditions respectively. The next cycle charge takes~\SI{39.35}{\second} , \SI{7.87}{\second}, \SI{3.94}{\second} under the low, medium and high assumed harvesting conditions respectively.
+
+
+
+
+
+
+
+
+
