@@ -13,8 +13,9 @@ Federated energy~(UFOP) hardware architecture solution that consists of four cor
 
 To overcome the rigidity in the state of the art for managing the harvested energy efficiently, we propose a flexible hardware solution called \system. 
 \system expands the prior federated energy solutions, like UFOP~\cite{jhester:ufop:sensys}, where the device's core computation unit and peripherals each have their own individual storage capacitors, as well as a charge controller that routes energy to different capacitors.
+%why we use Stash with UFOP instead of a large/Small centralized capacitor?
 Federating energy storage allows intermittent sensors to quickly turn on core functionality (like the main processor), while waiting for other components (\ie sensors, radios) to charge up enough to be used. 
-\system approach stores any extra harvested energy after charging the small capacitors and reuses it to recharge them during energy drought periods for less sensor failure and more availability.
+\system approach stores any extra harvested energy after charging the small capacitors and reuses it to recharge them during energy drought periods for less sensor failure and more availability. Using \system with federated energy storage is comprise the early startup under low harvested energy and extended operation time during the energy abundant. 
 Figure~\ref{fig:SlushCap_design} shows an overview of federated energy storage architecture~(UFOP)~\cite{jhester:ufop:sensys} beside \system approach to store the excess energy. 
 The UFOP hardware architecture has four core components:
  
@@ -27,7 +28,97 @@ The UFOP hardware architecture has four core components:
   \noindpar{Peripherals}: Our system design includes two commonly used peripherals in many sensing applications on IoT devices, any sensor to collect data  of interest and radio to communicate this data to a base station.  The capacitor size of the sensor depends on its power consumption and it is less than the radio's capacitor since the radio is the most power hungry part of the system. 
   
   \noindpar{\system approach}:  The \system capacitor is the fundamental block of the entire technique and is the largest capacitor in the system with a low charge priority in the charging controller,  ensuring a full charge for all other peripherals then dumping any extra energy in it. This capacitor is connected to DC power through a Shockley diode to release the stored energy when the harvesting energy is below the stored without introducing latency or software complexity. The released energy pass through the charging controller to prioritize the charging process.  Also, \system provides overvoltage protection with a threshold lower than \system's charging. This overvoltage protection uses a bleeder resistor activated after ensuring all the system peripherals are charged including \system, adding a negligible overhead to the system (around \SI{55}{\nano\ampere}). Despite the commonly used overvoltage protection method--conecting a Zener diode in parallel to the energy harvester--  is cheap and effective, its \SI{1}- \SI{2}{\micro\ampere} current leakage can not be affordable in some batteryless systems. 
+  
+\subsection{Capacitor tuning model:}
+% how developers usually decided the right capacitor for the system under development 
+Intermittent system designers spend considerable time determining the appropriate capacitor size for the system under development, balancing availability and task completion under the harvested state in which the system will be deployed through an analytical and experimental approach~\cite{afanasov2020battery, jhester:ufop:sensys, ma2017dynamic}. We propose a capacitor tuning model estimating the capacitor size that meets application requirements and provides an estimated charge time under different harvest conditions. We use the proposed model to determine federated energy storage requirements and \system capacitor size for two applications.
 
+The chosen capacitor must be able to store at least as much energy as the task requires in order to ensure task completion. 
+%
+A task's energy consumption can be calculated with equation~\ref{energy_task}, where it is the product of current consumed~(I) in Amp, the system operating voltage~(V), and time required (t) to complete the task. 
+%
+ The task current consumption can be estimated from datasheets of system components, such as microcontroller and sensors. 
+ %
+ During development stages, a task's time can be determined by monitoring the sensor power gate or by monitoring a GIOP pin that can be pulled high before the task begins in the software and pulled low when the task is completed.
+ %
+In addition, the energy stored in any bypass capacitor used for the microcontroller or the peripherals must be added to the task's energy and calculated by equation~\ref{energy_capacitor}.
+
+\begin{equation} \label{energy_task}
+ E _{task} = I*V*t \\
+\end{equation}
+
+ The amount of energy that can be stored by a capacitor is calculated by using equation~\ref{energy_capacitor} where C is the capacitance in Farad and V is the voltage. 
+ %
+ A batteryless system does not fully utilize this energy, as it operates intermittently between on and off thresholds. 
+ %
+ Therefore, the difference between the energy at the on- and off-voltage thresholds must be equal to or greater than the task's energy, as shown in equation~\ref{system_capacitor2}.
+
+\begin{equation} \label{energy_capacitor}
+ E _{capacitor} = \frac{C*V^2}{2}\\
+\end{equation}
+
+\begin{equation} \label{system_capacitor2}
+\frac{C*V_{on}^2}{2} - \frac{C*V_{off} ^2}{2} \ge  E_{task}  
+\end{equation}
+
+ Solving equation~\ref{system_capacitor2} for the capacitance C, equation~\ref{system_capacitor_final} gives the minimum capacitor to complete a given task.
+ 
+  \begin{equation} \label{system_capacitor_final}
+C \ge  \frac{2*E_{task}}{V_{on}^2 - V_{off}^2}
+\end{equation}
+
+We use equation~\ref{system_capacitor_final} to estimate the minimum dedicated capacitors for the microcontroller and each peripheral to complete required tasks in two applications.
+%
+ The system runs at~\SI{1}{\mega\hertz} , turns on at \SI{2.8}{\volt} and off at \SI{2.4}{\volt} in both applications. 
+ In addition, we use CusTARD~\cite{hester2016persistent}-- a RC-based timekeeping technique--to track time during power failures when the system internal clocks are not working. 
+ %
+ CusTARD starts charging when the MCU turns on and after recovering from power failure, the off time is estimated based on the remaining charge in the capacitor.  
+ %
+ We use CusTARD with \SI{1}{\micro\farad} capacitor to estimate how long the system been off for accurate sensing distribution across power failures in both applications.
+
+
+\noindpar{Application 1:}
+An indoor temperature sensing application periodically collects temperature readings and sends those readings to a base station.
+In this application the MCU wakes up from sleep~(LPM3) every 10 seconds using a timer to sense the temperature using a TMP35 sensor~\cite{TMP35_datasheet} and transmits the new value along with the five previous readings (if there are any) using the CC1101 radio when its storage capacitor is sufficiently charged. 
+When the radio is not available, it will continue to gather data, keeping up to six prior readings and their corresponding timestamps in a circular queue in nonvolatile FRAM, to be sent later when more energy is harvested and the radio becomes available.
+Once the queue is full, each new reading is added to the front of the queue and the oldest reading is discarded.  
+
+\noindpar{Main capacitor} in order to estimate the required size for this application,  first we need to compute the energy required by MCU to complete different tasks including system initialization, getting sensor reading and sending data to the radio peripheral donated by $E_{MCU\_active}$, charging CusTARD ($E_{CusTARD}$), and any bypass capacitor ($E_{MCU\_bypass}$) as following:
+
+$E_{MCU} =  E_{MCU\_bypass} + E_{CusTARD} + E_{MCU\_active} $
+
+We compute $E_{MCU\_bypass}$ and $E_{CusTARD}$ using equation~\ref{energy_capacitor} and the system regulated voltage(\SI{2.2}{\volt}) and \SI{1}{\micro\farad} capacitance which results in \SI{2.42} {\micro\joule} each. 
+We compute $E_{MCU\_active}$ using equation~\ref{energy_task}--knowing that the MSP430FR5989 consumes~\SI{100}{\micro\ampere/\mega\hertz}, system regulated voltages is \SI{2.2}{\volt}, and the total time in worst case for MCU staying active to initialize the system , get the sensor reading and send data to the radio peripheral is \SI{30.27}{\milli\second}--Which results in \SI{6.66}{\micro\joule}. This brings $E_{MCU}$ to~\SI{11.50}{\micro\joule}, and by using it in equation~\ref{system_capacitor_final}, we get a~\SI{11.06}{\micro\farad} minimum main capacitor. Note this is a minimum capacitance to complete the given task successfully and we should count for the capacitor tolerance when selecting the estimated capacitor. In our case, we added 20\% tolerance to the final selected capacitor which gives around~\SI{14.4}{\micro\farad}.
+
+\noindpar{Peripherals capacitors} We compute the minimum dedicated capacitor for each peripheral ( temperature sensor and radio) in the same manner as the main capacitor. Rather than using the the on and off system voltage thresholds, we use the interrupt voltage level indicating that the peripheral's capacitor is fully charge, and the voltage level when the peripheral stops operating as in equation~\ref{peripheral_capacitor}.
+ \begin{equation} \label{peripheral_capacitor}
+C _{peripheral} \ge  \frac{2*E_{task}}{V_{peripheral\_INT}^2 - V_{peripheral\_off}^2}
+\end{equation}
+
+We compute  required energy to complete the sensing tasks which is  $E_{sense} = \SI{554.4}{\nano\joule}$ from equation~\ref{energy_task}, where temperature sensor consumes \SI{50}{\micro\ampere} form the temperature sensor datasheet, V is the regulated voltage~(\SI{2.2}{\volt}) and it takes \SI{5.04}{\milli\second} to get one sngle reading based on our measurement.   We use the estimated sense energy in equation~\ref{peripheral_capacitor} where the temperature sensor interrupt threshold is~\SI{3.2}{\volt} and its shutdown voltage is 2.7 V, resulting in~\SI{375.86}{\nano\farad} capacitor to complete the sensing task. 
+
+Sending a radio packet requires~ $E_{send} = E_{radio\_bypass} + E_{radio\_initil} + E_{send\_task} = \SI{290.93}{\micro\joule}$
+
+We compute  the radio initialization($E_{radio\_initil}$) and and the actual send $E_{send\_task}$ (using -10 dBm transmit power) using equation~\ref{energy_task}. In both estimated energy we use the\SI{2.2}{\volt}regulated voltage. We use~\SI{1.7}{\milli\ampere} (from the radio data sheet), and~\SI{18.8}{\milli\second}  based on our measurement for initialization and \SI{14.4}{\milli\ampere} (from the radio data sheet) and~\SI{6.20}{\milli\second}  based on our measurement for sending a packet. We use equation~\ref{energy_capacitor} to compute $E_{radio\_bypass}$ for the~\SI{10}{\micro\farad} bypass capacitor that charges using the regulated voltage (\SI{2.2}{\volt}). 
+To estimate the the minimum radio capacitor, we use $E_{send}$ in equation~\ref{peripheral_capacitor} where the radio interrupt threshold is \SI{3.6}{\volt} and the off voltage is the system regulated voltage~\SI{2.2}{\volt} since radio communicates to MCU through SPI and both should operate at the same voltage level. A~~\SI{71.66}{\micro\farad} is required for completing the sending task. 
+
+To compensate for capacitor tolerance, we use\SI{420}{\nano\farad} and \SI{100}{\micro\farad} for temperature sensor and radio respectively. 
+
+
+
+
+
+\noindpar{Application 2:} A continuous realtime human activity monitoring application that uses an ADXL362~\cite{ADXL362_datasheet} accelerometer to quantify the wearer's current level of activity.
+This provides sensing, processing, and communication behaviors comparable to step counters, calorie counters, and other commercially-available activity monitors. 
+Since the ADXL362 consumes around \SI{1.3}{\micro\ampere} at the sampling rates we use and is most energy efficient when powered continuously, using its FIFO, and waking up the MCU when it's buffer is full, we power it directly from Flicker's VCC rather than using federated energy.
+This means that it is available whenever the MCU is available.
+%
+We set the ADXL362's sampling rate to \SI{12.5}{\hertz} and configure the FIFO to interrupt the MCU when after 26 samples have been gathered. 
+The MCU stays in deep sleep~(LPM4, which consumes around \SI{400}{\nano\ampere}) until it receives an interrupt.
+When the interrupt fires (every \SI{2.08}{\second}), it reads and processes the acceleration data and estimates the wearer's activity level by summing the absolute values of the measured accelerations. 
+The estimated activity level value is stored in FRAM with its timestamp, along with a global counter, which keeps track of the number of FIFO reading which is only reset at the beginning of each experiment. 
+A maximum of 7 readings are saved in FRAM, where new values replace the oldest value in the queue when it is full. 
+These values are sent to a base station when the radio's capacitor is sufficiently charged and there is at least one new value in the queue. 
   
   
   
