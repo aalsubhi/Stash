@@ -1,0 +1,5 @@
+PLOTSCRIPT = ../../../../code/plotCode/plotAll.r
+DATAPATH = ../../../../experimentData/Results/sporadic_low
+OUTPUT = ../../../../paper/IMWUT2021/figs/sporadic_low_15m_3mLow_3moff_t1
+plot:
+	rscript $(PLOTSCRIPT) $(DATAPATH)/t1/LargeCap.csv SlushCap.csv SmallCap.csv 1000 $(OUTPUT)
