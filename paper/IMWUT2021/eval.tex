@@ -55,22 +55,21 @@ In order to understand how energy harvesting conditions impact \system's perform
 The purpose is both to provide intuition about how different harvesting characteristics impact device performance and to evaluate how well \system is able to adapt to those different scenarios.
 
 \begin{figure}[t]
-\begin{subfigure}[b]{0.5\textwidth}
+\begin{subfigure}[b]{0.6\textwidth}
   \centering
   % include first image
-  \includegraphics[width=\textwidth]{figs/LargeCapWorst_15m_3mLow1p1_3moff_t1.pdf}  
+  \includegraphics[width=0.9\linewidth]{figs/sporadic_low_15m_3mLow_3moff_t1.pdf}   
   \caption{Availability of MCU and the peripherals}
   \label{fig:LargeCapWorst_availability}
 \end{subfigure}
-\par
-\begin{subfigure}[b]{.3\textwidth}
+\begin{subfigure}[b]{0.3\textwidth}
  \centering
   % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_LargeCapWorst_15m_3mLow1p1_3moff.pdf}  
+  \includegraphics[width=0.9\linewidth]{figs/sensingCoverage_sopradic_low_15m_3mLow1p1_3moff.pdf}  
   \caption{Sensor Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both SmallUFOP and \system compared to LargeUFOP. Radio availability in \system is close to SmallUFOP where it never turned on in the LargeUFOP setting. (b)~SmallUFOP gives the highest sensor coverage followed by SmallUFOP+\system, while LargeUFOP was unable to charge up enough to send data.}
+\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both SmallUFOP and SmallUFOP+\system compared to LargeUFOP. Radio availability in SmallUFOP+\system is close to SmallUFOP where it never turned on in the LargeUFOP setting. (b)~SmallUFOP gives the highest sensor coverage followed by SmallUFOP+\system, while LargeUFOP was unable to charge up enough to send data.}
 \label{fig:LargeCapWorst}
 \end{figure}
 
@@ -102,21 +101,20 @@ We repeat each experiments 3~times and calculate the average availability of bot
 
 \begin{figure}[t]
   \centering
-\begin{subfigure}[b]{.5\textwidth}
+\begin{subfigure}[b]{.6\textwidth}
   % include first image
-  \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t2.pdf}  %sporadic_high_15m_10shigh_20soff_t1.pdf
+  \includegraphics[width=0.9\linewidth]{figs/sporadic_high_15m_10shigh_20soff_t1.pdf}  
   \caption{Availability of MCU and the peripherals}
   \label{fig:sporadic_high_availability}
 \end{subfigure}
-\par
 \begin{subfigure}[b]{.3\textwidth}
  \centering
   % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_SmallCapWorst_15m_10shigh_20soff.pdf}  
+  \includegraphics[width=0.9\linewidth]{figs/sensingCoverage_sopradic_high_15m_10shigh_20soff.pdf}  
   \caption{Sensor Coverage}
   \label{fig:SmallCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{Temperature sensing results using the sporadic high-energy trace. (a)~The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallUFOP which loses power frequently due to limited energy storage. (b)~LargeCap achieves the best sensor coverage, followed by \system, while SmallUFOP falls behind due to more frequent power failures when energy is scarce. }
+\caption{Temperature sensing results using the sporadic high-energy trace. (a)~The availability of MCU and the temperature sensor are similar in both LargeUFOP and SmallUFOP+\system hardware options, unlike SmallUFOP which loses power frequently due to limited energy storage. (b)~LargeUFOP achieves the best sensor coverage, followed by SmallUFOP+\system, while SmallUFOP falls behind due to more frequent power failures when energy is scarce. }
 \label{fig:SmallCapWorst}
 \end{figure}
 
