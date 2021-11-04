@@ -99,11 +99,12 @@ It starts with the first pattern (from Trace~1), which lasts for 12 minutes, fol
 We run nine experiments, using Ekho to emulate each of the three recorded energy traces to power each of our three hardware configurations. 
 We repeat each experiments 3~times and calculate the average availability of both the MCU and peripherals, as well as the sensor coverage.
 
+
 \begin{figure}[t]
   \centering
 \begin{subfigure}[b]{.5\textwidth}
   % include first image
-  \includegraphics[width=\textwidth]{figs/sporadic_high_15m_10shigh_20soff_t1.pdf}  
+  \includegraphics[width=\textwidth]{figs/SmallCapWorst_15m_10shigh_20soff_t2.pdf}  %sporadic_high_15m_10shigh_20soff_t1.pdf
   \caption{Availability of MCU and the peripherals}
   \label{fig:sporadic_high_availability}
 \end{subfigure}
@@ -118,6 +119,7 @@ We repeat each experiments 3~times and calculate the average availability of bot
 \caption{Temperature sensing results using the sporadic high-energy trace. (a)~The availability of MCU and the temperature sensor are similar in both LargeCap and \system hardware options, unlike SmallUFOP which loses power frequently due to limited energy storage. (b)~LargeCap achieves the best sensor coverage, followed by \system, while SmallUFOP falls behind due to more frequent power failures when energy is scarce. }
 \label{fig:SmallCapWorst}
 \end{figure}
+
 
 \noindpar{Results:}
 

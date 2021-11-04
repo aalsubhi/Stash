@@ -36,24 +36,20 @@ The energy of the centralized capacitor at the on and off levels of the system v
  Solving equation~\ref{system_capacitor2} for the capacitance C, equation~\ref{system_capacitor_final} gives the minimum centralized capacitor for the intermittent system under development. 
  
  \begin{equation} \label{system_capacitor_final}
-C \ge  \frac{E_{tasks}*2}{V_{sys\_on}^2 - V_{sys\_off}^2}
+C \ge  \frac{2*E_{tasks}}{V_{sys\_on}^2 - V_{sys\_off}^2}
 \end{equation}
 
 For example in the sense-and-send application, the measured energy to complete all tasks--including system initialization, get the temperature reading and send the reading through the radio-- is \SI{300.80}{\micro\joule}. The system turn on at \SI{2.8}{\volt} and off at \SI{2.4}{\volt}. The minimum capacitor size can be used in this case is equal or grater than \SI{289.23}{\micro\farad}. 
 
-
-
-
-
 \textbf{Federated Energy option:} the microcontroller and each peripheral has its own capacitor to complete the required task. Thus, the minimum capacitor size should be store enough energy to complete certain tasks. For instance the main capacitor must have enough energy to initialize the system, get the temperature reading and send data to the radio peripheral which is about~\SI{9.321}{\micro\joule}. Using equation~\ref{system_capacitor_final}, the \SI{6.40}{\micro\farad} capacitor is the minimum capacitance required to complete all tasks related to the MCU. The capacitors for other peripherals are calculated in the same manner instead of using the the on and off system voltage level, the interrupt voltage level indicating that the peripheral's capacitor is fully charge, and the voltage level when the peripheral stop operating are used as in equation~\ref{peripheral_capacitor}.
  \begin{equation} \label{peripheral_capacitor}
-C _{peripheral} \ge  \frac{E_{task}*2}{V_{peripheral\_INT}^2 - V_{peripheral\_off}^2}
+C _{peripheral} \ge  \frac{2*E_{task}}{V_{peripheral\_INT}^2 - V_{peripheral\_off}^2}
 \end{equation}
 
-The temperature sensor consumes~\SI{554.4}{\nano\joule},  its interrupt threshold is  \SI{3.2}{\volt} and the off voltage is 2.7 V, resulting in~\SI{375.86}{\nano\farad} capacitor to complete the sensing task. Sensing radio packet consumes~\SI{290.93}{\micro\joule}, where interrupt threshold is \SI{3.6}{\volt} and the off voltage is the system regulated voltage~\SI{2.2}{\volt} since radio communicates to MCU through SPI and both should operate at the same voltage level. A~~\SI{71.66}{\micro\farad} is required for completing the sending task.
+The temperature sensor consumes~\SI{554.4}{\nano\joule},  its interrupt threshold--indicating that is fully charged and ready to uses--is  \SI{3.2}{\volt} and the off voltage is 2.7 V, resulting in~\SI{375.86}{\nano\farad} capacitor to complete the sensing task. Sensing radio packet consumes~\SI{290.93}{\micro\joule}, where interrupt threshold is \SI{3.6}{\volt} and the off voltage is the system regulated voltage~\SI{2.2}{\volt} since radio communicates to MCU through SPI and both should operate at the same voltage level. A~~\SI{71.66}{\micro\farad} is required for completing the sending task.
 
 
-\textbf{Charging time:} The charging time from \SI{0}{\volt} to the system turning on /peripheral interrupt  voltage level for the estimated capacitor can be calculated using equation~\ref{charging_time_from_0V} and charging time for the next cycle can be calculated using equation~\ref{charging_time_next_cycle}
+\textbf{Charging time:} The charging time from \SI{0}{\volt} to the system turning on /peripheral  ready voltage level for the estimated capacitor can be calculated using equation~\ref{charging_time_from_0V} and charging time for the next cycle can be calculated using equation~\ref{charging_time_next_cycle}
  \begin{equation} \label{charging_time_from_0V}
 t  = -R*C*ln (1- \frac{V_{sys\_on/peripheral\_INT}}{V_{harvester}})
 \end{equation}
