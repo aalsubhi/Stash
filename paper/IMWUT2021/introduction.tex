@@ -23,22 +23,34 @@ In contrast, smaller capacitors charge more quickly, allowing devices to start u
 %
 With less energy storage, a device's power outages are typically more frequent, periods of computation are shorter, and once fully-charged the device is unable to make use of excess energy during peak harvesting times.
 %
-The device's ideal capacitor size may vary along with it as energy harvesting conditions change over time.
+The device's ideal capacitor size may vary over time as energy harvesting conditions change.
 
 %proposed solutions for power management in the batteryless systems:
 A few techniques aim to improve energy storage for intermittent devices.
 %
 Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged, but with fixed-sized capacitors UFoP users still face the same tradeoffs. 
 %
-Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
+Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned at runtime to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
 %
-however, Capybara ignores harvesting conditions and its MCU must be turned on when reconfiguring the device's energy storage.
+however, Capybara ignores harvesting conditions and its MCU must be active when reconfiguring the device's energy storage.
 %
-This can delay reactions and the device may miss opportunities as energy harvesting conditions fluctuate, and designers must still decide between storing more energy (large capacitor) and taking action quickly (small capacitor)---and many applications benefit from both.
+This can delay reactions.
+%
+When harvesting conditions change, the device can't make the needed adjustments until it is fully charged at its current setting.
 
- % this is the main motivation in stash
-None of the above proposed methods consider a mobile scenario where the harvested energy is unstable and changing very fast, unpredictably. 
-In such harvesting conditions, intermittent sensors need dynamic energy storage support both low and high harvested energy states without introducing any latency that leads to miss the energy burst. 
+% this is the main motivation in stash
+None of these methods consider dynamic and variable energy harvesting conditions.
+%
+Different devices may harvest different amounts of energy and have different ideal capacitor sizes.
+%
+A mobile device's harvested energy may change dramatically and unpredictably over time.
+%
+Similarly, a tree near a stationary solar-powered device can easily produce harvested energy that is unstable throughout the day and changes frequently from minute to minute.
+%
+Current techniques approach dynamic energy harvesting conditions with static solutions, require developers to predict the unpredictable, and and present an unnecessary decision between quick recovery and effectively using available energy.
+%
+These storage-sizing decisions that are almost guaranteed to produce suboptimal results for some devices at some point in time.
+
 
 This paper addresses this issue with \system, a flexible energy storage approach that extends energy storage for times of energy abundance, without lengthening recovery times and allowing devices to take advantage of short bursts of harvested energy when energy is scarce. 
 
@@ -46,7 +58,7 @@ Specifically, this paper makes the following contributions:
 
 \begin{compactenum}
 	\item  We develop a capacitor tuning model for intermittent systems to help developers choose the appropriate capacitor size for the system under development while taking into account the application needs and the harvesting conditions where the system will be deployed.   
-	\item We use our proposed capacitor tuning model to describe \system, a new hardware technique that allows batteryless devices to use excess harvested energy without effecting the early start of the batteryless system under low energy.
+	\item We use this model to describe \system, a new hardware technique that allows batteryless devices to use excess harvested energy without effecting the early start of the batteryless system under low energy.
 	\item We provide a reference \system implementation that extends the Flicker hardware platform~\cite{hester2017flicker}, and which will be made available to the research community at the time of publication. 
 	\item We evaluate \system using a range of synthetic and real recorded solar energy traces and two applications: indoor temperature sensing and human activity monitoring. These experiments compare \system to two other hardware configurations using small and large federated energy storage to illustrate both the trade off between starting up quickly and using excess energy to enable longer run times and how \system provides a compromise between these options.
 \end{compactenum}
