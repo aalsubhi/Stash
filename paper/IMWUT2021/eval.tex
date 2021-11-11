@@ -58,14 +58,14 @@ The purpose is both to provide intuition about how different harvesting characte
 \begin{subfigure}[b]{0.6\textwidth}
   \centering
   % include first image
-  \includegraphics[width=0.9\linewidth]{figs/sporadic_low_15m_3mLow_3moff_t1.pdf}   
+  \includegraphics[width=0.9\linewidth]{figs/sporadic_low_15m_3mLow_3moff_t3.pdf}   
   \caption{Availability of MCU and the peripherals}
   \label{fig:LargeCapWorst_availability}
 \end{subfigure}
 \begin{subfigure}[b]{0.3\textwidth}
  \centering
   % include second image
-  \includegraphics[width=0.9\linewidth]{figs/sensingCoverage_sopradic_low_15m_3mLow1p1_3moff.pdf}  
+  \includegraphics[width=0.9\linewidth]{figs/sensingCoverage_sporadic_low_15m_3mLow_0p4_1p1_3moff.pdf}  
   \caption{Sensor Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
@@ -87,7 +87,7 @@ The light box can generate a nearly-infinite range of possible harvesting patter
 We create this trace by alternating between a dim light setting (around 240~lux) for 3 minutes and darkness (light off) for 3 minutes for a total duration of 15 minutes.
 This sort of \textit{sporadic low-energy trace} favors smaller capacitors which charge quickly and typically have lower energy leakage, and is challenging for larger capacitors, which may not harvest enough energy to start up.
 
-\noindpar{Trace 2.} The second energy trace alternates between brighter energy-rich bursts of light (around 2,786~lux) for 10~seconds and darkness (light off) for the next 20~seconds.
+\noindpar{Trace 2.} The second energy trace alternates between brighter energy-rich bursts of light (around 2,786~lux) for 10~seconds and darkness (light off) for the next 40~seconds.
 This pattern is also repeated for a total of 15~minutes.
 %
 These \textit{sporadic high energy traces} favor large capacitors, which will now charge quickly and store more energy that can be used during periods of scarcity, during which a smaller capacitor will quickly discharge.
@@ -103,14 +103,14 @@ We repeat each experiments 3~times and calculate the average availability of bot
   \centering
 \begin{subfigure}[b]{.6\textwidth}
   % include first image
-  \includegraphics[width=0.9\linewidth]{figs/sporadic_high_15m_10shigh_20soff_t1.pdf}  
+  \includegraphics[width=0.9\linewidth]{figs/sporadic_high_15m_10shigh_40soff_t2.pdf}  
   \caption{Availability of MCU and the peripherals}
   \label{fig:sporadic_high_availability}
 \end{subfigure}
 \begin{subfigure}[b]{.3\textwidth}
  \centering
   % include second image
-  \includegraphics[width=0.9\linewidth]{figs/sensingCoverage_sopradic_high_15m_10shigh_20soff.pdf}  
+  \includegraphics[width=0.9\linewidth]{figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.pdf}  
   \caption{Sensor Coverage}
   \label{fig:SmallCapWorst_sensing_Coverage}
 \end{subfigure}
@@ -158,7 +158,7 @@ In contrast, SmallUFOP consistently trails the other two with significantly wors
 \begin{subfigure}[b]{.5\textwidth}%.40
   \centering
   % include first image
-  \includegraphics[width=\textwidth]{figs/slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s_t1.pdf}  
+  \includegraphics[width=\textwidth]{figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf}  
   \caption{Availability of MCU and the peripherals}
   \label{fig:SlushCapBest_availability}
 \end{subfigure}
@@ -166,7 +166,7 @@ In contrast, SmallUFOP consistently trails the other two with significantly wors
 \begin{subfigure}[b]{.3\textwidth} %.25
  \centering
   % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_slushCapBest_20m_12m_3mLow1p1_3moff_8m_10shigh_20s.pdf}  
+  \includegraphics[width=\textwidth]{figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.pdf}  
   \caption{Sensor Coverage}
   \label{fig:SlushCapBest_sensing_Coverage}
 \end{subfigure}
@@ -202,7 +202,7 @@ Across the whole 20-minute trace, \system achieves 5\% better sensor coverage th
 \begin{subfigure}[b]{.5\textwidth}%.40
   \centering
   % include first image
-  \includegraphics[width=\textwidth]{figs/indoorActivity_t1.pdf}  
+  \includegraphics[width=\textwidth]{figs/indoorActivity_t3.pdf}  
   \caption{Availability of MCU and the peripherals}
   \label{fig:Indoor_availability}
 \end{subfigure}
@@ -210,7 +210,7 @@ Across the whole 20-minute trace, \system achieves 5\% better sensor coverage th
 \begin{subfigure}[b]{.3\textwidth} %.25
  \centering
   % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_IndoorActivity.pdf}  
+  \includegraphics[width=\textwidth]{figs/SensingCoverage_indoorActivity.pdf}  
   \caption{Sensor Coverage}
   \label{fig:Indoor_sensing_Coverage}
 \end{subfigure}

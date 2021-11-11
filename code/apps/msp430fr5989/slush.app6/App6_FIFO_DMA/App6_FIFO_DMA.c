@@ -1,7 +1,7 @@
 
 /* This code is written to evaluate slush cap using real application where accelerametor is used to estimate human activity. The accelerametor fires interupt every~2.2s based on the selected FIFO size (26 samples) and tha=e selected sampling rate (12.5HZ).
  
-It runs on msp430fr5989 at 8MHz .
+It runs on msp430fr5989 at 1MHz .
  written by Arwa Alsubhi, Feb, 2021.
  */
 
@@ -21,7 +21,7 @@ It runs on msp430fr5989 at 8MHz .
 #define TX_BUFFER_SIZE 19  // 61 is the maximum cc1101 radio PK size
 #define FRAM_BUFFER_SIZE 16
 #define SAMPLES  0x1A
-#define DEVICE_ID 99  // smallCap=77 , SlushCap= 88, LargeCap=99
+#define DEVICE_ID 66  //66 = SmallUFOP+Stash , 77 = LargeUFOP , 99 = SmallUFOP
 // 0x1A= 26 , 0x10 = 16 , 0xC=12
 
 
@@ -49,8 +49,8 @@ int main(void)
     ////////////////variables declaration and initialization ////////////////////
    
     uint16_t TimeADC=0;
-    int16_t totalValues, sbit;
-    uint8_t FIFO_array[SAMPLES*6], EnergyEstimation = 0, j=0;
+    int16_t totalValues;
+    uint8_t FIFO_array[(SAMPLES*6)+1], EnergyEstimation = 0, j=0;
     uint16_t i=0;
     uint16_t FIFOsize= SAMPLES*6;
     uint8_t newReading =0;
@@ -58,11 +58,13 @@ int main(void)
     WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
     PM5CTL0 &= ~LOCKLPM5;
     Ports_config(); //  setting all unused ports as input with pull down resistors and the used ones as input only
+//    P3DIR |= BIT7;                 // set  P3.7 as output for debugging
+   
     Clocks_config(); // configure the clocks first in order to configure the TimerA0
   
     
-//    P3DIR |= BIT7;                 // set  P3.7 as output for debugging
-//    P3OUT |= BIT7;                 // set P3.7 high for debugging
+  
+
     
     
     ADC12_config(); // configure ADC12 module
@@ -74,11 +76,11 @@ int main(void)
     ///////////////////////get Time ADC reading///////////////////////////
 
     ADC12CTL0 |= ADC12SC| ADC12ENC; // enable single ADC conversion
-    
+//    P3OUT |= BIT7;                 // set P3.7 high for debugging
     while(ADC12CTL1 & ADC12BUSY){
         _bis_SR_register(LPM0_bits | GIE);     // LPM0, ADC12_ISR will force exit
       }
-
+//    P3OUT &=~ BIT7;                 // set P3.7 low for debugging
     TimeADC = ADC12MEM0;                      // Save MEM0 value
     ADC12CTL0 &= ~ADC12ENC;                  //disable ADC conversion
     P1DIR &=~ BIT3;                // set Time_ADC as input to conserve power
@@ -102,11 +104,12 @@ int main(void)
     ACCEL_SPI_config();                   //configure SPI module and accelerometer pins for SPI interface
     ADXL362_Init(SAMPLES); //configure ADXL and the FIFO interrupt and size
     ACCEL_Pins_config();
-//    P3OUT &=~ BIT7;                 // set P3.7 low for debugging
+
     ACCEL_DATA_pinINT_config();           // configure accelerometer Data interrupt pin
     
     P2OUT |=BIT0;                   //start to charge the time keeper cap by driving Time charge pin high
     
+   
     
     for(;;)
     {
@@ -114,7 +117,7 @@ int main(void)
         
 
         __bis_SR_register(LPM4_bits | GIE); // Enter LPM4 w/ interrupts
-        
+       
         T_Counter +=2;                          //increment the time counter by 2s based on the selected sample # and sampleing rate of the accelerometer
         ACCEL_SPI_config();                   //configure SPI module and accelerometer pins for SPI interface
         
@@ -170,21 +173,29 @@ int main(void)
 
 //        P3OUT |= BIT7;  //set P3.7 high for debugging
         ///////////shifting/masking to get the actual acceleration data from the FIFO array (see ADXL362 datasheet for details), and calculate human activity
-        j =0;
+        j =1;
         totalValues = 0;
 
-        while(j < FIFOsize-6)
+        while(j < (FIFOsize+1)-6)
         {
-            sbit = (FIFO_array[j+1] & 0b00010000 ? 0xf000 : 0x0000) ;
-            totalValues += FIFO_array[j] | ((FIFO_array[j+1] & 0b00001111) << 8) |sbit;
-         
-            sbit = (FIFO_array[j+3] & 0b00010000 ? 0xf000 : 0x0000) ;
-            totalValues += FIFO_array[j+2] | ((FIFO_array[j+3] & 0b00001111) << 8) |sbit;
-           
-
-         
-            sbit = (FIFO_array[j+5] & 0b00010000 ? 0xf000 : 0x0000) ;
-            totalValues += FIFO_array[j+4] | ((FIFO_array[j+5] & 0b00001111) << 8) |sbit;
+            //mask off data type 2 bits (bit14 and bit15)--see datasheet, combine low byte
+            int16_t X_Reading = ((FIFO_array[j+1] & 0x3F) << 8) | FIFO_array[j];
+            
+            // get sign bits(bit12 and bit13) , copy into B15, B14, combine
+            totalValues += ((X_Reading & 0x3000) << 2) | X_Reading;
+            
+            
+            //mask off data type 2 bits (bit14 and bit15)--see datasheet, combine low byte
+            int16_t Y_Reading = ((FIFO_array[j+3] & 0x3F) << 8) | FIFO_array[j+2];
+            
+            // get sign bits(bit12 and bit13) , copy into B15, B14, combine
+            totalValues += ((Y_Reading & 0x3000) << 3) | Y_Reading;
+            
+            //mask off data type 2 bits (bit14 and bit15)--see datasheet, combine low byte
+            int16_t Z_Reading = ((FIFO_array[j+5] & 0x3F) << 8) | FIFO_array[j+4];
+            
+            // get sign bits(bit12 and bit13) , copy into B15, B14, combine
+            totalValues += ((Z_Reading & 0x3000) << 3) | Z_Reading;
         
             j +=6;
         }
@@ -203,6 +214,7 @@ int main(void)
 //        P3OUT &=~ BIT7;                 // set P3.7 low for debugging
         T_Counter =0;
         GT_Counter +=1;
+       
         if ( (P2IN & BIT7) && newReading ) //  if the radio capacitor is charged..  and a new reading stored in FRAM
         {
             
@@ -292,10 +304,6 @@ void ADC12_config()
     
 }
 /////////////////////////////
-void Time_ADC_pins_config()
-{
- 
-}
 
 ///////////////////////////////////////////
 void ACCEL_SPI_config(){
@@ -323,7 +331,7 @@ void ACCEL_SPI_config(){
     UCA1CTLW0 |= UCCKPH | UCMSB | UCMST | UCSYNC; //UCCKPH = SPI MODE 0(CPOL=0 CPHA=0) , UCMSB= MSB,   UCMST= master mode
     
     //The recommended SPI clock speeds for ADXL362 are 1 MHz to 8 MHz
-    UCA1BR0 = 0x02; //SMCLK = 8 MHZ divide by 2 to get 4 MHz
+    UCA1BR0 = 0x01; //SMCLK = 1 MHZ divide by 1
     UCA1BR1 = 0;
     
     UCA1CTLW0 &= ~UCSWRST; // release UCA1 for operation
@@ -563,7 +571,7 @@ void Clocks_config()
 {
     // configure clocks by using Clock System Control Registers (CSCTLx)
     CSCTL0 = CSKEY; // Unlock clock registers
-    CSCTL1 = DCOFSEL_6;                       //DCOFSEL_6=  Set DCO to 8MHz , DCOFSEL_0 = Set DCO to 1MHz, DCOFSEL_3 = Set DCO to 4MHz
+    CSCTL1 = DCOFSEL_0;                       //DCOFSEL_6=  Set DCO to 8MHz , DCOFSEL_0 = Set DCO to 1MHz, DCOFSEL_3 = Set DCO to 4MHz
     CSCTL2 = SELA__VLOCLK | SELS__DCOCLK | SELM__DCOCLK; // SELA__VLOCLK = ACLK Source Select VLOCLK (10-kHz typical frequency),SMCLK = MCLK = DCO (8MHz)
     CSCTL3 = DIVA__1 | DIVS__1 | DIVM__1;     // DIVA_8 = ACLK Source Divider f(ACLK)/1 = 10kHz, DIVS__1= set SMCLK divider to 1 ,  DIVM__1= set MCLK divider to1
     CSCTL4 &= ~VLOOFF; // 0b = VLO(Internal Very-Low-Power Low-Frequency Oscillator) is on // VLO=10-kHz

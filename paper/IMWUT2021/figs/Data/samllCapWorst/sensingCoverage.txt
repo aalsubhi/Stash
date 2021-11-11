@@ -1,4 +1,0 @@
-trial1: large covers 100%, small covers 66.66%, slush covers 99%
-trial2: large covers 100%, small covers 65.55%, slush covers 97.77%
-trial3: large covers 100%, small covers 66.66%, slush covers 99.77%
-in average : large covers 100% , small covers 66.29%, slush covers 98.85%

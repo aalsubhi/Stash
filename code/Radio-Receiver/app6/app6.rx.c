@@ -53,16 +53,27 @@ int main()
 				//printStr("Packet Received");
 
 				 led_toggle();
-                if(RX_buffer[0]== 77){
-                    printStr("SmallCap");
-                }
-                if(RX_buffer[0]== 88){
-                    printStr("SlushCap");
-                }
-                if(RX_buffer[0]== 99){
-                    printStr("LargeCap");
-                }
-
+                //                if(RX_buffer[0]== 44){
+                //                    printStr("SmallCap+Stash");
+                //                }
+                //                if(RX_buffer[0]== 55){
+                //                    printStr("LargeCap+Stash");
+                //                }
+                //                if(RX_buffer[0]== 66){
+                //                    printStr("SmallUFOP+Stash");
+                //                }
+                //                if(RX_buffer[0]== 77){
+                //                    printStr("LargeUFOP");
+                //                }
+                //                if(RX_buffer[0]== 88)
+                //                {
+                //                    printStr("LargeCap");
+                //                }
+                //                if(RX_buffer[0]== 99)
+                //                {
+                //                    printStr("SmallUFOP");
+                //                }
+                printNum(RX_buffer[0]);  //deviceID
          GT_counter = (((uint16_t) RX_buffer[1]) & 0xff) | (((uint16_t)RX_buffer[2]) << 8);
 				 printNum(GT_counter);
           for (i=3; i< sizetx-2; i+=2)

@@ -81,7 +81,7 @@ st ( \
   UCB0CTLW0 |= UCSWRST;                           \
   UCB0CTLW0 |= UCSWRST | UCSSEL_2;                 \
   UCB0CTLW0 |= UCCKPH | UCMSB | UCMST | UCSYNC;   \
-  UCB0BR0  = 0x02;                                 \
+  UCB0BR0  = 0x01;                                 \
   UCB0BR1  = 0;                                 \
   SPI_CONFIG_PORT();                       \
   UCB0CTLW0 &= ~UCSWRST;                         \
@@ -174,7 +174,7 @@ st ( \
   UCB0CTLW0 |= UCSWRST;                           \
   UCB0CTLW0 |= UCSWRST | UCSSEL_2;                 \
   UCB0CTLW0 |= UCCKPH | UCMSB | UCMST | UCSYNC;   \
-  UCB0BR0  = 0x02;                                 \
+  UCB0BR0  = 0x01;                                 \
   UCB0BR1  = 0;                                 \
   SPI_CONFIG_PORT();                       \
   UCB0CTLW0 &= ~UCSWRST;                         \

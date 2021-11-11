@@ -1,0 +1,4 @@
+  trial1: largeUFOP covers  0% , smallUFOP covers 43%, SmallUFOP+Stash covers 32%
+  trial2: largeUFOP  covers 0% , smallUFOP covers 34%, SmallUFOP+Stash  28%
+  trial3:  largeUFOP covers 0% , smallUFOP  covers 31%, SmallUFOP+Stash 42%
+  in average : large covers 0% , smallUFOP covers 36%, SmallUFOP+Stash covers 34% 

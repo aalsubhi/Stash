@@ -36,7 +36,7 @@ During the design of intermittent systems, considerable time and effort are spen
 %
 We propose a capacitor tuning model to assist in choosing the best capacitor size that meets the application requirements. 
 %
-We use the proposed model to determine the federated energy storage requirements, as well as the size of the Stash capacitor in two applications.
+We use the proposed model to determine the federated energy storage requirements, as well as the size of the \system capacitor in two applications.
 
 
 To ensure task completion, the capacitor must be able to store at least as much energy as the task demands. 
@@ -53,8 +53,17 @@ A task's energy can be calculated by multiplying the consumed current (I) in amp
  E _{task} = IVt \\
 \end{equation}
 
+\begin{figure}[t]
+  \centering
+  % include first image
+  \includegraphics[width=0.49\textwidth]{figs/intermittent_operation.pdf}  
+  \caption{ Intermittent execution pattern for a batteryless system. The amount of energy available depends on harvest conditions and application needs. 
+  }
+  \label{fig:intermittent_operation}
+\end{figure}
 
- The amount of energy stored in a capacitor with capacitance C and applied voltage V can be calculated by equation~\ref{energy_capacitor}; however a batteryless system does not fully utilize this energy, as it operates intermittently between on and off thresholds. 
+
+ The amount of energy stored in a capacitor with capacitance C and applied voltage V can be calculated by equation~\ref{energy_capacitor}; however a batteryless system does not fully utilize this energy, as it operates intermittently between on and off thresholds as shown in figure~\ref{intermittent_operation}. 
  %
  Therefore, the energy difference between the on- and off-voltage thresholds must be equal to or greater than the task's energy, as shown by equation~\ref{system_capacitor2}.
  

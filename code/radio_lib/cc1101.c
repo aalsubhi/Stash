@@ -467,7 +467,7 @@ uint8_t ReceiveData(uint8_t *rxBuffer)
 void SetDataRate(uint8_t rate_ndx) {
 	dataRateNdx = rate_ndx;
 	RxModeOff();
-	SpiWriteReg(CC1101_MDMCFG4, rate_MDMCFG4[rate_ndx]);
+    SpiWriteReg(CC1101_MDMCFG4, rate_MDMCFG4[rate_ndx]);
 	SpiWriteReg(CC1101_MDMCFG3, rate_MDMCFG3[rate_ndx]);
 	if(mrfiRadioState == RADIO_STATE_RX) {
 		RxOn();

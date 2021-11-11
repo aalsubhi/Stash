@@ -2,7 +2,7 @@
 /* This App is written to evaluate the slush Cap project in term of continuous sensing.
  This App for sensing tempreture every ~10 seconds using TimerA0 (fires every 0.5s) and CusTARD. Then write it to FRAM. When the radio is avilable, sends the whenever there is a new reading.
 
- This App runs on msp430fr5989 at 8MHz .
+ This App runs on msp430fr5989 at 1MHz .
  This code is written by Arwa Alsubhi, December, 2020.
  */
 
@@ -41,12 +41,14 @@ int main(void)
     uint16_t ADCvalue=0;
     uint16_t TimeADC=0,EstimatedTime_ins = 0;
     int32_t temp= 0;
-    uint8_t DeviceID = 88; //77 = smallCap , 88 = slushCap ,99 = largeCap
+    uint8_t DeviceID =77; //66 = SmallUFOP+Stash , 77 = LargeUFOP , 99 = smallUFOP
     uint8_t newReading =0;
 
     WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
     PM5CTL0 &= ~LOCKLPM5;
     Ports_config(); //  setting all unused ports as input with pull down resistors and the used ones as input only
+//    P3DIR |= BIT7;                 // set P3.7 as output for debugging
+    
     Clocks_config(); // configure the clocks first in order to configure the TimerA0
     ADC12_config(); // configure ADC12
 
@@ -82,7 +84,7 @@ int main(void)
     PJDIR |= BIT1;                 // set tempreture Gate PJ.1 as output
     P2DIR &=~BIT7;                 // set Radio_INT P2.7 as input
     P3DIR &=~BIT3;                 // set TempSensor_INT P3.3 as input
-//    P3DIR |= BIT7;                 // set P3.7 as output for debugging
+
 
 
 
@@ -90,6 +92,8 @@ int main(void)
     P2OUT |=BIT0; //start to charge the time keeper cap by driving Time charge pin high
 
     TimerA_config(); // configure TimerA0
+   
+    
     for(;;)
     {
 
@@ -147,8 +151,6 @@ int main(void)
             {
              TX_buffer[i+4] = FRAMBuffer1[i];
             }
-
-            //__delay_cycles(20000); // wait 3ms to avoid collision with other node
             //turn on the radio by driving the gate high
             P5OUT |=BIT0;
             __delay_cycles(1);
@@ -158,7 +160,9 @@ int main(void)
             SetLogicalChannel(10); //  0Needs to be the same in Tx and Rx
             SetTxPower(4); // where 0 is the maximum and 7 is the minimum
             __delay_cycles(1);
+//            P3OUT |=BIT7;  //drive P3.7 high for debugging
             SendData(TX_buffer, TX_BUFFER_SIZE);
+//            P3OUT &= ~BIT7; // drive P3.7 low for debugging
             //turn off the radio by driving the gate low
             P5OUT &= ~BIT0;
             // configure all SPI pins of the Radio as input to save power
@@ -237,7 +241,7 @@ void Clocks_config()
 {
     // configure clocks by using Clock System Control Registers (CSCTLx)
     CSCTL0 = CSKEY; // Unlock clock registers
-    CSCTL1 = DCOFSEL_6;                       //DCOFSEL_6=  Set DCO to 8MHz , DCOFSEL_0 = Set DCO to 1MHz, DCOFSEL_3 = Set DCO to 4MHz
+    CSCTL1 = DCOFSEL_0;                       //DCOFSEL_6=  Set DCO to 8MHz , DCOFSEL_0 = Set DCO to 1MHz, DCOFSEL_3 = Set DCO to 4MHz
     CSCTL2 = SELA__VLOCLK | SELS__DCOCLK | SELM__DCOCLK; // SELA__VLOCLK = ACLK Source Select VLOCLK (10-kHz typical frequency),SMCLK = MCLK = DCO (1MHz)
     CSCTL3 = DIVA__8 | DIVS__1 | DIVM__1;     // DIVA_8 = ACLK Source Divider f(ACLK)/8 = 10kHz/8 = 1.25kHz/s = 1250 Hz/s, DIVS__1= set SMCLK divider to 1 ,  DIVM__1= set MCLK divider to1
     CSCTL4 &= ~VLOOFF; // 0b = VLO(Internal Very-Low-Power Low-Frequency Oscillator) is on // VLO=10-kHz

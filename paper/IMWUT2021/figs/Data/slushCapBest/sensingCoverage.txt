@@ -1,5 +1,0 @@
-Trial1: large covers 43.25% , small covers 32.41% , slush covers 54.75%
-Trial2: Large covers 43.33% , small covers 40.83% , slush covers 53.66%
-Trial3: Large covers 43.33% , small covers 44.08% , slush covers 57.33%
-
-Avg: Large cover 43.30%, small covers 39.11% , slush covers 55.25%

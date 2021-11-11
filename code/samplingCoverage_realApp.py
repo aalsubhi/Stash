@@ -7,10 +7,10 @@ fullCmdArguments = sys.argv
 # - further arguments
 argumentList = fullCmdArguments[1:]
 BS_Data_file= argumentList[0]
-SmallCap_Data_file = argumentList[1]
-LargeCap_Data_file = argumentList[2]
-SlushCap_Data_file = argumentList[3]
 
+LargeCap_Data_file = argumentList[1]
+SlushCap_Data_file = argumentList[2]
+SmallCap_Data_file = argumentList[3]
 
 
 
@@ -71,7 +71,7 @@ SlushCap_samples_coverage= []
 
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'SmallCap':
+    if BS_Data[i][1]== 'SmallUFOP':
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p") #%Y-%m-%d_%I-%M-%S.%f_%p
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
         Endtime_period = (RTime - SmallCap_EmulationStatTime).seconds
@@ -97,9 +97,8 @@ for i in range(len(BS_Data)):
                 timeStamp -= (int(BS_Data[i][j])+6)
             else:
                 timeStamp -= (int(BS_Data[i][j]))
-            if(timeStamp<0 or timeStamp ==0):
-                timeStamp =0
-            SmallCap_samples_coverage.append([timeStamp,timeStamp+2])
+            if(timeStamp >= 0):
+                SmallCap_samples_coverage.append([timeStamp,timeStamp+2])
             j=j+2
 
 
@@ -108,7 +107,7 @@ for i in range(len(BS_Data)):
 
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'LargeCap':
+    if BS_Data[i][1]== 'LargeUFOP':
 
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p")
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
@@ -133,15 +132,13 @@ for i in range(len(BS_Data)):
                 timeStamp -= (int(BS_Data[i][j])+6)
             else:
                 timeStamp -= (int(BS_Data[i][j]))
-            if(timeStamp<0 or timeStamp ==0):
-                timeStamp =0
-
-            LargeCap_samples_coverage.append([timeStamp,timeStamp+2])
+            if(timeStamp >=0):
+                LargeCap_samples_coverage.append([timeStamp,timeStamp+2])
             #print(timeStamp)
             j=j+2
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'SlushCap':
+    if BS_Data[i][1]== 'SmallUFOP+Stash':
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p")
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
         Endtime_period = (RTime - SlushCap_EmulationStatTime).seconds
@@ -166,9 +163,8 @@ for i in range(len(BS_Data)):
                 timeStamp -= (int(BS_Data[i][j])+6)
             else:
                 timeStamp -= (int(BS_Data[i][j]))
-            if(timeStamp<0 or timeStamp ==0):
-                timeStamp =0
-            SlushCap_samples_coverage.append([timeStamp,timeStamp+2])
+            if(timeStamp >= 0):
+                SlushCap_samples_coverage.append([timeStamp,timeStamp+2])
             #print(timeStamp)
             j=j+2
 
@@ -176,12 +172,12 @@ for i in range(len(BS_Data)):
 
 
 
-#print(SmallCap_samples_coverage)
-#print("/////////////////////////")
-#print(LargeCap_samples_coverage)
-#print("/////////////////////////")
-#print(SlushCap_samples_coverage)
-#print("/////////////////////////")
+print(SmallCap_samples_coverage)
+print("/////////////////////////")
+print(LargeCap_samples_coverage)
+print("/////////////////////////")
+print(SlushCap_samples_coverage)
+print("/////////////////////////")
 ob = Solution()
 SmallCap_samples_coverage_merged_intervals = ob.solve(SmallCap_samples_coverage) #sort and merge intervals
 #print(SmallCap_samples_coverage_merged_intervals)
@@ -191,7 +187,7 @@ for i in range(len(SmallCap_samples_coverage_merged_intervals)):
 print("SmallCap covered ")
 print(SmallCap_coverage_time)
 print("seconds")
-Small_coverage_percentage = (SmallCap_coverage_time/1200) *100
+Small_coverage_percentage = (float(SmallCap_coverage_time)/1200) *100
 print(Small_coverage_percentage, "%")
 
 
@@ -204,7 +200,7 @@ for i in range(len(LargeCap_samples_coverage_merged_intervals)):
 print("largeCap covered ")
 print(LargeCap_coverage_time)
 print("seconds")
-LargeCap_coverage_percentage = (LargeCap_coverage_time/1200) *100
+LargeCap_coverage_percentage = (float(LargeCap_coverage_time)/1200) *100
 print(LargeCap_coverage_percentage,"%")
 
 
@@ -217,5 +213,5 @@ for i in range(len(SlushCap_samples_coverage_merged_intervals)):
 print("SlushCap covered ")
 print(SlushCap_coverage_time)
 print("seconds")
-SlushCap_coverage_percentage = (SlushCap_coverage_time/1200) *100
+SlushCap_coverage_percentage = (float(SlushCap_coverage_time)/1200) *100
 print( SlushCap_coverage_percentage,"%")
