@@ -13,7 +13,7 @@ Often, devices operate intermittently, saving up energy to perform tasks during 
 
 
 
-Intermittent operation makes devices more difficult to design, program, debug, and deploy, and while a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failiures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a particular device is still a challenging task.
+Intermittent operation makes devices more difficult to design, program, debug, and deploy, and while a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a particular device is still a challenging task.
 
 
 Conventional wisdom favors larger capacitors that store more energy, and large capacitors do have advantages.
@@ -47,7 +47,7 @@ The device would need to expend energy to predict energy harvesting conditions i
 
 \noindpar{Excess energy is not utilized efficiently:} 
 When energy is abundant, and the device harvests more energy than it needs, that excess energy is often wasted.
-With Capybara~\cite{colin2018reconfigurable}, we could increase the capacitor size, but that would sacrifice the device's ability to startup quickly and operating under low-energy conditions. 
+With Capybara~\cite{colin2018reconfigurable}, we could increase the capacitor size, but that would sacrifice the device's ability to startup quickly and operate under low-energy conditions. 
 
 
 The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy, to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change.
