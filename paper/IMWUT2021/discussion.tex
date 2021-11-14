@@ -1,21 +1,21 @@
 \section{Discussion \& Future Work}
 \label{sec:discussion}
 In this paper, we demonstrated a hardware solution that allows intermittently powered devices flexibility to take advantage of harvesting when conditions are favorable without adding disadvantages when they fluctuate.
-Operating under both synthetic and real harvested energy, \system gives both the advantage of earlier startup like in cases of using a small energy capacitor due to a quick charge and the long execution time available to systems using a large capacitor when there is an abundance of harvestable energy. 
-As a result of this flexibility, a \system capable system can provide more sensing coverage under variable harnessed energy compared to systems with a fixed small or large capacitor. 
+%
+Operating under both synthetic and real harvested energy, SmallUFOP+\system gives both the advantage of earlier startup in cases of using small federated energy capacitors due to a quick charge and the long execution time available to systems using large federated capacitors when there is an abundance of harvestable energy. 
+%
+This flexibility allows a SmallUFOP+\system system to achieve a wider sensing coverage when compared with systems that use fixed small or large capacitors.
 
-%\note{I think these headings could be different or removed entirely, maybe. - NT} I prefer leaving them for clarity
-\noindpar{Limitations:} There are a few limitations to the current reference design of \system.  One limitation is that the energy stored in \system is not used when the harvester produces a voltage above the stored one - this case is found in a steady high energy harvesting state. In such a harvesting condition, the large capacitor performs better than \system. To overcome this limitation, a comparator can be used to notify the system MCU when there is additional stored energy in \system while harvester is producing sufficient energy to complete extra tasks \eg send more radio packets or increase the sensor sampling rate to extend the benefit of \system under a high steady energy. We leave this for the future work.
+\noindpar{Limitations:} There are a few limitations to the current reference design of \system.  One limitation is that the energy stored in \system is not used when the harvester produces a voltage above the stored one - this case is found in a steady high energy harvesting state. In such a harvesting condition, the large federated capacitors perform better than small federated energy with \system. To overcome this limitation, a comparator can be used to notify the system MCU when there is additional stored energy in \system while harvester is producing sufficient energy to complete extra tasks \eg send more radio packets or increase the sensor sampling rate to extend the benefit of \system under a high steady energy. We leave this for the future work.
 
 Another limitation of the current prototype is the power overhead of the charging controller threshold of \system. 
-Although the overhead is negligible (around \SI{110}{\nano\ampere}), it might cause the system not to work under very low-harvested energy while the SmallCap setting could still work.  
-Additionally, extra hardware is required to implement \system compared to using the SmallCap or LargeCap implementations. 
+Although the overhead is negligible (around \SI{110}{\nano\ampere}), it might cause the system not to work under very low-harvested energy while the SmallUFOP setting could still work.  
+Additionally, extra hardware is required to implement \system compared to using the SmallUFOP or LargeUFOP implementations. 
 
-\noindpar{Applications:} \system enables low-power sensing applications that use multiple peripherals operate at different voltage levels. \system is most useful for applications deployed where harvested energy is changing very quickly and unpredictably. This pattern of harvesting can be found in any computational RFID applications \eg inventory management and building and activity monitoring where RF signals come in burst intermittently, as well as solar-powered mobile applications for human activity monitoring and animal tracking. 
+\noindpar{Applications:} Using \system with small federated storage enables low-power sensing applications that use multiple peripherals operating at different voltage levels.  SmallUFOP+\system is most useful for applications deployed where the harvested energy is changing very quickly and unpredictably. This pattern of harvesting can be found in any computational RFID applications \eg inventory management and building and activity monitoring where RF signals come in burst intermittently, as well as solar-powered mobile applications for human activity monitoring and animal tracking. 
 
 On the other hand, the current \system prototype does not offer a benefit of applications that deployed in a steady harvesting condition \eg building monitoring systems that powered by a solar panel placed in a well lighted area.  We plan to extend \system to support such applications to complete extra work or perform on device machine learning without impacting the system main functionality using the extra energy accumulated in \system. 
 
-%\note{mention the apps where it may not offer a benefit?}
 \subsection{Future Work}
 We would like to extend our work to take advantage of the energy during periods of energy abundance to implement a run time adaptation (\eg increasing the sampling rate), and support on device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main tasks requirements of intermittently powered systems.  
 
