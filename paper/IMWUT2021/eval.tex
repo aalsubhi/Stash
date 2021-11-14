@@ -8,7 +8,7 @@ For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surface
 
 
 \noindpar{Hardware Configurations.} Throughout our evaluation, we compare SmallUFOP+\system to two different hardware configurations: \textit{SmallUFOP} and \textit{LargeUFOP}.
-Our selection of \system capacitor size as well as the minimum capacitors for the \textit{SmallUFOP} configuration follows the guideline that we discussed in~\ref{sec:system}, while increasing all capacitors in the \textit{LargeUFOP} configuration. 
+Our selection of \system capacitor size as well as the minimum capacitors for the \textit{SmallUFOP} configuration follows the guideline that we discussed in~\ref{sec:system}. In contrast, we increase all capacitor sizes in the \textit{LargeUFOP} configuration. 
 Both configurations use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary in the size of the federated capacitors. In the synthetic energy trace experiments, \textit{SmallUFOP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFOP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively. In the real energy traces experiment,  \textit{SmallUFOP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFOP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
 
 The \textit{SmallUFOP+\system} configuration is identical to the \textit{SmallUFOP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and  \SI{322}{\micro\farad} capacitor for synthetic and real energy traces experiments respectively. The total capacitance in SmallUFOP+\system is equivalent to the LargeUFOP setting in both experiments.
@@ -20,7 +20,7 @@ We completely discharge all capacitors before each experiment in order to remove
 
 \noindpar{Metrics.} 
 In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage. 
-One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available}, or charged up enough to use.
+One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available}, or charged up sufficiently to use.
 A radio is considered \emph{available} when it has enough energy to send a message.
 A sensor is \emph{available} when it has enough energy to collect a measurement.
 The MCU is available when it is powered on and able to perform computations.
@@ -31,7 +31,7 @@ The typical input sampling currents for analog measurement devices, like oscillo
 %
 Instead, we use a Texas Instruments MSP430FR5994 Launchpad~\cite{MSP430FR5994}, and measure only digital inputs, which draw much less current. 
 %
-We power the launchpad externally at \SI{2.2}{\volt} to match the test device's logic levels, and program the launchpad to report pin state changes (from high to low and low to high) and the time stamps of those changes to a connected laptop using its USB connection.
+We power the launchpad externally at \SI{2.2}{\volt} to match the test device's logic levels, and program the launchpad to report pin state changes (from high to low and low to high) and the time stamps of those changes to a connected laptop through its USB connection.
 %
 By reporting state changes only, we are able to monitor availability with sub-\si{\micro\second} accuracy.
  
@@ -127,7 +127,7 @@ Due to their small capacitors, both are able to start up, get a sensor reading a
 
 In contrast, the LargeUFOP configuration struggles.
 Its large main capacitor charges more slowly and leaks more energy.
-This impacts the other peripherals charging states.  
+This impacts the other peripheral charging state.  
 As shown in Figures~\ref{fig:LargeCapWorst_availability}, it's MCU does eventually charge up, albeit nearly 83~seconds after the others.
 The temperature sensor follows the same pattern, where it is ready to use in both SmallUFOP without/with \system after \SI{10}{\second} and \SI{11}{\second} respectively, but takes \SI{121}{\second} in LargeUFOP.
 Throughout the entire 15-minute experiment, the LargeUFOP configuration's radio never becomes available, while SmallUFOP without/with \system are able to start sending packets after roughly 2~minutes. 
@@ -137,7 +137,7 @@ The difference is small, amounting to 1~additional packet transmission and a 2\%
 %
 This difference is consistent across runs, and is likely due to the overhead of \system's additional components and circuitry which incur a small amount of additional current draw.
 
-The \textbf{\textit{sporadic high energy trace}} results, shown in figures~\ref{fig:sporadic_high_availability} and~\ref{fig:SmallCapWorst_sensing_Coverage} demonstrates the other side of the capacitor size tradeoff.
+The \textbf{\textit{sporadic high energy trace}} results, shown in figures~\ref{fig:sporadic_high_availability} and~\ref{fig:SmallCapWorst_sensing_Coverage} demonstrate the other side of the capacitor size tradeoff.
 In contrast to the previous trace, now energy is abundant, and the keys to success are storing and using that energy effectively.
 %
 With more light and more energy, all three configurations charge quickly. 
@@ -150,7 +150,7 @@ And, if the period of abundant energy were to continue indefinitely, SmallUFOP w
 When darkness comes, however, LargeUFOP and SmallUFOP+\system's extra stored energy provides a significant advantage, allowing both configurations to continue to operate, while SmallUFOP quickly loses power until the next energy burst returns.
 
 In terms of both availability and sensor coverage, LargeUFOP consistently outperforms SmallUFOP+\system, but once again the difference is small.
-We can see that LargeUFOP's radio is more available than SmallUFOP+\system's, but the latter one transmission opportunity are still many and well-distributed across the entire emulation period---achieving a sensor coverage of only 3\% less than LargeUFOP).
+We can see that LargeUFOP's radio is more available than SmallUFOP+\system's, but the latter one's transmission opportunities are still many and well-distributed across the entire emulation period---achieving a sensor coverage of only 3\% less than LargeUFOP).
 In contrast, SmallUFOP consistently trails the other two with significantly worse sensor coverage~(67\%) due to its more frequent power outages during periods of darkness. 
 
 \begin{figure}[t]
@@ -169,7 +169,7 @@ In contrast, SmallUFOP consistently trails the other two with significantly wors
   \caption{Sensor Coverage}
   \label{fig:SlushCapBest_sensing_Coverage}
 \end{subfigure}
-\caption{Temperature sensing results using the hybrid energy trace. (a)~The MCU and the temperature sensor are available earlier in both SmallUFOP and SmallUFOP+\system compared to LargeUFOP. Radio availability in Stash is close to SmallUFOP where it is on in the LargeUFOP 12 minutes behind . The availability of MCU and temperature sensor in SmallUFOP+\system becomes similar to LargeUFOP after 12 minutes, unlike SmallUFOP loses power frequently due to its limited energy storage. (b) SmallUFOP+\system achieves the best sensor coverage followed by LargeUFOP option where SmallUFOP has the lowest sensor coverage.}
+\caption{Temperature sensing results using the hybrid energy trace. (a)~The MCU and the temperature sensor are available earlier in both SmallUFOP and SmallUFOP+\system compared to LargeUFOP. In SmallUFOP+\system, radio availability is close to SmallUFOP where it is 12 minutes behind in LargeUFOP. The availability of MCU and temperature sensor in SmallUFOP+\system becomes similar to LargeUFOP after 12 minutes, unlike SmallUFOP which loses power frequently due to its limited energy storage. (b) SmallUFOP+\system achieves the best sensor coverage followed by LargeUFOP option where SmallUFOP has the lowest sensor coverage.}
 \label{fig:SlushCapBest}
 \end{figure}
 
@@ -179,23 +179,6 @@ When faced with energy conditions that vary between those that favor small capac
 Without performing any computation, SmallUFOP+\system adapts to the changing energy harvesting conditions. 
 It rarely outperforms the ideal capacitor size for a particular situation, but closely approximates it.
 And, in conditions where energy harvesting patterns change, SmallUFOP+\system gives a batteryless sensor device the flexibility to operate under low-energy periods like a small capacitor device and effectively utilize excess energy like a large capacitor device when energy is abundant. 
-
-\subsection{Real Energy Traces Experiment}
-In case you're wondering if the large capacitor small capacitor tradeoff occurs in real harvesting scenarios, we also evaluate \system head-to-head against SmallUFOP and LargeUFOP in a wearable activity monitoring application using a real recorded energy trace. For this experiment, we use a continuous realtime human activity monitoring application we explained in section 4.
-
-\noindpar{Energy trace:} For this experiment, we recorded a 20-minute \iv surface using a body-worn Ekho. 
-We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.  
-The surface was recorded indoors under mixed light conditions that included both artificial light and natural light.
-Light levels ranged from 0~lux, when her sleeve partially or completely covered the panel or her hand was positioned under a desk, to 2000~lux, when working near a window.
-
-
-\noindpar{Results:} 
-
-The results of this experiment, shown in figures~\ref{fig:Indoor_availability} and~\ref{fig:Indoor_sensing_Coverage}, show an outcome similar to the last synthetic trace.
-Early on in the trace, under low light levels, SmallUFOP without/with \system peripheral are able to gather, process, and deliver some data, while LargeUFOP fails to charge up enough to send a packet for over 10 minutes.
-Later when the user moves closer to a window and energy becomes more abundant, the LargeUFOP and SmallUFOP+\system configurations occasionally outperform SmallUFOP. Despite the radio in SmallUFOP+\system is less available than the other two settings during the energy abundant, it is still transmit many and well-distributed. 
-
-Across the whole 20-minute trace, SmallUFOP+\system achieves 9\% better sensor coverage than SmallUFOP and 20\% better coverage than LargeUFOP.
 
 \begin{figure}[t]
 \begin{subfigure}[b]{.5\textwidth}%.40
@@ -213,6 +196,25 @@ Across the whole 20-minute trace, SmallUFOP+\system achieves 9\% better sensor c
   \caption{Sensor Coverage}
   \label{fig:Indoor_sensing_Coverage}
 \end{subfigure}
-\caption{Real time human activity monitoring results using real energy traces. (a)~The MCU, accelerometer and radio are more available in both SmallUFOP and SmallUFOP+\system compared to LargeUFOP. Radio is not available in LargeUFOP for over 10 minutes from the start of the experiment. (b)~SmallUFOP+\system achieves the highest coverage compared to the other two options. This improvement in the sensing comes from the flexibility afforded by small federated energy storage with \system peripheral that enables intermittent sensor operating under very low energy and extended the availability under burst energy.}
+\caption{Real time human activity monitoring results using real energy traces. (a)~The MCU,  and accelerometer are more available in both SmallUFOP and SmallUFOP+\system compared to LargeUFOP. Radio is not available in LargeUFOP for over 10 minutes from the start of the experiment. (b)~SmallUFOP+\system achieves the highest coverage compared to the other two options. This improvement in the sensing comes from the flexibility afforded by small federated energy storage with \system peripheral that enables intermittent sensor operating under very low energy and extended the availability under burst energy.}
 \label{fig:Indoor_sensing}
 \end{figure}
+
+
+\subsection{Real Energy Traces Experiment}
+In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFOP+\system head-to-head against SmallUFOP and LargeUFOP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use a continuous realtime human activity monitoring application we explained in section 4.
+
+\noindpar{Energy trace:} For this experiment, we recorded a 20-minute \iv surface using a body-worn Ekho. 
+We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.  
+The surface was recorded indoors under mixed light conditions that included both artificial light and natural light.
+Light levels ranged from 0~lux, when her sleeve partially or completely covered the panel or her hand was positioned under a desk, to 2000~lux, when working near a window.
+
+
+\noindpar{Results:} 
+
+The results of this experiment, shown in figures~\ref{fig:Indoor_availability} and~\ref{fig:Indoor_sensing_Coverage}, show an outcome similar to the last synthetic trace.
+Early on in the trace, under low light levels, SmallUFOP without/with \system peripheral are able to gather, process, and deliver some data, while LargeUFOP fails to charge up enough to send a packet for over 10 minutes.
+Later when the user moves closer to a window and energy becomes more abundant, the LargeUFOP and SmallUFOP+\system configurations occasionally outperform SmallUFOP. Despite the radio in SmallUFOP+\system looks like being less available than the other two settings during the energy abundant, it is transmitting more than the SmallUFOP and close to the LargeUFOP. 
+
+Across the whole 20-minute trace, SmallUFOP+\system achieves 9\% better sensor coverage than SmallUFOP and 20\% better coverage than LargeUFOP.
+
