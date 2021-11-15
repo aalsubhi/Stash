@@ -31,7 +31,7 @@ axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 axis.line.x = element_line(color="black", size = 0.5),
 plot.title = element_text(size = title_size,hjust = 0.45,vjust = -17)
 ,panel.background = element_blank()
-) +ggtitle("LargeUFOP")+
+) +ggtitle("LargeUFoP")+
 scale_color_manual(values=c("MCU"="darkolivegreen4","Sensor"="deepskyblue2","Radio"="coral1"))+
 scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2, 2)), drop=FALSE)+ylab("Availability")+xlab("Time in (s)")
 
@@ -47,7 +47,7 @@ axis.line.x = element_line(color="black", size = 0.5),
 axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 panel.background = element_blank()
 )+
-ggtitle("SmallUFOP+Stash")+
+ggtitle("SmallUFoP+Stash")+
 scale_color_manual(values=c("MCU"="darkolivegreen4", "Sensor"="deepskyblue2", "Radio"="coral1"))+
 scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2, 2) ),drop=FALSE)+ylab("Availability")+xlab("Time in (s)")
 
@@ -63,7 +63,7 @@ axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 panel.border = element_blank(),
 panel.background = element_blank()
 )+
-ggtitle("SmallUFOP") +xlab("Time in (s)")+scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2,2)),drop=FALSE)+
+ggtitle("SmallUFoP") +xlab("Time in (s)")+scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2,2)),drop=FALSE)+
 scale_color_manual(values=c("MCU"="darkolivegreen4",  "Sensor"="deepskyblue2", "Radio"="coral1"))+ylab("Availability")
 
 
