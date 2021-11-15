@@ -22,8 +22,9 @@ The \textit{SmallUFoP+\system} configuration is identical to the \textit{SmallUF
 \hey{again, make it clear why you are differentiating --- it's not because of the traces. It's because of the application? Arbritrary numbers with no explantation is NOT your friend.}
 %
 The total capacitance in SmallUFoP+\system is equivalent to the LargeUFoP setting in both experiments.
+\hey{this is important. I think you want to mention or allude to it earlier, because it answers some of my prior questions. Whenever possible you want to lead with motivation. When the reader hears about WHAT you did, it should make perfect sense to them WHY you did it. Even if they have to wait 3--4 sentences for the explanation they will be annoyed during the brief period during which they don't understand your reasoning.}
 %
-To eliminate the effects of manufacturing and other board-to-board variations, we used the same Flicker compute core, radio, and sensor peripherals for all configurations and varied only the capacitor sizes and the presence of the \system peripheral.
+To eliminate the effects of manufacturing and other board-to-board variations, we use the same Flicker compute core, radio, and sensor peripherals for all configurations and vary only the capacitor sizes and the presence of the \system peripheral.
 %
 We completely discharge all capacitors before each experiment in order to remove any residual energy from prior experiments.
 
@@ -31,15 +32,20 @@ We completely discharge all capacitors before each experiment in order to remove
 \noindpar{Metrics.} 
 In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage. 
 One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available}, or charged up sufficiently to use.
-A radio is considered \emph{available} when it has enough energy to send a message.
-A sensor is \emph{available} when it has enough energy to collect a measurement.
-The MCU is available when it is powered on and able to perform computations.
+%
+Availability is defined by each application depending on it's specific needs.
+%
+A radio could be considered \emph{available} when it has enough energy to send a message.
+%
+A sensor could be defined as \emph{available} when it has enough energy to collect a single measurement.
+%
+The MCU is typically considered available whenever it is powered on and able to perform computations.
 
 We monitor the availability of the MCU, sensor, and radio components throughout each experimental run, by measuring the MCU's regulated power input and the interrupt signal that each federated peripheral uses to notify the MCU when the peripheral is available. 
 %
 The typical input sampling currents for analog measurement devices, like oscilloscopes and data acquisition devices~(DAQs) --- while inconsequential in most system evaluations --- significantly affect our results and the correct operation of our test devices.
 %
-Instead, we use a Texas Instruments MSP430FR5994 Launchpad~\cite{MSP430FR5994}, and measure only digital inputs, which draw much less current. 
+Instead, we use a Texas Instruments MSP430FR5994 Launchpad~\cite{MSP430FR5994}, and measure only digital inputs, which have much lower input bias current. 
 %
 We power the launchpad externally at \SI{2.2}{\volt} to match the test device's logic levels, and program the launchpad to report pin state changes (from high to low and low to high) and the time stamps of those changes to a connected laptop through its USB connection.
 %
@@ -51,17 +57,19 @@ For this, we use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.
 %
 Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how the sensor readings are distributed). 
 
-In our experiments, we use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be covered by the reading.
+In our experiments, we use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be \emph{covered} by the reading.
 %
-An internal timer is used to time sensor readings, and a CusTARD-style capacitive timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. 
+An internal timer is used to time sensor readings, and a CusTARD-style capacitive timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. \hey{is it CusTARD-style or CusTARD? Earlier in the paper, we mention that Flicker has CusTARD on it. Need to keep those wording's consistent.}
 %
 To provide redundancy in case of packet loss, each radio packet contains the most recent six readings along with their timestamps. 
 %
 Using both the node-assigned and base station-assigned timestamps we map each reading to a window of covered time, and compute the sensor coverage of the experimental run by adding up all of the covered windows, minus any overlaps.
 
 %
+
 \subsection{Synthetic Energy Trace Experiments}
-In order to understand how energy harvesting conditions impact \system's performance, we evaluate our \system peripheral prototype with SmallUFoP using example solar energy traces with harvesting patterns that favor the strengths and weaknesses of different capacitor sizes. In this  experiment, we use the indoor temperature sensing application we described in section~\ref{sec:system}. 
+\hey{I've been harping on this a bit, but I'm concerned about focusing these too much on the energy traces. It needs to be REALLY clear that these are driven by different applications.}
+In order to understand how energy harvesting conditions impact \system's performance, we evaluate our \system peripheral prototype with SmallUFoP using example solar energy traces with harvesting patterns that favor the strengths and weaknesses of different capacitor sizes. In this experiment, we use the indoor temperature sensing application we described in section~\ref{sec:system}. 
 %
 The purpose is both to provide intuition about how different harvesting characteristics impact device performance and to evaluate how well SmallUFoP+\system is able to adapt to those different scenarios.
 
