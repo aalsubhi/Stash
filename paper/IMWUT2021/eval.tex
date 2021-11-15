@@ -184,7 +184,7 @@ And, in conditions where energy harvesting patterns change, SmallUFOP+\system gi
 \begin{subfigure}[b]{.5\textwidth}%.40
   \centering
   % include first image
-  \includegraphics[width=\textwidth]{figs/indoorActivity_t3.pdf}  
+  \includegraphics[width=\textwidth]{figs/IndoorActivity_t1.pdf}  
   \caption{Availability of MCU and the peripherals}
   \label{fig:Indoor_availability}
 \end{subfigure}
@@ -213,8 +213,8 @@ Light levels ranged from 0~lux, when her sleeve partially or completely covered 
 \noindpar{Results:} 
 
 The results of this experiment, shown in figures~\ref{fig:Indoor_availability} and~\ref{fig:Indoor_sensing_Coverage}, show an outcome similar to the last synthetic trace.
-Early on in the trace, under low light levels, SmallUFOP without/with \system peripheral are able to gather, process, and deliver some data, while LargeUFOP fails to charge up enough to send a packet for over 10 minutes.
-Later when the user moves closer to a window and energy becomes more abundant, the LargeUFOP and SmallUFOP+\system configurations occasionally outperform SmallUFOP. During the energy abundance, SmallUFOP+\system seems to have a lower radio availability than the other two settings, but it continuously transmits new data in a real-time more frequently than SmallUFOP and close to LargeUFOP. 
+Although SmallUFOP without/with \system peripheral have multiple power failures early on in the trace, they are able to gather, process, and deliver some real-time data, while LargeUFOP is unable to charge enough to send a packet for over 10 minutes.
+Later when the user moves closer to a window and energy becomes more abundant, the LargeUFOP and SmallUFOP+\system configurations occasionally outperform SmallUFOP. During the energy abundance, SmallUFOP+\system seems to have a lower radio availability than the other two settings, but it continuously transmits real-time data more frequently than SmallUFOP and close to LargeUFOP. 
 
 Across the whole 20-minute trace, SmallUFOP+\system achieves 9\% better sensor coverage than SmallUFOP and 20\% better coverage than LargeUFOP.
 
