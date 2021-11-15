@@ -11,15 +11,17 @@ Federated energy~(UFOP) hardware architecture solution that consists of four cor
   \label{fig:SlushCap_design}
 \end{figure}
 
-To overcome the rigidity in the state of the art for managing the harvested energy efficiently, we propose a flexible hardware solution called \system. 
+To overcome the rigidity in the state of the art for managing the harvested energy efficiently, we propose a more flexible approach, called \system.
 %
-\system extends the prior federated energy solutions like UFOP~\cite{jhester:ufop:sensys}, in which each device's processor core and peripherals have their own individual storage capacitors, along with a charge controller that routes energy to different capacitors. 
+Instead of increasing the size of the device's total capacitance (or first-stage capacitor in UFoP), \system uses an extra capacitor that is dedicated to storing excess energy when available, and making that energy available during periods of needed. 
 %
-\system requires minimal federated energy storage to allow intermittent sensors to quickly turn on core functionality (like the main processor), while waiting for other components (i.e., sensors, radios) to charge up enough to be used. 
+\system extends the prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys}, in which each device's processor core and peripherals have their own individual storage capacitors, along with a charge controller that routes energy to different capacitors. 
 %
-After charging all the small capacitors, \system approach stores any excess energy and uses it to recharge them during energy drought periods for less sensor failure and more availability. 
+\system requires minimal federated energy storage to allow intermittent sensors to quickly turn on core functionality (like the main processor), while waiting for other components (\ie sensors, radios) to charge up enough to be used. 
 %
-Using \system with minimal federated energy storage is comprised of early startup under low harvested energy and extended operation time during energy abundant. 
+After charging these individual capacitors, \system stores excess energy in the dedicated \system capacitor and uses it to extend device operation when when energy is scarce. 
+%
+Using \system with minimal federated energy storage, devices can startup quickly under low harvested energy, and use excess energy to extended operation when energy is scarce. 
 %
 \system can be used with a central storage to benefit from excess energy; however, the device loses its ability to start up quickly since the centralized capacitor must be large enough to complete all required tasks; contributing to long charging times under insufficient energy harvesting and important events may be missed. 
 %
