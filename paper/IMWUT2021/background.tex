@@ -44,10 +44,9 @@ While Capybara focused completely on accomodating program tasks and ignored the 
 Unfortunately, adjusting energy capacity in Capybara requires its MCU be powered on.
 A Capybara enabled device would need to expend energy to predict energy harvesting conditions in software, and mispredictions (like setting the capacitance too large) could produce long delays before the device would be able to adapt.
 
-
-\noindpar{Excess energy is not utilized efficiently:} \note{Do we really need this title part, if not I would suggest we remove it. It looks like it's lacking something} \note{I agree this title could be removed, if not, I would find a way to separate the last sentence about the focus of the paper from this section to really emphasize the point -Nt}
+%\noindpar{Excess energy is not utilized efficiently:} \note{Do we really need this title part, if not I would suggest we remove it. It looks like it's lacking something} \note{I agree this title could be removed, if not, I would find a way to separate the last sentence about the focus of the paper from this section to really emphasize the point -Nt}
 When energy is abundant, and the device harvests more energy than it needs, that excess energy is often wasted.
-With UFoP~\cite{jhester:ufop:sensys}, we could increase the first-stage capacitor size, and with Capybara~\cite{colin2018reconfigurable}, we could increase the total effective capacitance, but that would sacrifice the device's ability to startup quickly and operate under low-energy conditions.
+With UFoP~\cite{jhester:ufop:sensys}, we could increase the size of the first-stage capacitor as well as those of the peripherals, and with Capybara~\cite{colin2018reconfigurable}, we could increase the total effective capacitance, but that would sacrifice the device's ability to startup quickly and operate under low-energy conditions.
 
 
 The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy, to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change.
