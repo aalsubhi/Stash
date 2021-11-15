@@ -28,12 +28,18 @@ Once the individual capacitors are charged, \system diverts excess energy to the
 Using \system with minimal federated energy storage, devices can startup quickly under low harvested energy, and use excess energy to extended operation when energy is scarce. 
 
 
-While \system uses the charge control and energy redirection techniques  can be used with a central storage to benefit from excess energy; however, the device loses its ability to start up quickly since the centralized capacitor must be large enough to complete all required tasks; contributing to long charging times under insufficient energy harvesting and important events may be missed. 
+In this paper, we use \system to enhance devices using federated energy storage, but the approach is not limited to federated designs. 
 %
-And even if the central energy bank is able to start eventually under this condition, it suffers from unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}.
+A device with centralized MCU and peripheral energy storage could also use \system for storing excess energy; however, centralized designs nearly always result in larger main capacitors and inherently longer startup times.
 %
-Figure~\ref{fig:SlushCap_design} shows an overview of federated energy storage architecture~(UFOP)~\cite{jhester:ufop:sensys} beside \system approach to store the excess energy. 
-The UFOP hardware architecture has four core components:
+This would reduce the benefit of using \system.
+
+
+%
+And even if the central energy bank is able to start eventually under this condition, it suffers from unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}. \hey{I feel like this sentence is just retelling the UFoP paper. I think we can remove it. Agree?}
+%
+Figure~\ref{fig:SlushCap_design} shows an overview of federated energy storage architecture~(UFOP)~\cite{jhester:ufop:sensys} using the \system approach to store excess energy. 
+The UFoP hardware architecture has four core components:
  
    \noindpar{Energy Harvesting}:  This unit scavenges energy from different sources (e.g, solar, thermal, radio frequency (RF), and kinetic energy) and  converts it to electric direct current (DC) to power the system.
    
