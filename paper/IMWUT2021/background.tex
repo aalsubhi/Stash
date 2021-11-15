@@ -17,7 +17,7 @@ Intermittent operation makes devices more difficult to design, program, debug, a
 
 
 Conventional wisdom favors larger capacitors that store more energy, and large capacitors do have advantages.
-They allow devices to run longer without harvesting more energy,  perform more complicated tasks without fear of being interrupted by a power outage, and avoid some power outages altogether.
+They allow devices to run longer without harvesting more energy, perform more complicated tasks without fear of being interrupted by a power outage, and avoid some power outages altogether.
 Unfortunately, larger capacitors also have drawbacks. 
 They have a large leakage (wasting energy), take longer to charge and recover from power outages. 
 When harvested energy is scarce and sporadic, a larger capacitor may cause a device to miss important events or just never charge up enough for the device to turn on.
@@ -47,7 +47,7 @@ The device would need to expend energy to predict energy harvesting conditions i
 
 \noindpar{Excess energy is not utilized efficiently:} 
 When energy is abundant, and the device harvests more energy than it needs, that excess energy is often wasted.
-With Capybara~\cite{colin2018reconfigurable}, we could increase the capacitor size, but that would sacrifice the device's ability to startup quickly and operate under low-energy conditions. 
+With UFoP~\cite{jhester:ufop:sensys}, we could increase the first-stage capacitor size, and with Capybara~\cite{colin2018reconfigurable}, we could increase the total effective capacitance, but that would sacrifice the device's ability to startup quickly and operate under low-energy conditions. 
 
 
 The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy, to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change.
