@@ -138,7 +138,7 @@ When the radio is not available, it will continue to gather data, keeping up to 
 %
 Once the queue is full, each new reading is added to the front of the queue and the oldest reading is discarded.  
 
-\noindpar{Main capacitor} prior to estimating the minimum capacitor size for the MCU, we need to calculate the amount of energy the MCU consumes while performing various tasks ($E_{M}$) that including MCU active energy $E_{M\_active}$ during system initialization, getting/processing/storing sensor readings, and sending data to the radio peripheral  as well as  charging CusTARD ($E_{CusTARD}$), and any bypass capacitor ($E_{M\_bypass}$) as following:
+\noindpar{Main capacitor:} Prior to estimating the minimum capacitor size for the MCU, we need to calculate the amount of energy the MCU consumes while performing various tasks ($E_{M}$) that including MCU active energy $E_{M\_active}$ during system initialization, getting/processing/storing sensor readings, and sending data to the radio peripheral  as well as  charging CusTARD ($E_{CusTARD}$), and any bypass capacitor ($E_{M\_bypass}$) as following:
 
 $E_{M} =  E_{M\_active} + E_{CusTARD} + E_{M\_bypass} $
 
@@ -152,7 +152,7 @@ In order to avoid any underestimation that might result in incomplete tasks, the
 %
 We add a 20\% tolerance to the estimated capacitor, resulting in a~\SI{14.4}{\micro\farad}.
 
-\noindpar{Peripherals capacitors} We calculate the minimum dedicated capacitor for each peripheral ($C _{p}$) (temperature sensor and radio) in the same way as we calculate the main capacitor. 
+\noindpar{Peripherals capacitors:} We calculate the minimum dedicated capacitor for each peripheral ($C _{p}$) (temperature sensor and radio) in the same way as we calculate the main capacitor. 
 %
 Instead of using the on and off system voltage thresholds, we use the interrupt voltage level~($V_{int}$) indicating that the peripheral's capacitor is charged, and the voltage level when the peripheral stops operating~($V_{off}$), as in equation~\ref{peripheral_capacitor}.
 
@@ -161,11 +161,11 @@ C _{p} \ge  \frac{2E_{task}}{V_{int}^2 - V_{off}^2}
 \end{equation}
 
 
- \textbf {Sensor capacitor}: we calculate the sense energy task $E_{S} $  from equation~\ref{energy_task}, by using a~\SI{50}{\micro\ampere} current consumption (from the temperature sensor datasheet), a~\SI{2.2}{\volt} regulated voltage, and a~\SI{5.04}{\milli\second} (based on our measurement to get a single reading). 
+ \textbf {Sensor capacitor}: We calculate the sense energy task $E_{S} $  from equation~\ref{energy_task}, by using a~\SI{50}{\micro\ampere} current consumption (from the temperature sensor datasheet), a~\SI{2.2}{\volt} regulated voltage, and a~\SI{5.04}{\milli\second} (based on our measurement to get a single reading). 
 %
 We use the estimated sense energy $E_{S} =~\SI{554.4}{\nano\joule}$ in equation~\ref{peripheral_capacitor} where the temperature sensor interrupt threshold is~\SI{3.2}{\volt} and its shutdown voltage is 2.7 V, resulting in~\SI{375.86}{\nano\farad} capacitor to complete the sensing task. To compensate for the capacitor tolerance, we use a~ \textbf {\SI{420}{\nano\farad}}.
 
- \textbf  {Radio capacitor}: for calculating the minimum capacitor size for the radio, we compute the total amount of energy~($E_{R}$) the radio consumes during charging its bypass capacitor~($E_{R\_bypass} $), initialization~($E_{R\_init}$), and sending a packet~($E_{send}$) as following:
+ \textbf  {Radio capacitor}: For calculating the minimum capacitor size for the radio, we compute the total amount of energy~($E_{R}$) the radio consumes during charging its bypass capacitor~($E_{R\_bypass} $), initialization~($E_{R\_init}$), and sending a packet~($E_{send}$) as following:
 
 $E_{R} = E_{R\_bypass} + E_{R\_init} + E_{send} $
 
@@ -225,9 +225,9 @@ To compensate for the capacitor tolerance we use~\SI{18}{\micro\farad}.
 
 Although \system is combined with minimal federated energy guarantees an early start up under low harvested energy conditions, choosing the appropriate storage option (minimal or large centralized/federated) depends on the harvested conditions.  We want to show the advantage of using federated energy over the centralized option in terms of charging time. 
 
-  For example application 1 requires a minimum \SI{291.32}{\micro\farad} central capacitor  to complete all tasks that consums \SI{302.98}{\micro\joule}.  By compensating for a 20\% capacitor tolerance, the system required at least \SI{349.58}{\micro\farad} 
+  For example application 1 requires a minimum \SI{291.32}{\micro\farad} central capacitor  to complete all tasks that consumes~\SI{302.98}{\micro\joule}.  By compensating for a 20\% capacitor tolerance, the system required at least \SI{349.58}{\micro\farad} 
   
- The capacitor charging time from \SI{0}{\volt} to the system/peripheral on voltage level $V_{on/INT}$ for the estimated capacitor under harvesting voltage level ($V_{h}$) can be calculated using equation~\ref{charging_time_from_0V} and charging time for the next cycle can be calculated using equation~\ref{charging_time_next_cycle}
+ The capacitor charging time from \SI{0}{\volt} to the system/peripheral on voltage level $V_{on/int}$ for the estimated capacitor under harvesting voltage level ($V_{h}$) can be calculated using equation~\ref{charging_time_from_0V} and charging time for the next cycle can be calculated using equation~\ref{charging_time_next_cycle}
  \begin{equation} \label{charging_time_from_0V}
 t  = -R*C*ln (1- \frac{V_{on/int}}{V_{h}})
 \end{equation}
