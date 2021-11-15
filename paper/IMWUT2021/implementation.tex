@@ -1,14 +1,13 @@
 \section{Implementation}
 \label{sec:implementation}
-In order to evaluate the efficacy of our approach we implement \system as an extension and peripheral to Flicker hardware platform~\cite{hester2017flicker}.
+In order to evaluate the efficacy of our approach we implement \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
 %why did we use flicker?
-Flicker provides an ideal starting point for \system evaluation since it is coupled with the necessary hardware components to operate using harvested energy and supports federated energy.
-Furthermore, Flicker's modularity allows us to use two different sensors peripherals to support two applications without changing the core computation board and common peripherals like radio and \system.
+Flicker provides an ideal starting point for evaluating \system since it is designed for energy harvesting and batteryless operation, with built-in support for federated energy storage.
+Flicker's modular peripheral interface allows us to use two different sensor peripherals to support two applications without changing the core computation board and common peripherals like radio and \system.
 
-Flicker also provides  CusTARD~\cite{hester2016persistent} to track time during power failures, when the system's internal clocks are not working.
-Majority of intermittent sensors use a fixed sampling rate. And, without time keeping, one of two scenarios could happen.
-First, Over-sampling, which results when the system reboots and samples a sensor reading, thereby wasting energy in getting samples instead of completing other tasks.
-The other scenario is Under-sampling, marked by extended sampling interval since the internal timer is completely off during power loss.
+Flicker also includes the CusTARD~\cite{hester2016persistent} capacitive timekeeper to track time during power failures when the system's internal clocks are not working.
+%
+Maintaining a sense of time is critical for most intermittent sensors --- whether they use fixed or variable sampling rates --- to make sense of the gathered data and avoid two problematic conditions: over-sampling (where the device reboots and samples a sensor too soon, wasting energy on extra samples at the expense of other tasks) and under-sampling (gathering too few samples due to inaccurately estimating delays).
 
 \begin{figure}[ht]
   \centering
@@ -19,12 +18,22 @@ The other scenario is Under-sampling, marked by extended sampling interval since
 \end{figure}
 
 %what custom boards did we use?
-We customize the radio, sensor, and \system boards as Flicker peripherals as shown in Figure~\ref{fig:Stash_board} to use static charging thresholds, thereby eliminating the latency caused by setting up the charging thresholds leading to miss the energy burst when it comes at the same time of the system rebooting, since Flicker uses a dynamic ones that required to be adjusted during run time. \note{This statement seem to be long. It could be rephrased/summarized - SB}
+We configure the radio, sensor, and \system boards as Flicker peripherals as shown in Figure~\ref{fig:Stash_board}.
+%
+While Flicker supports dynamic software-configurable charging thresholds for ease of prototyping, we configure the platform to use fixed charging thresholds to reduce runtime energy overhead and latency during device reboots.
+%
 Flicker's compute core board consists of MSP430FR5989 with integrated \SI{128}KB FRAM. %\hey{Is this information in the Flicker paper that you cited above? yes it mentioned in the implementation section -AA.}
-This microcontroller consumes \SI{100}{\micro\ampere\/\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode (LPM3) when the Low-Power Low-Frequency Internal Clock (VLO) is used for periodic wakeups.
+This microcontroller consumes \SI{100}{\micro\ampere\/\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode~(LPM3) when the Low-Power Low-Frequency Internal Clock~(VLO) is used for periodic wakeups.
+%
+For convenience, we implement \system as a custom Flicker peripheral, which simply plugs into the compute core. 
+%
+This board is \SI{13}{\milli\meter}~x~\SI{28}{\milli\meter}, costs \$\SI{14.00} due to small-quantity pricing, and includes additional components (trimmer potentiometers) that are useful for prototyping and evaluation.
+%
+These components allow us to easily adjust charging and overvoltage protection thresholds to fit the needs of our two applications using a single board.
+%
+In a production device, the potentiometers would be replace by smaller, cheaper, fixed resistors.
+\system components would also be integrated into the device's existing board(s), resulting in minimal added cost and bulk.
 
-\system PCB board interfaces with Flicker's charging controller, leading to an increase in the board size and cost. \note{Is the last part of this statement really needed? -SB}
-The current \system board is \SI{13}{\milli\meter} x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by a half when integrating \system into a custom board. Also, more  \system board size reduction can be achieved by replacing the trimmer potentiometers by fixed surface mount resistors. We use these trimmer potentiometers to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications.
 
 The charging controller unit in \system prioritizes the charge in a cascading order, an MIC841 chip charges the main capacitor first at \SI{2.7}{\volt}.
 The sensor capacitor charges next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
