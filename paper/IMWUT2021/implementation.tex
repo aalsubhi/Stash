@@ -1,43 +1,32 @@
 \section{Implementation}
 \label{sec:implementation}
-In order to evaluate the efficacy of our approach we implement \system as an extension and peripheral to Flicker hardware platform~\cite{hester2017flicker}. 
+In order to evaluate the efficacy of our approach we implement \system as an extension and peripheral to Flicker hardware platform~\cite{hester2017flicker}.
 %why did we use flicker?
-Flicker provides an ideal starting point for \system evaluation since it is coupled with the necessary hardware components to operate using harvested energy and supports federated energy. 
-%
-Furthermore,  Flicker's modularity allows us to use two different sensors peripherals to support two applications without changing the core computation board and common peripherals like radio and \system. 
+Flicker provides an ideal starting point for \system evaluation since it is coupled with the necessary hardware components to operate using harvested energy and supports federated energy.
+Furthermore, Flicker's modularity allows us to use two different sensors peripherals to support two applications without changing the core computation board and common peripherals like radio and \system.
 
-Flicker also provides  CusTARD~\cite{hester2016persistent} to track time during power failures when the system internal clocks are not working. 
-%
-Most of the intermittent sensors use a fixed sampling rate. Without the time keeping, one of the two scenarios could happen. 
-%
-Over-sampling whenever the system reboots would get a sensor reading, wasting energy in getting more samples instead of spending it to complete other tasks. 
-%
-The other scenario is under-sampling, the sampling interval will be extended since the internal timer is completely off during power loss.
+Flicker also provides  CusTARD~\cite{hester2016persistent} to track time during power failures, when the system's internal clocks are not working.
+Majority of intermittent sensors use a fixed sampling rate. And, without time keeping, one of two scenarios could happen.
+First, Over-sampling, which results when the system reboots and samples a sensor reading, thereby wasting energy in getting samples instead of completing other tasks.
+The other scenario is Under-sampling, marked by extended sampling interval since the internal timer is completely off during power loss.
 
 \begin{figure}[ht]
   \centering
   % include first image
-  \includegraphics[width=0.49\textwidth]{figs/Stash_board.pdf}  
+  \includegraphics[width=0.49\textwidth]{figs/Stash_board.pdf}
   \caption{Flicker device equipped to \system board, temperature sensor and communicate via radio.}
   \label{fig:Stash_board}
 \end{figure}
 
 %what custom boards did we use?
-We customize the radio, sensor, and \system boards as Flicker peripherals as shown in Figure~\ref{fig:Stash_board} to use static charging thresholds eliminating the latency caused by setting up the charging thresholds leading to miss the energy burst when it comes at the same time of the system rebooting, since Flicker uses a dynamic ones that required to be adjusted during run time. 
-%
+We customize the radio, sensor, and \system boards as Flicker peripherals as shown in Figure~\ref{fig:Stash_board} to use static charging thresholds, thereby eliminating the latency caused by setting up the charging thresholds leading to miss the energy burst when it comes at the same time of the system rebooting, since Flicker uses a dynamic ones that required to be adjusted during run time. \note{This statement seem to be long. It could be rephrased/summarized - SB}
 Flicker's compute core board consists of MSP430FR5989 with integrated \SI{128}KB FRAM. %\hey{Is this information in the Flicker paper that you cited above? yes it mentioned in the implementation section -AA.}
 This microcontroller consumes \SI{100}{\micro\ampere\/\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode (LPM3) when the Low-Power Low-Frequency Internal Clock (VLO) is used for periodic wakeups.
-%
 
-\system PCB board interfaces with Flicker's charging controller, leading to an increase in the board size and cost. The current \system board is \SI{13}{\milli\meter} x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by a half when integrating \system into a custom board. Also, more  \system board size reduction can be achieved by replacing the trimmer potentiometers by fixed surface mount resistors. We use these trimmer potentiometers to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications.
+\system PCB board interfaces with Flicker's charging controller, leading to an increase in the board size and cost. \note{Is the last part of this statement really needed? -SB}
+The current \system board is \SI{13}{\milli\meter} x \SI{28}{\milli\meter} and it costs \$\SI{14.00}. The size can be reduced by a half when integrating \system into a custom board. Also, more  \system board size reduction can be achieved by replacing the trimmer potentiometers by fixed surface mount resistors. We use these trimmer potentiometers to set up the charging and the overvoltage protection thresholds in \system to be adjustable for both applications.
 
-The charging controller unit in \system prioritizes the charge in cascading method,  an MIC841 chip is used to start charge the main capacitor first at \SI{2.7}{\volt}. 
-%
-The sensor capacitor charge next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
-%
-Then the CC1101 radio capacitor charges at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}. 
-%
+The charging controller unit in \system prioritizes the charge in a cascading order, an MIC841 chip charges the main capacitor first at \SI{2.7}{\volt}.
+The sensor capacitor charges next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
+Then the CC1101 radio capacitor charges at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}.
 Lastly, \system capacitor charges at \SI{3.9}{\volt} and the overvoltage protection is activated at \SI{5}{\volt}.% \hey{\textbf{motivation!} it's not clear why you're sharing these numbers. Justify your text.}\note{I tried to show that the priority of charging for each system peripheral-AA}
-
-
-
