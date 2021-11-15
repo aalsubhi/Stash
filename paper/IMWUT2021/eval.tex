@@ -7,11 +7,21 @@ In this section, we evaluate how well \system accomplishes this goal for two dif
 For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces and emulate the surfaces for each experimental run.
 
 
-\noindpar{Hardware Configurations.} Throughout our evaluation, we compare SmallUFoP+\system to two different hardware configurations: \textit{SmallUFoP} and \textit{LargeUFoP}.
-Our selection of \system capacitor size as well as the minimum capacitors for the \textit{SmallUFoP} configuration follows the guideline that we discussed in~\ref{sec:system}. In contrast, we increase all capacitor sizes in the \textit{LargeUFoP} configuration. 
-Both configurations use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary in the size of the federated capacitors. In the synthetic energy trace experiments, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively. In the real energy traces experiment,  \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
+\noindpar{Hardware Configurations.} Throughout our evaluation, we compare three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~\textit{LargeUFoP}, and the SmallUFoP configuration augmented with \system.
+For the \textit{SmallUFoP} configuration, we selected the smallest acceptable capacitor sizes, using the guidelines that we discussed in~\ref{sec:system}. 
+%
+In contrast, for the \textit{LargeUFoP} configuration we increase all capacitor sizes. \hey{add some explanation about why you did this. Why did you add what you added? Why distribute the extra storage throughout?}
+Both configurations use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary in the size of the federated capacitors. 
+%
+In the synthetic energy trace experiments, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively. 
+In the real energy traces experiment,  \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
+\hey{You need to justify your decisions here. Why are you using different capacitor sizes for each set of experiments? It sounds from the text like it is due to the energy traces. I think it was actually due to the needs of each application. Right now, it just sounds arbitrary, and a little fishy. All of your decisions need to make sense.}
 
-The \textit{SmallUFoP+\system} configuration is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and  \SI{322}{\micro\farad} capacitor for synthetic and real energy traces experiments respectively. The total capacitance in SmallUFoP+\system is equivalent to the LargeUFoP setting in both experiments.
+The \textit{SmallUFoP+\system} configuration is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and \SI{322}{\micro\farad} capacitor for synthetic and real energy traces experiments respectively. 
+%
+\hey{again, make it clear why you are differentiating --- it's not because of the traces. It's because of the application? Arbritrary numbers with no explantation is NOT your friend.}
+%
+The total capacitance in SmallUFoP+\system is equivalent to the LargeUFoP setting in both experiments.
 %
 To eliminate the effects of manufacturing and other board-to-board variations, we used the same Flicker compute core, radio, and sensor peripherals for all configurations and varied only the capacitor sizes and the presence of the \system peripheral.
 %
