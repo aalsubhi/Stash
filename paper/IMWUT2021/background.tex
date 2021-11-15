@@ -4,48 +4,48 @@
 
 Batteryless, energy-harvesting computing devices have a peculiar relationship with energy.
 %
-They operate entirely on environmental harvested energy, which often varies widely and unpredictably, and they typically store very little of the energy they collect, in capacitors that are many orders of magnitude smaller than a typical rechargeable battery.
+They operate entirely on environmental harvested energy, which often varies widely and unpredictably, and they typically store very little of the energy they collect in capacitors that are many orders of magnitude smaller than a typical rechargeable battery.
 %
-And, unlike traditional battery-powered devices, changes in harvested energy or the size of a batteryless sensor device's storage capacitor can have a dramatic impact on when the device will be able to turn on, what data it can gather, and what tasks it can perform.
+And, unlike traditional battery-powered devices, changes in harvested energy or the size of a batteryless device's storage capacitor can have a dramatic impact on when the device will be able to turn on, what data it can gather, and what tasks it can perform.
 %
-A device may operate continuously when energy is abundant, and not at all, when energy is scarce.
-Often, devices operate intermittently, saving up energy to perform tasks during short periods of active computation, punctuated by sporadic power outages.
+A device may operate continuously when energy is abundant, and not at all when energy is scarce.
+Devices often operate intermittently, saving up energy to perform tasks during short periods of active computation, punctuated by sporadic power outages.
 
 
 
-Intermittent operation makes devices more difficult to design, program, debug, and deploy, and while a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a particular device is still a challenging task.
+Intermittent operation makes batteryless devices more difficult to design, program, debug, and deploy. While a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a particular device is still a challenging task.
 
 
 Conventional wisdom favors larger capacitors that store more energy, and large capacitors do have advantages.
 They allow devices to run longer without harvesting more energy, perform more complicated tasks without fear of being interrupted by a power outage, and avoid some power outages altogether.
 Unfortunately, larger capacitors also have drawbacks.
-They have a large leakage (wasting energy), take longer to charge and recover from power outages.
+They have a large leakage (wasting energy), and take longer to charge and recover from power outages.
 When harvested energy is scarce and sporadic, a larger capacitor may cause a device to miss important events or just never charge up enough for the device to turn on.
 
 
 In contrast, smaller capacitors charge more quickly, allowing the devices that use them to turn on quickly and start sampling sensors and detecting events, even at lower energy levels.
 %
 But, these benefits come at a cost.
-Devices with smaller capacitors store less energy, are less reliable and more likely to lose power with every short-lived dip in harvested energy.
+Devices with smaller capacitors store less energy, are less reliable, and more likely to lose power with every short-lived dip in harvested energy.
 
 
-This tension between responsiveness and fast charging (smaller capacitors) and more reliability and complicated tasks (larger capacitors) leaves device designers to choose capacitor sizes that match their computational tasks and the energy harvesting conditions they expect their devices to encounter when deployed.
+This tension between responsiveness and fast charging (smaller capacitors) and more reliability and ability to complete more complicated tasks (larger capacitors) leaves device designers to choose capacitor sizes that match their computational tasks and the energy harvesting conditions they expect their devices to encounter when deployed.
 Determining per-task energy requirements is challenging.
-Predicting future energy harvesting is often impossible, and when energy harvesting conditions are highly variable, there is likely no single capacitor size that will work well all of the time.
+Predicting future energy harvesting is often impossible, and when energy harvesting conditions are highly variable, there is likely no single capacitor size that will optimally work well all of the time.
 
 
 Federated energy storage techniques, like UFoP~\cite{jhester:ufop:sensys}, distribute energy storage among device components.
-The device's main processor and individual peripherals (like sensors and radios) each have their own capacitor, and those capacitors are charged in priority order, which allows the device to start up quickly, while allowing more power-hungry components to charge up enough to be used.
+A device's main processor and individual peripherals (like sensors and radios) each have their own capacitor, and those capacitors are charged in priority order, which allows the device to start up quickly, while allowing more power-hungry components to charge up enough to be used.
 UFoP allows for faster startup times, but still uses fixed capacitor sizes that may work better or worse under different energy harvesting conditions.
 
 Capybara~\cite{colin2018reconfigurable}, another multi-capacitor energy management approach, uses a switchable bank of capacitors to effectively create a variable-sized capacitor.
 At runtime, the processor can adjust the size of the variable capacitor, reducing capacitance to provide faster start times when shorter tasks are required, and increasing capacitance when the device wants to perform longer computational tasks.
 While Capybara focused completely on accomodating program tasks and ignored the impact of energy harvesting conditions, this runtime-adjustable capacitor would allow a device to adjust its energy storage capacity in response to changing energy harvesting conditions.
 Unfortunately, adjusting energy capacity in Capybara requires its MCU be powered on.
-The device would need to expend energy to predict energy harvesting conditions in software, and mispredictions (like setting the capacitance too large) could produce long delays before the device would be able to adapt.
+A Capybara enabled device would need to expend energy to predict energy harvesting conditions in software, and mispredictions (like setting the capacitance too large) could produce long delays before the device would be able to adapt.
 
 
-\noindpar{Excess energy is not utilized efficiently:} \note{Do we really need this title part, if not I would suggest we remove it. It looks like it's lacking something}
+\noindpar{Excess energy is not utilized efficiently:} \note{Do we really need this title part, if not I would suggest we remove it. It looks like it's lacking something} \note{I agree this title could be removed, if not, I would find a way to separate the last sentence about the focus of the paper from this section to really emphasize the point -Nt}
 When energy is abundant, and the device harvests more energy than it needs, that excess energy is often wasted.
 With UFoP~\cite{jhester:ufop:sensys}, we could increase the first-stage capacitor size, and with Capybara~\cite{colin2018reconfigurable}, we could increase the total effective capacitance, but that would sacrifice the device's ability to startup quickly and operate under low-energy conditions.
 
