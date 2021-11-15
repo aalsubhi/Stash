@@ -15,18 +15,20 @@ To overcome the rigidity in the state of the art for managing the harvested ener
 %
 \system is a simple change to how we store energy that has significant benefits.
 %
-Instead of increasing the size of the device's total capacitance (or first-stage capacitor in UFoP), \system uses an extra capacitor that is dedicated to storing excess energy when available, and making that energy available during periods of needed. 
+Instead of increasing the size of the device's total capacitance (or first-stage capacitor in UFoP), \system uses an extra capacitor that is dedicated to storing excess energy when available and making that energy available during periods of energy scarcity. 
+\hey{I feel like there's a point that we're not getting through here as well as we could, though I'm not 100\% sure how best to weave it in (I tried a bit in previous sections). The crux of \system is the question of how should we add more storage to a device? Traditional approach -- add to the total capacitance or first-stage capacitor. Stash -- add it to the end (after everything else is charged). That's really what we're evaluating here.}
 
 
-\system extends the prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys}, in which each device's processor core and peripherals have their own individual storage capacitors, along with a charge controller that routes energy to different capacitors. 
+\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys}, in which each device's processor core and peripherals have their own individual storage capacitors, along with a charge controller that routes energy to different capacitors. 
 %
-\system requires minimal federated energy storage to allow intermittent sensors to quickly turn on core functionality (like the main processor), while waiting for other components (\ie sensors, radios) to charge up enough to be used. 
+MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor), while waiting for other components (\ie sensors, radios) to charge up enough to be used. 
 %
-After charging these individual capacitors, \system stores excess energy in the dedicated \system capacitor and uses it to extend device operation when when energy is scarce. 
+Once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor and uses it to extend device operation when energy becomes scarce. 
 %
 Using \system with minimal federated energy storage, devices can startup quickly under low harvested energy, and use excess energy to extended operation when energy is scarce. 
-%
-\system can be used with a central storage to benefit from excess energy; however, the device loses its ability to start up quickly since the centralized capacitor must be large enough to complete all required tasks; contributing to long charging times under insufficient energy harvesting and important events may be missed. 
+
+
+While \system uses the charge control and energy redirection techniques  can be used with a central storage to benefit from excess energy; however, the device loses its ability to start up quickly since the centralized capacitor must be large enough to complete all required tasks; contributing to long charging times under insufficient energy harvesting and important events may be missed. 
 %
 And even if the central energy bank is able to start eventually under this condition, it suffers from unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}.
 %
