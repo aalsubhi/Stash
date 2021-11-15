@@ -6,7 +6,7 @@
   % include first image
   \includegraphics[width=0.49\textwidth]{figs/SlushCap.pdf}
   \caption{
-Federated energy~(UFOP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in IoT devices.  \system approach expands the UFOP  by adding a large capacitor (\system~Cap) to store excess energy for scarce time use beside overvoltage protection with a very low power overhead as highlighted in the graph.
+Federated energy~(UFoP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in IoT devices.  \system approach expands the UFoP  by adding a large capacitor (\system~Cap) to store excess energy for scarce time use beside overvoltage protection with a very low power overhead as highlighted in the graph.
   }
   \label{fig:SlushCap_design}
 \end{figure}
@@ -36,7 +36,7 @@ This would reduce the benefit of using \system.
 
 
 %
-And even if the central energy bank is able to start eventually under this condition, it suffers from unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}. \hey{I feel like this sentence is just retelling the UFoP paper. I think we can remove it. Agree?}
+And even if the central energy bank is able to start eventually under this condition, it suffers from unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}. \hey{I feel like this sentence is just retelling the UFOP paper. I think we can remove it. Agree?}
 %
 Figure~\ref{fig:SlushCap_design} shows an overview of federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} using the \system approach to store excess energy.
 The UFoP hardware architecture has four core components:
@@ -236,17 +236,17 @@ To compensate for the capacitor tolerance we use~\SI{18}{\micro\farad}.
 
 \subsection{Charging time:}
 
-Although \system is combined with minimal federated energy guarantees an early start up under low harvested energy conditions, choosing the appropriate storage option (minimal or large centralized/federated) depends on the harvested conditions.  We want to show the advantage of using federated energy over the centralized option in terms of charging time.
+Although \system is combined with minimal federated energy guarantees an early start up under low harvested energy conditions, choosing the appropriate storage option (minimal or large centralized/federated) depends on the harvested conditions.  We want to show the advantage of using federated energy over the centralized option theoretically in terms of charging time.
 
-  For example application 1 requires a minimum \SI{291.32}{\micro\farad} central capacitor  to complete all tasks that consumes~\SI{302.98}{\micro\joule}.  By compensating for a 20\% capacitor tolerance, the system required at least \SI{349.58}{\micro\farad}
+  For example temperature sensing application requires a minimum \SI{291.32}{\micro\farad} central capacitor  to complete all tasks that consumes~\SI{302.98}{\micro\joule}.  By compensating for a 20\% capacitor tolerance, the system required at least \SI{349.58}{\micro\farad}
 
  The capacitor charging time from \SI{0}{\volt} to the system/peripheral on voltage level $V_{on/int}$ for the estimated capacitor under harvesting voltage level ($V_{h}$) can be calculated using equation~\ref{charging_time_from_0V} and charging time for the next cycle can be calculated using equation~\ref{charging_time_next_cycle}
  \begin{equation} \label{charging_time_from_0V}
-t  = -R*C*ln (1- \frac{V_{on/int}}{V_{h}})
+t  = -RC ln (1- \frac{V_{on/int}}{V_{h}})
 \end{equation}
 
  \begin{equation} \label{charging_time_next_cycle}
-t  = -R*C*ln (1- \frac{V_{h} - V_{on/int}}{V_{h} - V_{off}})
+t  = -RC ln (1- \frac{V_{h} - V_{on/int}}{V_{h} - V_{off}})
 \end{equation}
 
 To show how the charging time is effected by each energy storage option ( minimum federated and centralized) under different harvesting conditions (not considering the leakage) and using application 1, we assumed that the two harvested conditions, the harvester produces the same voltage(\SI{3.7}{\volt}) and different current in each condition.

@@ -10,19 +10,21 @@ For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surface
 \noindpar{Hardware Configurations.} Throughout our evaluation, we compare three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~\textit{LargeUFoP}, and the SmallUFoP configuration augmented with \system.
 For the \textit{SmallUFoP} configuration, we selected the smallest acceptable capacitor sizes, using the guidelines that we discussed in~\ref{sec:system}. 
 %
-In contrast, for the \textit{LargeUFoP} configuration we increase all capacitor sizes. \hey{add some explanation about why you did this. Why did you add what you added? Why distribute the extra storage throughout?}
+In contrast, for the \textit{LargeUFoP} configuration we increase all capacitor sizes  to make the total capacitance equivalent to the SmallUFoP+\system setting.
+
+%\hey{add some explanation about why you did this. Why did you add what you added? Why distribute the extra storage throughout?_resolved AA}
 Both configurations use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary in the size of the federated capacitors. 
 %
-In the synthetic energy trace experiments, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively. 
-In the real energy traces experiment,  \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
-\hey{You need to justify your decisions here. Why are you using different capacitor sizes for each set of experiments? It sounds from the text like it is due to the energy traces. I think it was actually due to the needs of each application. Right now, it just sounds arbitrary, and a little fishy. All of your decisions need to make sense.}
+For the temperature sensing application, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively. 
+For the realtime human activity monitoring,  \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
+%\hey{You need to justify your decisions here. Why are you using different capacitor sizes for each set of experiments? It sounds from the text like it is due to the energy traces. I think it was actually due to the needs of each application. Right now, it just sounds arbitrary, and a little fishy. All of your decisions need to make sense._resolved AA}
 
-The \textit{SmallUFoP+\system} configuration is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and \SI{322}{\micro\farad} capacitor for synthetic and real energy traces experiments respectively. 
+The \textit{SmallUFoP+\system} configuration is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and \SI{322}{\micro\farad} capacitor for the temperature sensing  and the realtime human activity monitoring applications respectively. 
 %
-\hey{again, make it clear why you are differentiating --- it's not because of the traces. It's because of the application? Arbritrary numbers with no explantation is NOT your friend.}
+%\hey{again, make it clear why you are differentiating --- it's not because of the traces. It's because of the application? Arbritrary numbers with no explantation is NOT your friend._resolved AA}
 %
-The total capacitance in SmallUFoP+\system is equivalent to the LargeUFoP setting in both experiments.
-\hey{this is important. I think you want to mention or allude to it earlier, because it answers some of my prior questions. Whenever possible you want to lead with motivation. When the reader hears about WHAT you did, it should make perfect sense to them WHY you did it. Even if they have to wait 3--4 sentences for the explanation they will be annoyed during the brief period during which they don't understand your reasoning.}
+
+%\hey{this is important. I think you want to mention or allude to it earlier, because it answers some of my prior questions. Whenever possible you want to lead with motivation. When the reader hears about WHAT you did, it should make perfect sense to them WHY you did it. Even if they have to wait 3--4 sentences for the explanation they will be annoyed during the brief period during which they don't understand your reasoning._resolved AA}
 %
 To eliminate the effects of manufacturing and other board-to-board variations, we use the same Flicker compute core, radio, and sensor peripherals for all configurations and vary only the capacitor sizes and the presence of the \system peripheral.
 %
@@ -59,7 +61,7 @@ Sensor coverage captures both the amount of work performed (number of sensor rea
 
 In our experiments, we use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be \emph{covered} by the reading.
 %
-An internal timer is used to time sensor readings, and a CusTARD-style capacitive timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. \hey{is it CusTARD-style or CusTARD? Earlier in the paper, we mention that Flicker has CusTARD on it. Need to keep those wording's consistent.}
+An internal timer is used to time sensor readings, and CusTARD timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. %\hey{is it CusTARD-style or CusTARD? Earlier in the paper, we mention that Flicker has CusTARD on it. Need to keep those wording's consistent._resolved AA}
 %
 To provide redundancy in case of packet loss, each radio packet contains the most recent six readings along with their timestamps. 
 %
@@ -67,8 +69,8 @@ Using both the node-assigned and base station-assigned timestamps we map each re
 
 %
 
-\subsection{Synthetic Energy Trace Experiments}
-\hey{I've been harping on this a bit, but I'm concerned about focusing these too much on the energy traces. It needs to be REALLY clear that these are driven by different applications.}
+\subsection{Indoor Temperature Sensing Experiments}
+%\hey{I've been harping on this a bit, but I'm concerned about focusing these too much on the energy traces. It needs to be REALLY clear that these are driven by different applications._resolved AA}
 In order to understand how energy harvesting conditions impact \system's performance, we evaluate our \system peripheral prototype with SmallUFoP using example solar energy traces with harvesting patterns that favor the strengths and weaknesses of different capacitor sizes. In this experiment, we use the indoor temperature sensing application we described in section~\ref{sec:system}. 
 %
 The purpose is both to provide intuition about how different harvesting characteristics impact device performance and to evaluate how well SmallUFoP+\system is able to adapt to those different scenarios.
@@ -219,8 +221,8 @@ And, in conditions where energy harvesting patterns change, SmallUFoP+\system gi
 \end{figure}
 
 
-\subsection{Real Energy Traces Experiment}
-In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFoP+\system head-to-head against SmallUFoP and LargeUFoP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use a continuous realtime human activity monitoring application we explained in section 4.
+\subsection{Real Time Activity Monitoring Experiment}
+In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFoP+\system head-to-head against SmallUFoP and LargeUFoP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use a continuous realtime human activity monitoring application we explained in section~\ref{sec:system}.
 
 \noindpar{Energy trace:} For this experiment, we recorded a 20-minute \iv surface using a body-worn Ekho. 
 We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.  
