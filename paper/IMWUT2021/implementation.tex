@@ -1,6 +1,6 @@
 \section{Implementation}
 \label{sec:implementation}
-In order to evaluate the efficacy of our approach we implement \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
+In order to evaluate the efficacy of our approach, we implement \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
 %why did we use flicker?
 Flicker provides an ideal starting point for evaluating \system since it is designed for energy harvesting and batteryless operation, with built-in support for federated energy storage.
 Flicker's modular peripheral interface allows us to use two different sensor peripherals to support two applications without changing the core computation board and common peripherals like radio and \system.
@@ -25,7 +25,7 @@ While Flicker supports dynamic software-configurable charging thresholds for eas
 Flicker's compute core board consists of MSP430FR5989 with integrated \SI{128}KB FRAM. %\hey{Is this information in the Flicker paper that you cited above? yes it mentioned in the implementation section -AA.}
 This microcontroller consumes \SI{100}{\micro\ampere\/\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode~(LPM3) when the Low-Power Low-Frequency Internal Clock~(VLO) is used for periodic wakeups.
 %
-For convenience, we implement \system as a custom Flicker peripheral, which simply plugs into the compute core. 
+For convenience, we implement \system as a custom Flicker peripheral, which simply plugs into the core computation board. 
 %
 This board is \SI{13}{\milli\meter}~x~\SI{28}{\milli\meter}, costs \$\SI{14.00} due to small-quantity pricing, and includes additional components (trimmer potentiometers) that are useful for prototyping and evaluation.
 %
@@ -37,5 +37,5 @@ In a production device, the potentiometers would be replaced by smaller, cheaper
 
 The charging controller unit in \system prioritizes the charge in a cascading order, an MIC841 chip charges the main capacitor first at \SI{2.7}{\volt}.
 The sensor capacitor charges next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
-Then the CC1101 radio capacitor charges at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}.
+Then, the CC1101 radio capacitor charges at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}.
 Lastly, \system capacitor charges at \SI{3.9}{\volt} and the overvoltage protection is activated at \SI{5}{\volt}.% \hey{\textbf{motivation!} it's not clear why you're sharing these numbers. Justify your text.}\note{I tried to show that the priority of charging for each system peripheral-AA}
