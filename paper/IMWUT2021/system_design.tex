@@ -242,11 +242,11 @@ Although \system is combined with minimal federated energy guarantees an early s
 
  The capacitor charging time from \SI{0}{\volt} to the system/peripheral on voltage level $V_{on/int}$ for the estimated capacitor under harvesting voltage level ($V_{h}$) can be calculated using equation~\ref{charging_time_from_0V} and charging time for the next cycle can be calculated using equation~\ref{charging_time_next_cycle}
  \begin{equation} \label{charging_time_from_0V}
-t  = -RC ln (1- \frac{V_{on/int}}{V_{h}})
+t  = -RC ln \left( 1- \frac{V_{on/int}}{V_{h}} \right)
 \end{equation}
 
  \begin{equation} \label{charging_time_next_cycle}
-t  = -RC ln (1- \frac{V_{h} - V_{on/int}}{V_{h} - V_{off}})
+t  = -RC ln \left( 1- \frac{V_{h} - V_{on/int}}{V_{h} - V_{off}} \right)
 \end{equation}
 
 To show how the charging time is effected by each energy storage option ( minimum federated and centralized) under different harvesting conditions (not considering the leakage) and using application 1, we assumed that the two harvested conditions, the harvester produces the same voltage(\SI{3.7}{\volt}) and different current in each condition.
