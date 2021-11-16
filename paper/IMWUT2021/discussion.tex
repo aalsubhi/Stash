@@ -1,8 +1,12 @@
 \section{Discussion \& Future Work}
 \label{sec:discussion}
-In this paper we present \system, a hardware-based energy management solution that allows intermittently-powered devices to flexibly take advantage of favorable harvesting conditions without additional latency overhead.
-Operating under both synthetic and real harvested energy, we establish that incorporating \system in intermittent systems provides the benefit of early startup time---similar to using small federated energy capacitors with fast charging capability and long execution time---a feature of large federated capacitors with access to abundant harvested energy.
-This flexibility allows intermittent systems that leverage \system to achieve wider sensing coverage when compared with systems that use small or large fixed capacitors.
+
+Incorporating \system with a small federated energy approach allows intermittently powered devices to take advantage of harvesting when conditions are favorable without adding disadvantages when they fluctuate.
+%
+ Operating under both synthetic and real harvested energy, using Stash with minimal federated energy storage gives both the benefit of early startup time---similar to using small federated energy capacitors with fast charging capability and long execution time---a feature of large federated capacitors with access to abundant harvested energy.
+ %
+
+This flexibility allows intermittent systems that leverage \system to achieve wider sensing coverage when compared with systems that use only small or large federated capacitors.
 
 \noindpar{Limitations:} There are a few limitations to the current reference design of \system.
 First, the energy stored in \system is not used when the harvester produces a voltage beyond the current voltage level of \system - this case is found in a steady high energy harvesting state.
@@ -18,11 +22,11 @@ Additionally, extra hardware is required to implement \system compared to using 
 SmallUFoP+\system is most useful for applications deployed in environments where harvested condition is changing very quickly and unpredictably.
 This pattern of harvesting can be found in computational RFID applications \eg inventory management, building and activity monitoring---where RF signals come in burst, as well as solar-powered mobile applications for human activity monitoring and animal tracking.
 
-On the other hand, the current \system prototype does not benefit applications deployed in environments with steady evergy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well lit area.
-We plan to extend \system to support such applications to complete extra work or perform on device machine learning without impacting the system main functionality using the extra energy accumulated in \system. \note{This sentence might need some reworking the portion about "on device machine learning" to the end was a bit confusing to me upon first read-NT}
+On the other hand, the current \system prototype does not benefit applications deployed in environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area.
+We plan to extend \system to support such applications to complete extra work or perform on-device machine learning without impacting the system main functionality using the extra energy accumulated in \system. %\note{This sentence might need some reworking the portion about "on device machine learning" to the end was a bit confusing to me upon first read-NT}
 
 \subsection{Future Work}
-We would like to extend our work to take advantage of the energy during periods of energy abundance to implement a run time adaptation (\eg increasing the sampling rate) and support on device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main task requirements of intermittently-powered systems.
+We would like to extend our work to take advantage of the energy during periods of energy abundance to implement a run time adaptation (\eg increasing the sampling rate) and support on-device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main task requirements of intermittently-powered systems.
 The current \system design uses a single large capacitor to store the excess harvested energy.
 We aim to extend it to use a multi-tier storage similar to the technique used in CHRT~\cite{de2020reliable}, where each hierarchy would begin to charge automatically when the previous one is fully charged.
 This way, the benefit of the excess energy would be maximized without affecting the early startup of the system or adding any extra complexity to the software system.
