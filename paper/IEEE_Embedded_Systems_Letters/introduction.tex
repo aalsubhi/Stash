@@ -1,0 +1,38 @@
+\section{Introduction}
+\label{sec:intro}
+% Intermittent sensors are great, but challenging!
+Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery}
+to gesture recognition for interactive interfaces~\cite{truong2018capband}.
+With variable and unpredictable energy harvesting patterns and tight resource constraints, they are also challenging to design.
+
+%The problem. Choosing the right capacitor sizes is difficult, even when using federated energy.
+%Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
+One challenge is tuning a device's energy storage.
+Energy harvesting is often difficult to predict, application requirements and behaviors evolve, and designers often don't know what size of storage capacitor (or capacitors) to use for each application and harvesting environment.
+Small changes in energy storage capacity can significantly impact a device or an application's performance~\cite{zhan2021exploring}, and the conventional intuition---that more energy storage is always better---is often wrong.
+
+
+For intermittent devices, the right storage size depends on both harvesting conditions and application needs.
+Larger capacitors can support longer tasks and do more work during their active periods, but they take longer to recover when they lose power, and may never charge up enough to turn on the device, during periods of low energy.
+In contrast, smaller capacitors charge more quickly, allowing devices to start up quickly and take advantage of low-energy situations or short bursts of energy.
+With less energy storage, a device's power outages are typically more frequent, periods of computation are shorter, and once fully-charged the device cannot leverage the excess energy available during peak harvesting times.
+The device's ideal capacitor size may vary over time as energy harvesting conditions change.
+
+%proposed solutions for power management in the batteryless systems:
+A few techniques aim to improve energy storage for intermittent devices.
+Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged but, with fixed-sized capacitors, UFoP users still face the same tradeoffs.
+Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned at runtime to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
+however, Capybara does not really consider the impact of dynamic and arbitrary nature of harvesting conditions, and its MCU must be active when reconfiguring the device's energy storage.
+This can delay reactions.
+When harvesting conditions change, the device can't make the needed adjustments until after it is fully charged based on its current storage setting.
+
+
+% this is the main motivation in stash
+None of these methods consider dynamic and variable energy harvesting conditions.
+Different devices will likely harvest different amounts of energy and have different ideal capacitor sizes.
+A mobile device's harvested energy may change dramatically and unpredictably over time.
+Similarly, a tree near a stationary solar-powered device can easily produce harvested energy that is unstable throughout the day and changes frequently from minute to minute.
+Current techniques approach dynamic energy harvesting conditions with static solutions, require developers to predict the unpredictable, and present an unnecessary decision between quick recovery and effectively using available energy.
+These storage-sizing decisions are almost guaranteed to produce suboptimal results for some devices at some point(s) in time.
+
+This paper addresses this issue with \system, a flexible energy storage approach that extends energy storage for times of energy abundance, without lengthening recovery times and allowing devices to take advantage of short bursts of harvested energy when energy is scarce.
