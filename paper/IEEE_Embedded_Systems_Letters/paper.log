@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2020.4.7)  13 JAN 2022 17:16
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2020.4.7)  13 JAN 2022 18:30
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -597,20 +597,7 @@ Underfull \vbox (badness 2126) has occurred while \output is active []
 
 )
 (./eval.tex [2 <./figs/SlushCap.pdf>]
-<figs/sporadic_low_15m_3mLow_3moff_t3.pdf, id=31, 505.89pt x 505.89pt>
-File: figs/sporadic_low_15m_3mLow_3moff_t3.pdf Graphic file (type pdf)
-<use figs/sporadic_low_15m_3mLow_3moff_t3.pdf>
-Package pdftex.def Info: figs/sporadic_low_15m_3mLow_3moff_t3.pdf  used on inpu
-t line 50.
-(pdftex.def)             Requested size: 206.39685pt x 206.3973pt.
-<figs/sporadic_high_15m_10shigh_40soff_t2.pdf, id=32, 505.89pt x 505.89pt>
-File: figs/sporadic_high_15m_10shigh_40soff_t2.pdf Graphic file (type pdf)
-<use figs/sporadic_high_15m_10shigh_40soff_t2.pdf>
-Package pdftex.def Info: figs/sporadic_high_15m_10shigh_40soff_t2.pdf  used on 
-input line 92.
-(pdftex.def)             Requested size: 206.39685pt x 206.3973pt.
- [3 <./figs/sporadic_low_15m_3mLow_3moff_t3.pdf>]
-<figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf, id=43, 505.
+<figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf, id=31, 505.
 89pt x 505.89pt>
 File: figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf Graphic
  file (type pdf)
@@ -618,23 +605,13 @@ File: figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf Graphic
 Package pdftex.def Info: figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40
 soff_t2.pdf  used on input line 118.
 (pdftex.def)             Requested size: 206.39685pt x 206.3973pt.
-<figs/IndoorActivity_t1.pdf, id=44, 505.89pt x 505.89pt>
-File: figs/IndoorActivity_t1.pdf Graphic file (type pdf)
-<use figs/IndoorActivity_t1.pdf>
-Package pdftex.def Info: figs/IndoorActivity_t1.pdf  used on input line 153.
-(pdftex.def)             Requested size: 206.39685pt x 206.3973pt.
- [4 <./figs/sporadic_high_15m_10shigh_40soff_t2.pdf> <./figs/hybird_low_high_20
-m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf>]) (./discussion.tex
+ [3]) (./discussion.tex
 Underfull \hbox (badness 1661) in paragraph at lines 182--1
 []\OT1/ptm/m/n/10 (+20) Across the whole 20-minute trace, Smal-l-U-FoP+Stash
  []
 
-) (./conclusions.tex) (./paper.bbl
-
-Package balance Warning: You have called \balance in second column
-(balance)                Columns might not be balanced.
-
-[5 <./figs/IndoorActivity_t1.pdf>])
+[4 <./figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf>])
+(./conclusions.tex) (./paper.bbl)
 
 FiXme Summary: Number of notes: 0,
 (FiXme)        Number of warnings: 0,
@@ -642,12 +619,12 @@ FiXme Summary: Number of notes: 0,
 (FiXme)        Number of fatal errors: 0,
 (FiXme)        Total: 0.
 
-[6] (./paper.aux) ) 
+[5] (./paper.aux) ) 
 Here is how much of TeX's memory you used:
- 11577 strings out of 480608
- 221277 string characters out of 5903631
- 680941 words of memory out of 5000000
- 27056 multiletter control sequences out of 15000+600000
+ 11556 strings out of 480608
+ 220414 string characters out of 5903631
+ 682941 words of memory out of 5000000
+ 27038 multiletter control sequences out of 15000+600000
  584234 words of font info for 254 fonts, out of 8000000 for 9000
  1147 hyphenation exceptions out of 8191
  62i,7n,100p,606b,751s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -660,10 +637,10 @@ usr/local/texlive/2020/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/
 texlive/2020/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2
 020/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2020/texmf-
 dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (6 pages, 170302 bytes).
+Output written on paper.pdf (5 pages, 152300 bytes).
 PDF statistics:
- 99 PDF objects out of 1000 (max. 8388607)
- 68 compressed objects within 1 object stream
+ 75 PDF objects out of 1000 (max. 8388607)
+ 51 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 36378 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 36363 words of extra memory for PDF output out of 42996 (max. 10000000)
 
