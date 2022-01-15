@@ -1,8 +1,7 @@
 \section{Introduction}
 \label{sec:intro}
 % Intermittent sensors are great, but challenging!
-Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery}
-to gesture recognition for interactive interfaces~\cite{truong2018capband}.
+Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery} to gesture recognition for interactive interfaces~\cite{truong2018capband}.
 With variable and unpredictable energy harvesting patterns and tight resource constraints, they are also challenging to design.
 
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy.
@@ -13,9 +12,9 @@ Small changes in energy storage capacity can significantly impact a device or an
 
 
 For intermittent devices, the right storage size depends on both harvesting conditions and application needs.
-Larger capacitors can support longer tasks and do more work during their active periods, but they take longer to recover when they lose power, and may never charge up enough to turn on the device, during periods of low energy.
-In contrast, smaller capacitors charge more quickly, allowing devices to start up quickly and take advantage of low-energy situations or short bursts of energy.
-With less energy storage, a device's power outages are typically more frequent, periods of computation are shorter, and once fully-charged the device cannot leverage the excess energy available during peak harvesting times.
+Larger capacitors can support longer tasks and do more work during active periods. They also take longer to recover when they lose power, and may never charge enough to turn on the device during periods of low energy.
+In contrast, smaller capacitors charge more quickly, allowing devices to start quickly and make use of low-energy situations or short bursts of energy.
+With less energy storage, a device's power outages are typically more frequent, periods of computation are shorter, and once fully-charged the device cannot make use of excess energy available during peak harvesting times.
 The device's ideal capacitor size may vary over time as energy harvesting conditions change.
 
 %proposed solutions for power management in the batteryless systems:
@@ -35,4 +34,4 @@ Similarly, a tree near a stationary solar-powered device can easily produce harv
 Current techniques approach dynamic energy harvesting conditions with static solutions, require developers to predict the unpredictable, and present an unnecessary decision between quick recovery and effectively using available energy.
 These storage-sizing decisions are almost guaranteed to produce suboptimal results for some devices at some point(s) in time.
 
-This paper addresses this issue with \system, a flexible energy storage approach that extends energy storage for times of energy abundance, without lengthening recovery times and allowing devices to take advantage of short bursts of harvested energy when energy is scarce.
+This paper addresses this issue with \system, a flexible energy storage approach that stores excess energy when energy is abundant, without lengthening recovery times and allowing devices to take advantage of short bursts of harvested energy when energy is scarce.
