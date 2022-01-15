@@ -1,45 +1,47 @@
 \section{Evaluation}
 \label{sec:evaluation}
-In order to evaluate the efficacy of our approach, we implement \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
-The goal of \system is to allow intermittent devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions. 
+We evaluate the our approach, by implementing \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
+The goal of \system is to allow intermittent devices to more effectively use their available energy for useful work, across a wide range of energy harvesting conditions. 
 %
-In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real energy traces.
+We evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real energy traces.
 %
-For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces and emulate the surfaces for each experimental run.
+For repeatability, we use Ekho~\cite{ekho-sensys} to record the \iv surfaces and replay them for each experimental run.
 
 
-\noindpar{Hardware Configurations.} Throughout our evaluation, we compare three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system ~(\textit{SmallUFoP + \system}).
-For the \textit{SmallUFoP} configuration, we selected the smallest acceptable capacitor sizes, using the guidelines that we discussed in~\ref{sec:system}.
+\noindpar{Hardware Configurations.} We consider three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system~(\textit{SmallUFoP + \system}).
+For the \textit{SmallUFoP} configuration, we selected the smallest capacitor sizes that would support each application.
 %
-In contrast, for the \textit{LargeUFoP} configuration we increase all capacitor sizes  to make the total capacitance equivalent to the SmallUFoP+\system setting.
+In the \textit{LargeUFoP} configuration we increase all capacitor sizes to make the total capacitance equivalent to the SmallUFoP+\system setting.
 
 %\hey{add some explanation about why you did this. Why did you add what you added? Why distribute the extra storage throughout?_resolved AA}
-Both configurations use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary in the size of the federated capacitors.
+Both use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, varying only in the capacitor sizes.
 %
 For the temperature sensing application, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively.
-For the realtime human activity monitoring,  \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
+For human activity monitoring, \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
 
-The \textit{SmallUFoP+\system} configuration is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and \SI{322}{\micro\farad} capacitor for the temperature sensing  and the realtime human activity monitoring applications respectively.
+The \textit{SmallUFoP+\system} setup is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and \SI{322}{\micro\farad} capacitor for the temperature sensing  and the realtime human activity monitoring applications respectively.
 %
 To eliminate the effects of manufacturing and other board-to-board variations, we use the same Flicker compute core, radio, and sensor peripherals for all configurations and vary only the capacitor sizes and the presence of the \system peripheral.
 %
-We completely discharge all capacitors before each experiment in order to remove any residual energy from prior experiments.
+We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.
 
 
 \noindpar{Metrics.}
-In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage.
-One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available}, or charged up sufficiently to use.
-While the availability of the MCU and the other peripherals provide insights into what a device could do at a particular time, it does not tell us how much useful work the device actually completed.
+We focus on two metrics: availability and sensor coverage.
+Federated energy storage allows us to easily record when each system component~(MCU, sensors, and radio) is \emph{available}, or charged up enough to use.
+Availability tells us what a device could do at a particular time, not what the device actually did.
 %
-For this, we use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.
+So, we also use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.
 %
-Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how the sensor readings are distributed).
+Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how sensor readings are distributed).
 
-In our experiments, we use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be \emph{covered} by the reading.
+We use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds. 
 %
-An internal timer is used to time sensor readings, and CusTARD timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. 
+When the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's timestamp are considered to be \emph{covered} by the reading.
 %
-To provide redundancy in case of packet loss, each radio packet contains the most recent six readings along with their timestamps.
+We use an internal timer to time sensor readings and a CusTARD timekeeper~\cite{hester2016persistent} to account for delays incurred due to power outages. 
+%
+To provide redundancy in case of packet loss, each radio packet contains the most recent six readings and timestamps.
 %
 Using both the node-assigned and base station-assigned timestamps we map each reading to a window of covered time, and compute the sensor coverage of the experimental run by adding up all of the covered windows, minus any overlaps.
 
