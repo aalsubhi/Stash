@@ -26,10 +26,10 @@ plot.margin = unit(c(-2,1,1,0.5),"cm"), #c(bottom,left,top,right)
 panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
 #axis.title.x = element_blank(),
-axis.title.y = element_text(hjust= 0.1),
+axis.title.y = element_text(hjust= 0),
 axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 axis.line.x = element_line(color="black", size = 0.5),
-plot.title = element_text(size = title_size,hjust = 0.45,vjust = -17)
+plot.title = element_text(size = title_size,hjust = 0.45,vjust = -10)
 ,panel.background = element_blank()
 ) +ggtitle("LargeUFoP")+
 scale_color_manual(values=c("MCU"="darkolivegreen4","Sensor"="deepskyblue2","Radio"="coral1"))+
@@ -40,9 +40,9 @@ p2<- ggplot(SlushCap_data, aes(color=Part) )+geom_segment( aes(x = startTime, xe
 plot.margin = margin(-2, 1, 1, 0.5, "cm"),  #top, right, bottom, left
 panel.grid = element_blank(),
 #axis.title.x = element_blank(),
-axis.title.y = element_text(hjust= 0.1),
+axis.title.y = element_text(hjust= 0),
 axis.ticks.y = element_blank(),
-plot.title = element_text(size = title_size,hjust = 0.45, vjust = -17),
+plot.title = element_text(size = title_size,hjust = 0.45, vjust = -10),
 axis.line.x = element_line(color="black", size = 0.5),
 axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 panel.background = element_blank()
@@ -56,8 +56,8 @@ p3<- ggplot(SmallCap_data,aes(color= Part))+geom_segment( aes(x = startTime , xe
 plot.margin = margin(-2,1, 1, 0.5, "cm"),  #c(bottom, left, top, right)
 panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
-axis.title.y = element_text(hjust= 0.1),
-plot.title = element_text(size = title_size,hjust = 0.45, vjust = -17),
+axis.title.y = element_text(hjust= 0),
+plot.title = element_text(size = title_size,hjust = 0.45, vjust = -10),
 axis.line.x = element_line(color="black", size = 0.5),
 axis.text.y = element_text(face = "bold", hjust = 0, size = config_label_size),
 panel.border = element_blank(),
@@ -71,8 +71,11 @@ scale_color_manual(values=c("MCU"="darkolivegreen4",  "Sensor"="deepskyblue2", "
 output<-args[5]
 pdf(file= paste(output ,".pdf",sep=""))
 
+
 #png(file=paste(path,basename(dirname(args[1])),".png"))
 
-grid.arrange(p1, p3, p2,vp=viewport(width=1, height=1, clip = TRUE))
+grid.arrange(p1, p3, p2,vp=viewport(width=1, height=0.6, clip = TRUE))
+
+
 #grid.rect(width = 1, height = 1, gp = gpar(lwd = 1, col = "black", fill = NA))
 
