@@ -164,3 +164,7 @@ The results of this experiment are similar to the hybrid synthetic trace in Figu
 Early in the trace, SmallUFoP and SmallUFoP+\system operate intermittently, but still gather, process, and deliver some real-time data, while LargeUFoP is unable to charge enough to send a packet for over~\SI{10}{\minute}.
 Later, when the user moves closer to a window and energy becomes more abundant, the LargeUFoP and SmallUFoP+\system occasionally outperform SmallUFoP. During the energy abundance, SmallUFoP+\system seems to have a lower radio availability than the other two settings, but it continuously transmits real-time data more frequently than SmallUFoP and close to LargeUFoP.
 Across the whole~\SI{20}{\minute} trace, SmallUFoP+\system achieves 9\% better sensor coverage than SmallUFoP and 20\% better coverage than LargeUFoP.
+
+Operating under both synthetic and real harvested energy, using Stash with minimal federated energy storage gives both the benefit of early startup time---similar to using small federated energy capacitors with fast charging capability and long execution time---a feature of large federated capacitors with access to abundant harvested energy.
+ %
+This flexibility allows intermittent systems that leverage \system to achieve wider sensing coverage when compared with systems that use only small or large federated capacitors.

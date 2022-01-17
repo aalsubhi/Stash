@@ -1,33 +1,5 @@
-\section{Discussion \& Future Work}
+\section{ Future Work}
 \label{sec:discussion}
-
-Incorporating \system with a small federated energy approach allows intermittently powered devices to take advantage of harvesting when conditions are favorable without adding disadvantages when they fluctuate.
-%
-Operating under both synthetic and real harvested energy, using Stash with minimal federated energy storage gives both the benefit of early startup time---similar to using small federated energy capacitors with fast charging capability and long execution time---a feature of large federated capacitors with access to abundant harvested energy.
- %
-This flexibility allows intermittent systems that leverage \system to achieve wider sensing coverage when compared with systems that use only small or large federated capacitors.
-
-\noindpar{Limitations:} The energy stored in \system is not used when the harvester produces a voltage beyond the current voltage level of \system --- this case is found in a steady high energy harvesting state.
-Another limitation of the current prototype is the power overhead of the charging controller threshold of \system. Although the overhead is negligible (around \SI{110}{\nano\ampere} current draw), it might prevent the system from working under extremely stringent harvesting conditions, where the SmallUFoP configuration could still work.
-
-%In such a harvesting condition, the large federated capacitors perform better than the small federated energy with \system.
-%To overcome this limitation, a comparator can be used to notify the system MCU when there is additional stored energy in \system while the harvester is producing sufficient energy to complete extra tasks---for example, sending more radio packets or increasing the sensor sampling rate to extend the benefit of \system under a high steady energy state.
-%We leave this for the future work.
-
-%Another limitation of the current prototype is the power overhead of the charging controller threshold of \system.
-%Although the overhead is negligible (around \SI{110}{\nano\ampere} current draw), it might prevent the system from working under extremely stringent harvesting conditions, where the SmallUFoP configuration could still work.
-%Additionally, extra hardware is required to implement \system compared to using SmallUFoP or LargeUFoP implementations.
-
-%\noindpar{Applications:} Using \system with small federated storage enables low-power sensing applications that use multiple peripherals operating at different voltage levels.
-%SmallUFoP+\system is most useful for applications deployed in environments where harvested condition is changing very quickly and unpredictably.
-%This pattern of harvesting can be found in computational RFID applications \eg inventory management, building and activity monitoring---where RF signals come in burst, as well as solar-powered mobile applications for human activity monitoring and animal tracking.
-
-%On the other hand, the current \system prototype does not benefit applications deployed in environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area.
-%We plan to extend \system to support such applications to complete extra work or perform on-device machine learning without impacting the system main functionality using the extra energy accumulated in \system. %\note{This sentence might need some reworking the portion about "on device machine learning" to the end was a bit confusing to me upon first read-NT}
-
-\subsection{Future Work}
-We would like to extend our work to take advantage of the energy during periods of energy abundance to implement a run time adaptation (\eg increasing the sampling rate) and support on-device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main task requirements of intermittently-powered systems.
-The current \system design uses a single large capacitor to store the excess harvested energy.
-The use of multi-tier storage can maximize the benefit of excess energy similar to the technique used in CHRT~\cite{de2020reliable}, where each hierarchy would charge automatically when the one before is fully charged.
-
-
+As an extension of the current work, we propose to add signaling to the MCU to make it aware of the \system state, allowing the system to perform additional tasks (\eg enhancing sampling rate and support on-device lifelong machine learning~\cite{nirjon2018lifelong} ) without sacrificing the main task requirements of intermittently-powered systems. In addition, we would like to extend \system with an energy transfer mechanism that can fully utilize stored energy with minimal loss. In addition, \system could be allowed to transfer excess energy directly to a peripheral in a similar manner to~\cite{yildiz2020defragmenting} thereby enabling the system to distribute energy flexibly as needed during run time rather than in a cascading manner. 
+The current design of \system uses a single large capacitor to store the excess harvested energy.
+Using multi-tier storage similar to CHIRT~\cite{de2020reliable}, which automatically charged each hierarchy when the one before was fully charged, can maximize the benefit of excess energy and allow the system to benefit from \system without fully charging up the excess storage.
