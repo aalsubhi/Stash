@@ -8,7 +8,7 @@ We evaluate how well \system accomplishes this goal for two different applicatio
 For repeatability, we use Ekho~\cite{ekho-sensys} to record the \iv surfaces and replay them for each experimental run.
 
 
-\noindpar{Hardware Configurations.} We consider three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system~(\textit{SmallUFoP + \system}).
+\noindpar{Hardware Configurations:} We consider three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system~(\textit{SmallUFoP + \system}).
 For the \textit{SmallUFoP} configuration, we select the smallest capacitor sizes that would support each application.
 %
 In the \textit{LargeUFoP} configuration we increase all capacitor sizes to make the total capacitance equivalent to the SmallUFoP+\system setting.
@@ -26,7 +26,7 @@ To eliminate the effects of manufacturing and other board-to-board variations, w
 We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.
 
 
-\noindpar{Metrics.}
+\noindpar{Metrics:}
 We focus on two metrics: availability and sensor coverage.
 Federated energy storage allows us to easily record when each system component~(MCU, sensors, and radio) is \emph{available}, or charged up enough to use.
 Availability tells us what a device could do at a particular time, not what the device actually did.
@@ -63,9 +63,7 @@ Using the node-assigned and base station-assigned timestamps we map each reading
 \subsection{Indoor Temperature Sensing}
 We evaluate \system performance with SmallUFoP using example solar energy traces with harvesting patterns that favor different capacitor sizes. We use the temperature sensing application to observe how different energy patterns affect device performance and evaluate how well SmallUFoP+\system adapts to those scenarios.
 
-\noindpar{Energy traces.}
-
-
+\noindpar{Energy traces:} 
 We generate three energy harvesting patterns using a programmable light box that consists of an Arduino-controlled car headlight and a small solar cell~\cite{solarcell} placed \SI{10}{\centi\meter} from the light.
 %
 The Arduino is controlled (via USB) by a laptop, and an Ekho~\cite{ekho-sensys} records current-voltage~(\iv) pairs as light levels change. We use the Ekho software tool to generate~(\iv) surfaces from the collected pairs, which can then be emulated repeatedly to test devices.
@@ -99,8 +97,7 @@ We repeat each experiment 3~times and calculate the average availability of the 
 
 
 
-\noindpar{Results:}
-
+\noindpar{Results:} 
 The \textbf{\textit{sporadic low-energy trace}} results resemble those of the first~\SI{12}{\minute} of Fig.\ref{fig:SlushCapBest_availability}.
 Fast startup is key to success under these conditions.
 SmallUFoP charges most quickly, followed by SmallUFoP+\system.
@@ -154,7 +151,8 @@ And, in conditions where energy harvesting patterns change, SmallUFoP+\system gi
 \subsection{Real Time Activity Monitoring}
 In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFoP+\system head-to-head against SmallUFoP and LargeUFoP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use an accelerometer-based activity monitoring application.
 
-\noindpar{Energy trace:} For this experiment, we recorded a~\SI{20}{\minute}~\iv surface using a body-worn Ekho.
+\noindpar{Energy trace:} 
+For this experiment, we recorded a~\SI{20}{\minute}~\iv surface using a body-worn Ekho.
 We attached a small solar cell to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.
 The surface was recorded indoors under mixed light conditions, including both artificial light and natural light and light levels ranging from 0~lux (when the panel was covered by a sleeve or desk)  to 2000~lux (working near a window).
 
