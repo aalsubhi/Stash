@@ -36,11 +36,11 @@ A device with centralized MCU and peripheral energy storage could also use \syst
 %And even if the central energy bank is able to start eventually under this condition, it suffers from unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}. %\hey{I feel like this sentence is just retelling the UFOP paper. I think we can remove it. Agree?}
 %
 Figure~\ref{fig:SlushCap_design} shows how a federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} can be extended using \system to store excess energy.
-The UFoP architecture has four core components: an \textbf{Energy Harvester} that scavenges energy~(solar, thermal, RF, kinetic energy, etc) and provides DC power to the system; a \textbf{Charge Controller} that routes energy among the MCU and peripherals, prioritizing the main capacitor that supplies the microcontroller; a \textbf{Computational Core}, a microcontroller, that manages peripherals in order to collect and process data; and \textbf{Peripherals} like sensors for collecting data and radios to transmit gathered data.
+The UFoP architecture has four core components: an Energy Harvester that scavenges energy~(solar, thermal, RF, kinetic energy, etc) and provides DC power to the system; a Charge Controller that routes energy among the MCU and peripherals, prioritizing the main capacitor that supplies the microcontroller; a Computational Core, a microcontroller, that manages peripherals in order to collect and process data; and Peripherals like sensors for collecting data and radios to transmit gathered data.
   %
   %The capacitor size of the sensor depends on its power consumption and it is less than the radio's capacitor since the radio is the most power hungry part of the system.
 
-  \textbf{\system} adds an additional capacitor (the \system capacitor), which is the device's largest capacitor with the lowest charge priority, ensuring that all other peripherals are fully charged first.
+ \system adds an additional capacitor (the \system capacitor), which is the device's largest capacitor with the lowest charge priority, ensuring that all other peripherals are fully charged first.
   %
   This capacitor is connected back to the power supply through a Schottky diode that releases the stored energy when the main capacitor voltage drops, with minimal latency and no added software complexity.
   %
