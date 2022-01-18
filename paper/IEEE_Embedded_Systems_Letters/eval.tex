@@ -1,23 +1,23 @@
 \section{Evaluation}
 \label{sec:evaluation}
-We evaluate the our approach, by implementing \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
-The goal of \system is to allow intermittent devices to more effectively use their available energy for useful work, across a wide range of energy harvesting conditions. 
+We evaluate our approach, by implementing \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
+The goal of \system is to allow intermittent devices to more effectively use their available energy for useful work, across a wide range of energy harvesting conditions.
 %
-We evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real energy traces.
+We evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring, under both synthetic lightbox solar traces and real energy traces.
 %
 For repeatability, we use Ekho~\cite{ekho-sensys} to record the \iv surfaces and replay them for each experimental run.
 
 
 \noindpar{Hardware Configurations.} We consider three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system~(\textit{SmallUFoP + \system}).
-For the \textit{SmallUFoP} configuration, we selected the smallest capacitor sizes that would support each application.
+For the \textit{SmallUFoP} configuration, we select the smallest capacitor sizes that would support each application.
 %
 In the \textit{LargeUFoP} configuration we increase all capacitor sizes to make the total capacitance equivalent to the SmallUFoP+\system setting.
 
 %\hey{add some explanation about why you did this. Why did you add what you added? Why distribute the extra storage throughout?_resolved AA}
-Both use the Flicker compute core, sensor, and radio peripherals, varying only in the capacitor sizes.
+They all use the Flicker compute core, sensor, and radio peripherals, varying only in the capacitor sizes.
 %
-For the temperature sensing application, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively.
-For human activity monitoring, \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
+For the temperature sensing application, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} as main, sensor, and radio capacitors respectively.
+For human activity monitoring, \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} as main, and radio capacitors respectively.
 
 The \textit{SmallUFoP+\system} setup is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and \SI{322}{\micro\farad} capacitor for the temperature sensing  and the realtime human activity monitoring applications respectively.
 %
@@ -35,11 +35,11 @@ So, we also use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.
 %
 Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how sensor readings are distributed).
 
-We use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds. 
+We use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds.
 %
 When the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's timestamp are considered to be \emph{covered} by the reading.
 %
-We use an internal timer to time sensor readings and a CusTARD timekeeper~\cite{hester2016persistent} to account for delays incurred due to power outages. 
+We use an internal timer to time sensor readings and a CusTARD timekeeper~\cite{hester2016persistent} to account for delays incurred due to power outages.
 %
 To provide redundancy in case of packet loss, each radio packet contains the most recent six readings and timestamps.
 %
@@ -60,15 +60,15 @@ Using the node-assigned and base station-assigned timestamps we map each reading
 
 
 
-\subsection{Indoor Temperature Sensing Experiments}
+\subsection{Indoor Temperature Sensing}
 We evaluate \system performance with SmallUFoP using example solar energy traces with harvesting patterns that favor different capacitor sizes. We use the temperature sensing application to observe how different energy patterns affect device performance and evaluate how well SmallUFoP+\system adapts to those scenarios.
 
-\noindpar{Energy traces.} 
+\noindpar{Energy traces.}
 
 
-We generate three energy harvesting patterns using a programmable light box that consists of an Arduino-controlled car headlight and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light.
+We generate three energy harvesting patterns using a programmable light box that consists of an Arduino-controlled car headlight and a small solar cell~\cite{solarcell} placed \SI{10}{\centi\meter} from the light.
 %
-The Arduino is controlled (via USB) by a laptop, and an Ekho~\cite{ekho-sensys} records current-voltage~(\iv) pairs as light levels change. We use the Ekho software tool to generate~(\iv)surfaces from the collected pairs, which can then be emulated repeatedly to test devices.
+The Arduino is controlled (via USB) by a laptop, and an Ekho~\cite{ekho-sensys} records current-voltage~(\iv) pairs as light levels change. We use the Ekho software tool to generate~(\iv) surfaces from the collected pairs, which can then be emulated repeatedly to test devices.
 
 The light box can generate a nearly-infinite range of harvesting patterns, but we focus on three traces that effectively capture the tradeoff between small and large federated capacitors:
 
@@ -92,7 +92,7 @@ We repeat each experiment 3~times and calculate the average availability of the 
 %  % include first image
 %  \includegraphics[width=0.4\textwidth]{figs/sporadic_high_15m_10shigh_40soff_t2.pdf}
 %  \caption{
-%Availability of MCU and the peripherals in Temperature sensing using the sporadic high-energy trace.
+%Availability of MCU and the peripherals for temperature sensing application using sporadic high-energy trace.
 %  }
 %  \label{fig:sporadic_high_availability}
 %\end{figure}
@@ -104,20 +104,20 @@ We repeat each experiment 3~times and calculate the average availability of the 
 The \textbf{\textit{sporadic low-energy trace}} results resemble those of the first~\SI{12}{\minute} of Fig.\ref{fig:SlushCapBest_availability}.
 Fast startup is key to success under these conditions.
 SmallUFoP charges most quickly, followed by SmallUFoP+\system.
-Their small capacitors enable them to start up, get a sensor reading and send it to the base station, before the energy expires.
+Their small capacitors enable them to start up, get a sensor reading and send it to the base station, before the energy subsides.
 
-In contrast, LargeUFoP struggles. 
-Its large main capacitor charges slowly and leaks more energy, delaying peripheral charging. 
+In contrast, LargeUFoP struggles.
+Its large main capacitor charges slowly and leaks more energy, delaying peripheral charging.
 The MCU eventually charges nearly~\SI{83}{\second} after the others.
 Similarly, the temperature sensor is ready to use in both SmallUFoP without/with \system after~\SI{10}{\second} and~\SI{11}{\second} respectively, but takes~\SI{121}{\second} in LargeUFoP.
-Throughout the entire~\SI{15}{\minute} experiment, the LargeUFoP's radio never becomes available, while the others are able to start sending packets after roughly~\SI{2}{\minute}.
+Throughout the entire~\SI{15}{\minute} experiment, the LargeUFoP's radio never becomes available, while others were able to start sending packets after roughly~\SI{2}{\minute}.
 
 \begin{figure}[t]
   \centering
   % include first image
   \includegraphics[width=0.4\textwidth]{figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf}
   \caption{
-Availability of MCU and the peripherals in Temperature sensing using the hybrid energy trace.
+Availability of MCU and the peripherals for temperature sensing application using hybrid energy trace.
   }
   \label{fig:SlushCapBest_availability}
 \end{figure}
@@ -128,10 +128,10 @@ SmallUFoP has a slight edge over SmallUFoP+\system in terms of availability and 
 This difference is consistent across runs, likely due to the overhead of \system's additional components and circuitry which incur a small additional current draw.
 
 The \textbf{\textit{sporadic high energy trace}} show the other side of the capacitor size tradeoff as shown by the last~\SI{8}{\minute} of Fig.\ref{fig:SlushCapBest_availability}.
-Now energy is abundant, and the key to success is storing and using that energy effectively. 
+Now energy is abundant, and the key to success is storing and using that energy effectively.
 %
 With more energy, all three configurations charge quickly.
-SmallUFoP without and with \system still start first, with their MCUs turning on roughly~\SI{4}{\second} before LargeUFoP.
+SmallUFoP with and without \system still start first, with their MCUs turning on roughly~\SI{4}{\second} before LargeUFoP.
 %
 Both sensors and radio follow the same pattern.
 %
@@ -146,17 +146,17 @@ In contrast, SmallUFoP consistently trails the others with significantly worse s
 The \textbf{\textit{hybrid energy trace}} results, shown in Fig.~\ref{fig:SlushCapBest_availability} demonstrate the advantage of using \system.
 When faced with energy conditions that vary between those that favor small capacitors and those that favor larger capacitors, SmallUFoP+\system's sensor coverage exceeded LargeUFoP and SmallUFoP by~4\% and~8\% respectively.
 %
-Without no added computation, SmallUFoP+\system adapts to the changing energy harvesting conditions.
+With no added computation, SmallUFoP+\system adapts to the changing energy harvesting conditions.
 It rarely outperforms the ideal capacitor size for a particular situation, but closely approximates it.
 And, in conditions where energy harvesting patterns change, SmallUFoP+\system gives a batteryless device the flexibility to operate under low-energy periods like a small capacitor device and effectively utilize excess energy like a large capacitor device when energy is abundant.
 
 
-\subsection{Real Time Activity Monitoring Experiment}
-In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFoP+\system head-to-head against SmallUFoP and LargeUFoP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use an accelerometer-based activity monitoring application. 
+\subsection{Real Time Activity Monitoring}
+In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFoP+\system head-to-head against SmallUFoP and LargeUFoP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use an accelerometer-based activity monitoring application.
 
 \noindpar{Energy trace:} For this experiment, we recorded a~\SI{20}{\minute}~\iv surface using a body-worn Ekho.
-We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.
-The surface was recorded indoors under mixed light conditions, including both artificial light and natural light and light levels ranging from 0~lux (when the panel was covered by a sleeve or her desk)  to 2000~lux (working near a window).
+We attached a small solar cell to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.
+The surface was recorded indoors under mixed light conditions, including both artificial light and natural light and light levels ranging from 0~lux (when the panel was covered by a sleeve or desk)  to 2000~lux (working near a window).
 
 
 \noindpar{Results:}
