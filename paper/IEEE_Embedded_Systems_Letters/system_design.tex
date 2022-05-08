@@ -42,19 +42,17 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
 
  \system adds an additional capacitor (the \system capacitor), which is the device's largest capacitor with the lowest charge priority, ensuring that all other peripherals are fully charged first.
   %
-  This capacitor is connected back to the power supply through a Schottky diode that releases the stored energy when the main capacitor voltage drops below \system voltage even when \system is not fully charged, with minimal latency and no added software complexity. \note{ addressing R2 comment :What happens in case the incoming energy becomes zero and the stash capacitor is not fully charged? Will the device be able to take energy from the partially charged stash capacitor?}
-
+  \changetext{This capacitor is connected back to the power supply through a Schottky diode that releases the stored energy when the main capacitor voltage drops below \system voltage even when \system is not fully charged, with minimal latency and no added software complexity.} %\note{ addressing R2 comment :What happens in case the incoming energy becomes zero and the stash capacitor is not fully charged? Will the device be able to take energy from the partially charged stash capacitor?}
   %
-  The released energy passes through the charging controller to prioritize the charging process among the MCU and peripherals in cascading manner, with the MCU receiving the highest priority.\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
+ \changetext{The released energy passes through the charging controller to prioritize the charging process among the MCU and peripherals in cascading manner, with the MCU receiving the highest priority.}%\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
  
-  
- \system capacitor size is determined by the burst energy duration and the set of tasks need to be completed with the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can accomplish when it kicks in. The \system capacitor $C_{\system} $ can be estimated using equation~\ref{Stash_capacitor}, where $E_{tasks}$ is the energy of the  task/s that need to be completed during burst energy,  $V_{off}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Shockley diode’s forward voltage drop, and $V_{off}$ is the system off voltage. \note{this to address R2 comment about \system capacitor size}
+ \changetext{\system capacitor size is determined by the burst energy duration and the set of tasks need to be completed with the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can accomplish when it kicks in. The \system capacitor $C_{\system} $ can be estimated using equation~\ref{Stash_capacitor}, where $E_{tasks}$ is the energy of the  task/s that need to be completed during burst energy,  $V_{off}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Shockley diode’s forward voltage drop, and $V_{off}$ is the system off voltage. %\note{this to address R2 comment about \system capacitor size}
 
  
   \begin{equation} \label{Stash_capacitor}
     C_{\system}  \ge  \frac{2E_{tasks}}{((V_{\system}-V_{d})^2  - V_{off}^2 )}
 \end{equation}
-  
+  }
     %
   %\system also provides overvoltage protection with a threshold lower than \system's charging.
   %
