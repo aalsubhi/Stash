@@ -1,15 +1,16 @@
 \section{Evaluation}
 \label{sec:evaluation}
-We evaluate our approach, by implementing \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
-The goal of \system is to allow intermittent devices to more effectively use their available energy for useful work, across a wide range of energy harvesting conditions.
-%
-We evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring, under both synthetic lightbox solar traces and real energy traces.
-%
-For repeatability, we use Ekho~\cite{ekho-sensys} to record the \iv surfaces and replay them for each experimental run.
 
+We evaluate our approach by implementing  \system  as a peripheral for the Flicker platform~\cite{hester2017flicker}.
+%
+\system  allows intermittent devices to get more useful work done in a wide range of energy harvesting conditions. 
+%
+We evaluate how well \system  accomplishes this goal for two applications— temperature sensing and mobile activity monitoring, under both synthetic and real energy traces. 
+%
+For repeatability, we use Ekho~\cite{ekho-sensys}  to record the I–V surfaces and replay them for each experimental run.
 
-\noindpar{Hardware Configurations:} We consider three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system~(\textit{SmallUFoP + \system}).
-For the \textit{SmallUFoP} configuration, we select the smallest capacitor sizes that would support each application.
+\noindpar{Hardware Configurations:} We consider three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with large capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system~(\textit{SmallUFoP + \system}).
+ In \textit{SmallUFoP}, we select the smallest capacitor sizes that support each application
 %
 In the \textit{LargeUFoP} configuration we increase all capacitor sizes to make the total capacitance equivalent to the SmallUFoP+\system setting.
 
@@ -23,18 +24,18 @@ The \textit{SmallUFoP+\system} setup is identical to the \textit{SmallUFoP} conf
 %
 To eliminate the effects of manufacturing and other board-to-board variations, we use the same Flicker compute core, radio, and sensor peripherals for all configurations and vary only the capacitor sizes and the presence of the \system peripheral.
 %
-We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.
+We discharge all capacitors before each experiment to remove any residual energy from prior experiments.
 
 
 \noindpar{Metrics:}
 We focus on two metrics: availability and sensor coverage.
-Federated energy storage allows us to easily record when each system component~(MCU, sensors, and radio) is \emph{available}, or charged up enough to use.
+Federated energy storage allows us to easily record when each system component is \emph{available}, or charged up enough to use.
 Availability tells us what a device could do at a particular time, not what the device actually did.
 %
 So, we also use the \emph{sensor coverage} metric used in~\cite{sorber2007eon}.
 %
-Sensor coverage captures both the amount of work performed (number of sensor readings collected) and the usefulness of that work (how sensor readings are distributed).
-
+Sensor coverage combines the amount of work performed (number of sensor readings collected) with the usefulness of that work (distribution of those readings).
+%
 We use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds.
 %
 When the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's timestamp are considered to be \emph{covered} by the reading.
@@ -43,7 +44,7 @@ We use an internal timer to time sensor readings and a CusTARD timekeeper~\cite{
 %
 To provide redundancy in case of packet loss, each radio packet contains the most recent six readings and timestamps.
 %
-Using the node-assigned and base station-assigned timestamps we map each reading to a window of covered time, and compute the sensor coverage of the experimental run by adding the covered windows, minus any overlaps.
+Using the node and base station assigned timestamps we map each reading to a window of covered time, and compute the sensor coverage of the experimental run by adding the covered windows, minus any overlaps.
 
 
 %\begin{figure}[t]
@@ -66,7 +67,7 @@ We evaluate \system performance with SmallUFoP using example solar energy traces
 \noindpar{Energy traces:} 
 We generate three energy harvesting patterns using a programmable light box that consists of an Arduino-controlled car headlight and a small solar cell~\cite{solarcell} placed \SI{10}{\centi\meter} from the light.
 %
-The Arduino is controlled (via USB) by a laptop, and an Ekho~\cite{ekho-sensys} records current-voltage~(\iv) pairs as light levels change. We use the Ekho software tool to generate~(\iv) surfaces from the collected pairs, which can then be emulated repeatedly to test devices.
+We Ekho~\cite{ekho-sensys} to record current-voltage~(\iv) pairs as light levels change, which can then be emulated repeatedly to test devices.
 
 The light box can generate a nearly-infinite range of harvesting patterns, but we focus on three traces that effectively capture the tradeoff between small and large federated capacitors:
 
