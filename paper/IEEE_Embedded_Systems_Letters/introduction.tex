@@ -22,22 +22,24 @@ A few techniques aim to improve energy storage for intermittent devices.
 Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged and meet the different voltage level requirements of its peripherals but, with fixed-sized capacitors, UFoP users still face the same tradeoffs.
  %
 \changetext{
-GRANT~\cite{yildiz2020defragmenting} adds dynamic feature to UFoP by routing the stored energy from one peripheral's capacitor to another to complete a certain task at run time. However, GRANT ignores that the energy stored in the main capacitor may not be sufficient to complete the routing process and the required tasks under low harvesting conditions.
+GRANT~\cite{yildiz2020defragmenting} adds dynamic feature to UFoP by routing the stored energy from one peripheral's capacitor to another to complete a certain task at run time; however, GRANT ignores that the energy stored in the main capacitor may not be sufficient to complete the routing process and the required tasks under low harvesting conditions.
 }
 \note{addressing R1 and R2 concerns :    R1:  Reference to literature is lacking (e.g., only 3 reference in the introduction) and need to be significantly improved. 
 R2:How the proposed technique merits over GRANT technique?}
 
 
 %
-Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned at runtime to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
-however, Capybara does not really consider the fact that different system components operate at different voltage levels, nor the impact of the dynamic and arbitrary nature of harvesting conditions, and its MCU must be active when reconfiguring the device's energy storage.
+\changetext{Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} can be tuned at runtime to store less energy for quick charging and small tasks or more energy to support larger tasks at run time;
+however, Capybara does not consider different system components operating at different voltage levels, nor the impact of the dynamic and arbitrary nature of harvesting conditions, and its MCU must be active when reconfiguring the device's energy storage.
+}
 %
 This can delay reactions.
 When harvesting conditions change, the device can't make the needed adjustments until after it is fully charged based on its current storage setting.
 %
  In the case of a large storage configured to complete a task under very low harvest conditions, a long charging period will prevent other tasks with low energy requirements from being carried out until the current energy-consuming task has been completed. 
  %
-Additionally, if the system reboots during the large storage configuration after losing power longer than the switches can maintain their states, it falls back to the default small storage configuration and performs the energy-hungry task, resulting in a failed task and wasted energy.\note{addressing R2 concern :No quantifiable justification is given how the proposed scheme, Stash, is better than Capybara, a dynamic approach. }
+Additionally, if the system reboots during the large storage configuration after losing power longer than the switches can maintain their states, it falls back to the default small storage configuration and performs the energy-hungry task, resulting in a failed task and wasted energy.
+\note{addressing R2 concern: No quantifiable justification is given how the proposed scheme, Stash, is better than Capybara, a dynamic approach. }
  
 
 % this is the main motivation in stash
