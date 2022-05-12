@@ -73,7 +73,7 @@ The light box can generate a nearly-infinite range of harvesting patterns, but w
 
 \noindpar{Trace 1} represents an energy-scarce environment where little energy arrives for short periods of time.
 We create this trace by alternating between a dim light setting (around 240~lux) for~\SI{3}{\minute} and darkness (light off) for~\SI{3}{\minute} for a total duration of~\SI{15}{\minute}.
-This \textit{sporadic low-energy trace} favors smaller capacitors which charge quickly and typically have lower energy leakage, and is challenging for larger capacitors, which may not harvest enough energy to start up.
+This \textbf{\textit{sporadic low-energy trace}} favors smaller capacitors which charge quickly and typically have lower energy leakage, and is challenging for larger capacitors, which may not harvest enough energy to start up.
 
 \noindpar{Trace 2} alternates between brighter energy-rich bursts of light (around 2,786~lux) for~\SI{10}{\second} and darkness (light off) for the next~\SI{40}{\second}.
 This pattern is also repeated for a total of~\SI{15}{\minute}.
@@ -99,7 +99,7 @@ We repeat each experiment 3~times and calculate the average availability of the 
 
 
 \noindpar{Results:} 
-The \textbf{\textit{sporadic low-energy trace}} results resemble those of the first~\SI{12}{\minute} of Fig.\ref{fig:SlushCapBest_availability}.
+The \textbf{\textit{sporadic low-energy trace}} results resemble those of the first~\SI{12}{\minute} of Fig \ref{fig:SlushCapBest_availability}.
 Fast startup is key to success under these conditions.
 SmallUFoP charges most quickly, followed by SmallUFoP+\system.
 Their small capacitors enable them to start up, get a sensor reading and send it to the base station, before the energy subsides.
@@ -125,7 +125,7 @@ SmallUFoP has a slight edge over SmallUFoP+\system in terms of availability and 
 %
 This difference is consistent across runs, likely due to the overhead of \system's additional components and circuitry which incur a small additional current draw.
 
-The \textbf{\textit{sporadic high energy trace}} shows the other side of the capacitor size tradeoff as shown by the last~\SI{8}{\minute} of Fig.\ref{fig:SlushCapBest_availability}.
+The \textbf{\textit{sporadic high energy trace}} shows the other side of the capacitor size tradeoff as shown by the last~\SI{8}{\minute} of Fig. \ref{fig:SlushCapBest_availability}.
 Now energy is abundant, and the key to success is storing and using that energy effectively.
 %
 With more energy, all three configurations charge quickly.
@@ -159,7 +159,7 @@ The surface was recorded indoors under mixed light conditions, including both ar
 
 
 \noindpar{Results:}
-The results of this experiment are similar to the hybrid synthetic trace in Figure~\ref{fig:SlushCapBest_availability}.
+The results of this experiment are similar to the hybrid synthetic trace in Fig.~\ref{fig:SlushCapBest_availability}.
 Early in the trace, SmallUFoP and SmallUFoP+\system operate intermittently, but still gather, process, and deliver some real-time data, while LargeUFoP is unable to charge enough to send a packet for over~\SI{10}{\minute}.
 Later, when the user moves closer to a window and energy becomes more abundant, the LargeUFoP and SmallUFoP+\system occasionally outperform SmallUFoP. During the energy abundance, SmallUFoP+\system seems to have a lower radio availability than the other two settings, but it continuously transmits real-time data more frequently than SmallUFoP and close to LargeUFoP.
 Across the whole~\SI{20}{\minute} trace, SmallUFoP+\system achieves 9\% better sensor coverage than SmallUFoP and 20\% better coverage than LargeUFoP.
