@@ -6,7 +6,7 @@
   % include first image
   \includegraphics[width=0.9\columnwidth]{figs/SlushCap.pdf}
   \caption{
-Federated energy~(UFoP) architecture consisting of an energy harvester, a charging controller, a computational core, and two common peripherals.  \system expands UFoP by adding a large capacitor (\system~Cap) to store excess energy.
+Federated energy~(UFoP) architecture consisting of an energy harvester, a charge controller, a computational core, and two common peripherals.  \system expands UFoP by adding a large capacitor (\system~Cap) to store excess energy.
   }
   \label{fig:SlushCap_design}
 \end{figure}
@@ -46,7 +46,7 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
   %
  \changetext{The released energy passes through the charging controller to prioritize the charging process among the MCU and peripherals in cascading manner, with the MCU receiving the highest priority.}%\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
  
- \changetext{\system capacitor size is determined by the burst energy duration and the set of tasks need to be completed with the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can accomplish when it kicks in. The \system capacitor $C_{\system} $ can be estimated using equation~\ref{Stash_capacitor}, where $E_{tasks}$ is the energy of the  task/s that need to be completed during burst energy,  $V_{off}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Shockley diode’s forward voltage drop, and $V_{off}$ is the system off voltage. %\note{this to address R2 comment about \system capacitor size}
+ \changetext{\system capacitor size is determined by the burst energy duration and the set of tasks need to be completed with the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can accomplish when it kicks in. The \system capacitor $C_{\mathit{\system}} $ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the  task/s that need to be completed during burst energy,  $V_{\mathit{off}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Shockley diode’s forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. %\note{this to address R2 comment about \system capacitor size}
 
  
   \begin{equation} \label{Stash_capacitor}
