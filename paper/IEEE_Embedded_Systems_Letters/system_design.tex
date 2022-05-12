@@ -43,12 +43,15 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
 
  \system adds an additional capacitor (the \system capacitor), which is the device's largest capacitor with the lowest charge priority, ensuring that all other peripherals are fully charged first.
   %
-  \changetext{This capacitor is connected back to the power supply through a Schottky diode that automatically releases the stored energy when the main capacitor's voltage drops below the voltage on the \system capacitor, even when the \system capacitor is not fully charged.
-  This energy routing requires minimal latency and no added software complexity.} %\note{ addressing R2 comment :What happens in case the incoming energy becomes zero and the stash capacitor is not fully charged? Will the device be able to take energy from the partially charged stash capacitor?}
+ % \changetext{}
+  This capacitor is connected back to the power supply through a Schottky diode that automatically releases the stored energy when the main capacitor's voltage drops below the voltage on the \system capacitor, even when the \system capacitor is not fully charged.
+  This energy routing requires minimal latency and no added software complexity. %\note{ addressing R2 comment :What happens in case the incoming energy becomes zero and the stash capacitor is not fully charged? Will the device be able to take energy from the partially charged stash capacitor?}
   %
- \changetext{The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving highest priority.}%\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
+ %\changetext{}
+ The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving highest priority.%\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
  
- \changetext{The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
+ %\changetext{}
+ The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
  %
  The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during burst energy, $V_{\mathit{off}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Shockley diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. %\note{this to address R2 comment about \system capacitor size}
 
@@ -56,7 +59,7 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
   \begin{equation} \label{Stash_capacitor}
     C_{\mathit{\system}}  \ge  \frac{2E_{\mathit{tasks}}}{(V_{\mathit{\system}}-V_{d})^2  - V_{\mathit{off}}^2}
 \end{equation}
-  }
+  
     %
   %\system also provides overvoltage protection with a threshold lower than \system's charging.
   %
