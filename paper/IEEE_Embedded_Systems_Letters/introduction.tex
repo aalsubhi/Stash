@@ -22,7 +22,8 @@ A device's ideal capacitor size may vary over time as energy harvesting conditio
 A few techniques address this challenge.
 Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged and meet different per-peripheral voltage requirements, but with fixed-sized capacitors, UFoP users still face the same tradeoffs.
 %
-\changetext{With Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} devices can adjust their energy storage to meet the needs of different application tasks; 
+%\changetext{}
+With Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} devices can adjust their energy storage to meet the needs of different application tasks; 
 %
 however, Capybara is unable to adapt to changing harvesting conditions since it can only make changes when its MCU is active.
 %
@@ -35,7 +36,7 @@ If a large storage size is selected and energy becomes scarce during a power out
 GRANT~\cite{yildiz2020defragmenting} also provides a new mechanism for routing energy stored on one peripheral's capacitor to another at runtime---a mechanism that only works when the MCU is active, incurs additional computation costs and delays, and is unable to adapt to changing harvesting conditions during power outages.
 
 % this is the main motivation in stash
-All of these methods make energy storage more flexible to meet application needs, but none allow the system to adapt to changing harvesting conditions at all times (including during power outages).}
+All of these methods make energy storage more flexible to meet application needs, but none allow the system to adapt to changing harvesting conditions at all times (including during power outages).
 Different devices will likely harvest different amounts of energy and have different ideal capacitor sizes.
 A mobile device's harvested energy may change dramatically and unpredictably over time.
 Similarly, a tree near a stationary solar-powered device can easily produce harvested energy that is unstable throughout the day and changes frequently from minute to minute.
