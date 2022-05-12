@@ -24,7 +24,7 @@ MCU and per-peripheral capacitors are sized based on minimum system requirements
 %
 Once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor for use later to extend device operation time.
 %
-Using \system with minimal federated energy storage, devices can startup quickly under low energy conditions, and use excess energy to extend operation when energy is scarce.
+Using \system with minimal federated energy storage, devices can startup quickly under low energy conditions and use excess energy to extend operation when energy is scarce.
 
 
 In this paper, we use \system to enhance devices using federated energy storage, but the approach is not limited to federated designs.
@@ -43,7 +43,7 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
 
  \system adds an additional capacitor (the \system capacitor), which is the device's largest capacitor with the lowest charge priority, ensuring that all other peripherals are fully charged first.
   %
-  \changetext{This capacitor is connected back to the power supply through a Schottky diode that automatically releases the stored energy when the main capacitor voltage drops below the voltage on the \system capacitor even when the \system capacitor is not fully charged.
+  \changetext{This capacitor is connected back to the power supply through a Schottky diode that automatically releases the stored energy when the main capacitor's voltage drops below the voltage on the \system capacitor, even when the \system capacitor is not fully charged.
   This energy routing requires minimal latency and no added software complexity.} %\note{ addressing R2 comment :What happens in case the incoming energy becomes zero and the stash capacitor is not fully charged? Will the device be able to take energy from the partially charged stash capacitor?}
   %
  \changetext{The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving highest priority.}%\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
