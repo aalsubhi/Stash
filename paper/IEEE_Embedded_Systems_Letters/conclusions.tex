@@ -1,3 +1,8 @@
-\section{Conclusion}
+\section{Conclusion and  Future Work}
 \label{sec:conclusions} 
-Combining SmallUFoP  with  \system provides a flexible energy storage solution with a low power overhead and no additional software complexity to support mobile sensing where energy harvesting fluctuates rapidly. Our evaluation shows that SmallUFoP+\system increases the temperature sensing coverage by up to 8\% compared to using only large or small UFoP, operating under synthetic variable harvested energy. In addition, using SmallUFoP+\system improves the continuous real time activity monitoring coverage by up to 20\% compared to the large and small UFoP using real energy traces. 
+Combining SmallUFoP with \system provides a flexible energy storage solution with a low power overhead and no additional software complexity to support sensing where energy harvesting fluctuates rapidly. SmallUFoP+Stash increases the temperature sensing coverage by up to 8\% and the continuous real time activity monitoring coverage by up to 20\% compared to using only large or small UFoP, operating under synthetic and real variable harvested energy. 
+
+
+
+To enhance \system, We propose to add signaling to the MCU to make it aware of the Stash state, allowing the system to perform additional tasks (e.g., enhancing sampling rate and supporting on-device lifelong machine learning) without sacrificing the main task requirements. Additionally, we plan to extend Stash with a mechanism that can fully utilize stored energy with minimal loss to transfer excess energy directly to a peripheral in a similar manner to GRANT~\cite{yildiz2020defragmenting} for more flexible distribution during runtime rather than in a cascading manner. Also, using multi-tier storage such as CHIRT~\cite{de2020reliable}, which automatically charged each hierarchy when the one before was fully charged instead of using a single large capacitor, can maximize the benefit of excess energy in future \system design. 
+
