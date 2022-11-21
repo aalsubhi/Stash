@@ -1,0 +1,101 @@
+This is BibTeX, Version 0.99d (TeX Live 2020)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: paper.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: persist.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--empty publisher in afanasov2020battery
+Warning--empty address in afanasov2020battery
+Warning--require articleno with numpages field in differentialcheckpoint
+Warning--empty publisher in alsubhi2020can
+Warning--empty address in alsubhi2020can
+Warning--empty publisher in cao2008virtual
+Warning--empty address in cao2008virtual
+Warning--require articleno with numpages field in colinchain
+Warning--empty publisher in colin2018reconfigurable
+Warning--empty address in colin2018reconfigurable
+Warning--require articleno with numpages field in chrt2020
+Warning--empty publisher in de2020reliable
+Warning--empty address in de2020reliable
+Warning--empty publisher in gomez2016dynamic
+Warning--empty address in gomez2016dynamic
+Warning--require articleno with numpages field in jhester:ufop:sensys
+Warning--empty publisher in hester2017flicker
+Warning--empty address in hester2017flicker
+Warning--page numbers missing in both pages and numpages fields in hester2017mayfly
+Warning--page numbers missing in both pages and numpages fields in hester2016persistent
+Warning--empty publisher in jackson2019capacity
+Warning--empty address in jackson2019capacity
+Warning--empty publisher in jiang2005perpetual
+Warning--empty address in jiang2005perpetual
+Warning--require articleno with numpages field in kansalpowermanagement
+Warning--no number and no volume in solarbiscuit
+Warning--empty publisher in Muramatsu5684935
+Warning--empty address in Muramatsu5684935
+Warning--empty publisher in nirjon2018lifelong
+Warning--empty address in nirjon2018lifelong
+Warning--require articleno with numpages field in parkpuma
+Warning--empty publisher in park2006ambimax
+Warning--empty address in park2006ambimax
+Warning--empty publisher in powergating
+Warning--empty address in powergating
+Warning--empty publisher in raghunathan2005design
+Warning--empty address in raghunathan2005design
+Warning--empty publisher in rahmati2012tardis
+Warning--empty address in rahmati2012tardis
+Warning--empty publisher in simjee2006everlast
+Warning--empty address in simjee2006everlast
+Warning--empty publisher in sorber2007eon
+Warning--empty address in sorber2007eon
+Warning--empty publisher in truong2018capband
+Warning--empty address in truong2018capband
+Warning--empty publisher in yildiz2020defragmenting
+Warning--empty address in yildiz2020defragmenting
+Warning--no number and no volume in zhan2021exploring
+Warning--page numbers missing in both pages and numpages fields in zhan2021exploring
+Warning--empty publisher in zhu2010eshare
+Warning--empty address in zhu2010eshare
+You've used 39 entries,
+            5580 wiz_defined-function locations,
+            1541 strings with 24733 characters,
+and the built_in function-call counts, 46136 in all, are:
+= -- 5163
+> -- 2001
+< -- 0
++ -- 625
+- -- 1014
+* -- 3666
+:= -- 5157
+add.period$ -- 195
+call.type$ -- 39
+change.case$ -- 303
+chr.to.int$ -- 38
+cite$ -- 90
+duplicate$ -- 3509
+empty$ -- 2470
+format.name$ -- 803
+if$ -- 10364
+int.to.chr$ -- 2
+int.to.str$ -- 0
+missing$ -- 163
+newline$ -- 359
+num.names$ -- 311
+pop$ -- 1536
+preamble$ -- 1
+purify$ -- 497
+quote$ -- 0
+skip$ -- 981
+stack$ -- 0
+substring$ -- 4182
+swap$ -- 363
+text.length$ -- 689
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 546
+warning$ -- 51
+while$ -- 288
+width$ -- 0
+write$ -- 730
+(There were 51 warnings)
