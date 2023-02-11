@@ -1,0 +1,28 @@
+Version A:
+No cap:
+Off 3.340 s after vcc is off
+
+12pf:
+
+Off 7.120 s after vcc is off
+Switch off 9.3s after Ctrl pin is low 
+
+12 pf -> 7.120 s
+    X  -> 180 s
+
+
+Version B:
+
+
+X = 0.303 nF = 303 pF
+
+Preserve status 15s after vcc is off when 300pf and 1uf is used
+Preserve status it is longer than 3 min after vcc is off when 0.1uf and 1uf is used
+
+Weird behavior when 0.1uf and 1uf is used: when power is recovered (VCC is on after being off)  switch blocks the harvester in from going to cap1 for 8s before.
+
+
+Preserve status around 30s after vcc is off when 600pf and 1uf is used
+Weird behavior when 600pf and 1uf is used: when power is recovered (VCC is on after being off)  switch blocks the harvester in from going to cap1 for 10-20s before. I believe it is to do with the discharge pin.
+
+I noticed that the discharge ctrl pin is spikes every time mcc is turned on. So, using pull down resistor might help. 

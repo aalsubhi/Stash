@@ -31,8 +31,9 @@ to charge at  3.2v  : R1=100M   , R2=4.22M  , threshold = 130 mv
 to fire interrupt at 3.6 (actual is above 3.6 by adding 10 K) :R1= 100M , R2= 3.74M threshold = 129 mv , threshold = 129 mv (using 10K for slowing down the charge)
 Note: with current threshold I was able to send 24 bytes without corruption using transmission power 4. If more than 24 bytes are needed to be sent either interrupt threshold should be increased or radio's capacitor should be more than 100 uf
 
-5- slush_cap: the threshold should be above all peripherals. In this project, it is 3.8 (using 10K for slowing down the charge)
-6- over-voltage protection threshold is above 3.8 (arround 4-4.2V)
+5- slush_cap: the threshold should be above all peripherals. In this project, it is 3.7 (using 10K for slowing down the charge)
+When stash is 4.5V and harvester_in is 4.7 V fires an interrupt to use the stored energy
+6- over-voltage protection threshold is above 3.8 (around 5.3V)
 
 
 6- Accelerameter: 

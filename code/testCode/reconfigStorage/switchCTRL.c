@@ -6,7 +6,8 @@ void Ports_config();
 void TimerA_config();
 
 volatile uint16_t __attribute__((section(".persistent"))) T_Counter =0;
-
+volatile uint8_t __attribute__((section(".persistent"))) flag =0;
+//time keeper pin p1.3 , p2.0
 int main(void)
 {
 WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
@@ -14,7 +15,11 @@ PM5CTL0 &= ~LOCKLPM5; // Clear the LOCKLPM5 bit in the PM5CTL0 register. It is i
     Ports_config();
     Clocks_config(); // configure the clocks
     TimerA_config();
-
+    // configure P2.5 as port interrupt
+//    P2DIR &= ~BIT5; // P2.5 as input
+//    P2IES  &= ~ BIT5;                  // P2IES-> Port 2 Interrupt Edge Select Register , lo/Hi edge
+//    P2IFG &= ~BIT5;                   // cleared P3IFG-> Port 2 Interrupt Flag Register
+//    P2IE |= BIT5;                    //P2IE-> Port 2 Interrupt Enable Register,  P2.5 interrupt enabled
 //p1 pins
 // P4DIR |= BIT1;
 // P4DIR |= BIT2;
@@ -41,15 +46,15 @@ PM5CTL0 &= ~LOCKLPM5; // Clear the LOCKLPM5 bit in the PM5CTL0 register. It is i
 //P1DIR |= BIT0;
 
 //p3 Pins
-  PJDIR |= BIT1;
-// P3DIR |= BIT4;
-// P3DIR |= BIT5;
-//P3DIR |= BIT6;
-//PJDIR |= BIT2;
-//P3DIR |= BIT3;
-//P1DIR |= BIT1;
-//P1DIR |= BIT2;
-//P3DIR |= BIT7;
+PJDIR |= BIT1;
+P3DIR |= BIT4;
+P3DIR |= BIT5;
+P3DIR |= BIT6;
+PJDIR |= BIT2;
+P3DIR |= BIT3;
+P1DIR |= BIT1;
+P1DIR |= BIT2;
+P3DIR |= BIT7;
 
 
 for (;;){
@@ -96,7 +101,19 @@ for (;;){
 
 
     __bis_SR_register(LPM3_bits | GIE); // Enter LPM3 w/ interrupts
-    PJOUT ^=   BIT1;
+//    __bis_SR_register(LPM4_bits | GIE); // Enter LPM3 w/ interrupts
+
+    PJOUT |= BIT1;
+    P3OUT &= ~BIT4;
+//    PJOUT ^= BIT1; // chrage c1 cap
+//
+//    if (!(PJOUT & BIT1)) //check if the c1 is no longer is needed to be charged
+//    {
+//    P3OUT |= BIT4;
+//    __delay_cycles(100); //  100 = 100 us delay min to discharge the persist cap
+//    P3OUT &= ~BIT4;
+//    }
+   
 
 }
 }
@@ -172,10 +189,19 @@ void __attribute__ ((interrupt(TIMER0_A0_VECTOR))) Timer_A(void)
     TA0CTL &= ~TAIFG; // TAIFG-> Timer_A interrupt flag, 0b = No interrupt pending
 
     T_Counter +=1;
-    if(T_Counter>=20)
+    
+ 
+    if(T_Counter>=50)
     {
         T_Counter = 0;
         __bic_SR_register_on_exit(LPM3_bits | GIE); //  Exit LPM3 and clear Globle interrupt
     }
 
 }
+//void __attribute__ ((interrupt(PORT2_VECTOR))) Port_1(void)
+//{
+//    P2IFG &=~BIT5;                        // P2.5 IFG cleared
+//    __bic_SR_register_on_exit(LPM4_bits| GIE);
+//
+//
+//}
