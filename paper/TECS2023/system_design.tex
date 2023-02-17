@@ -1,0 +1,80 @@
+\section{\system}
+\label{sec:system}
+
+\begin{figure}[t]
+  \centering
+  % include first image
+  \includegraphics[width=0.49\textwidth]{figs/SlushCap.pdf}
+  \caption{
+Federated energy~(UFoP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in IoT devices.  \system approach expands the UFoP by adding a large capacitor (\system~Cap) to store excess energy for scarce time use besides an overvoltage protection with a very low power overhead as highlighted in the figure.
+  }
+  \label{fig:SlushCap_design}
+\end{figure}
+
+To overcome the rigidity in the state of the art for managing harvested energy efficiently, we propose a more flexible approach, called \system.
+%
+\system is a simple change to how we store energy that has significant benefits.
+%
+Instead of increasing the size of the device's total capacitance (or capacitors in UFoP), \system uses an extra capacitor that is dedicated to storing excess energy when available and making that energy available during periods of energy scarcity.
+%\hey{I feel like there's a point that we're not getting through here as well as we could, though I'm not 100\% sure how best to weave it in (I tried a bit in previous sections). The crux of \system is the question of how should we add more storage to a device? Traditional approach -- add to the total capacitance or first-stage capacitor. Stash -- add it to the end (after everything else is charged). That's really what we're evaluating here.}
+
+
+\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys}, in which each device's processor core and peripherals have their own individual storage capacitors, along with a charge controller that routes energy to different capacitors.
+%
+MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor), while waiting for other components (\ie sensors, radios) to charge up enough to be used.
+%
+Once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor and uses it to extend device operation when energy becomes scarce.
+%
+Using \system with minimal federated energy storage, devices can startup quickly under low harvested energy, and use excess energy to extend operation when energy is scarce.
+
+
+In this paper, we use \system to enhance devices using federated energy storage, but the approach is not limited to federated designs.
+%
+A device with centralized MCU and peripheral energy storage could also use \system for storing excess energy; however, centralized designs nearly always result in larger main capacitors and inherently longer startup times.
+%
+This would reduce the benefit of using \system.
+
+
+%
+And even if the central energy bank is able to start eventually under this condition, it suffers from unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}. %\hey{I feel like this sentence is just retelling the UFOP paper. I think we can remove it. Agree?}
+%
+Figure~\ref{fig:SlushCap_design} shows an overview of federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} using the \system approach to store excess energy.
+The UFoP hardware architecture has four core components:
+
+   \noindpar{Energy Harvesting}:  This unit scavenges energy from different sources (e.g, solar, thermal, radio frequency (RF), and kinetic energy) and  converts it to electric direct current (DC) to power the system.
+
+  \noindpar{Charging Controller}: The charging controller component prioritizes the charge among the MCU and peripherals.
+  %
+  The main capacitor which supplies the microcontroller is charged first.
+  %
+  This high priority comes from the fact that a system without a microcontroller could not do any useful work.
+  %
+  Either a software controller or a hardware version can be used to set up the charging order for the other peripherals and \system where the latter has the lowest priority.
+  %
+  In the hardware control version, a voltage divider based on fixed resistors is used to set up thresholds in a cascading manner and can’t be changed during the run time.
+  %
+  Conversely, the software controller is based on digital potentiometers that can be programmed using SPI or I2C communication during run time to give more flexibility for the application, but add some programming decision complexity, power overheard, and most importantly adding some delay during the configuration that can result in missing burst energy.
+  %
+  Therefore, \system requires hardware to control the charging priority, which could potentially limit the flexibility of the applications at runtime.
+
+ \noindpar{Computational Core}: The computational core is an ultra-low-power microcontroller with FRAM, which control peripherals and execute data collection and processing.
+ %
+ We use the MSP430FR5989 to switch on a peripheral gate when its capacitor is charged to turn it on and switched off to turn off the peripheral completely when it is not needed.
+ %
+ A voltage divider is used to sense the charge level to send an interrupt to the microcontroller which is different from the charging controller and uses a higher threshold than the charging process to make sure there is enough energy stored in the peripheral's capacitor for successful operation. %\note{This needs a bit of revamp -SB}
+
+  \noindpar{Peripherals}: Our system design includes two commonly used peripherals in many sensing applications, a sensor to collect data of interest and a radio to communicate this data to a base station.
+  %
+  %The capacitor size of the sensor depends on its power consumption and it is less than the radio's capacitor since the radio is the most power hungry part of the system.
+
+  \noindpar{\system approach}:  The \system capacitor is the fundamental block of the entire technique and is the largest capacitor in the system with a low charge priority, ensuring that all other peripherals are fully charged before saving excess harvested energy.
+  %
+  This capacitor is connected to DC power through a Shockley diode to release the stored energy when the harvesting energy is below the stored without introducing latency or software complexity.
+  %
+  The released energy pass through the charging controller to prioritize the charging process.
+  %
+  Also, \system provides overvoltage protection with a threshold lower than \system's charging.
+  %
+  This overvoltage protection uses a bleeder resistor which activates after ensuring all the system peripherals are fully charged including \system, thus adding a negligible overhead to the system (around \SI{55}{\nano\ampere}).
+  %
+  The commonly used overvoltage protection method--a Zener diode connected in parallel with the energy harvester, draws \SI{1}- \SI{2}{\micro\ampere} which may not be affordable by some batteryless systems.

@@ -24,19 +24,23 @@ RADIOLIBDIR = ../../../radio_lib
 DRIVER:= tilib
 
 
-all: cc1101.o slushApp5.c reconfigStorageApp5.c
-	$(GCC) $(CXXFLAGS) $(LFLAGS) $< slushApp5.c -o slushApp5.elf
+all: cc1101.o Stash_App5.c reconfigStorageApp5.c Small_LargeCaps_App5.c
+	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Stash_App5.c -o Stash_App5.elf
 	$(GCC) $(CXXFLAGS) $(LFLAGS) $< reconfigStorageApp5.c -o reconfigStorageApp5.elf
+	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Small_LargeCaps_App5.c -o Small_LargeCaps_App5.elf
 
 cc1101.o :  $(RADIOLIBDIR)/cc1101.c
 	$(GCC) -c $(CXXFLAGS) $(LFLAGS) $< -o $@
 
 # Upload to board
- install_slush: slushApp5.elf
-	mspdebug $(DRIVER) "prog slushApp5.elf" --allow-fw-update
+ install_stash: Stash_App5.elf
+	mspdebug $(DRIVER) "prog Stash_App5.elf" --allow-fw-update
 	
 install_reconfig: reconfigStorageApp5.elf
 	mspdebug $(DRIVER) "prog reconfigStorageApp5.elf" --allow-fw-update
+
+install_small_large: Small_LargeCaps_App5.elf
+	mspdebug $(DRIVER) "prog Small_LargeCaps_App5.elf" --allow-fw-update
 
 
 

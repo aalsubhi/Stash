@@ -32,15 +32,23 @@ LFLAGS = -L $(SUPPORT_FILE_DIRECTORY)
 DRIVER:= tilib
 
 # Compiling
-all: cc1101.o App6_FIFO_DMA.c
-	$(G++) $(CXXFLAGS) $(LFLAGS) $< App6_FIFO_DMA.c -o App6_FIFO_DMA.elf
+all: cc1101.o Small_LargeCaps_App6.c Stash_App6.c Reconfig_App6.c
+	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Small_LargeCaps_App6.c -o Small_LargeCaps_App6.elf
+	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Stash_App6.c -o Stash_App6.elf
+	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Reconfig_App6.c -o Reconfig_App6.elf
 		
 cc1101.o : $(RADIOLIBDIR)/cc1101.c
 	$(G++)  $(CXXFLAGS) $(LFLAGS) -c $< -o $@
 
 # Upload to board
-install: App6_FIFO_DMA.elf
-	mspdebug $(DRIVER) "prog App6_FIFO_DMA.elf" --allow-fw-update
+install_stash: Stash_App6.elf
+	mspdebug $(DRIVER) "prog Stash_App6.elf" --allow-fw-update
+
+install_small_large: Small_LargeCaps_App6.elf
+	mspdebug $(DRIVER) "prog Small_LargeCaps_App6.elf" --allow-fw-update
+	
+install_reconfig: Reconfig_App6.elf
+	mspdebug $(DRIVER) "prog Reconfig_App6.elf" --allow-fw-update
 
 
 clean:

@@ -33,14 +33,16 @@ void Radio_Pins_config();
 
 uint8_t __attribute__((section(".persistent"))) FRAMBuffer1[FRAM_BUFFER_SIZE]={0}; // set the size of  FRAM buffer as the TX radio buffer
 
-uint8_t __attribute__((section(".persistent"))) Config_storage_num = 0;
+
+
+
 
 uint8_t __attribute__((section(".persistent"))) CusTARD[1011] ={255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 248, 244, 240, 236, 232, 228, 224, 221, 217, 214, 211, 207, 204, 201, 198, 195, 192, 189, 186, 183, 180, 178, 175, 172, 170, 167, 165, 163, 160, 158, 156, 154, 151, 149, 147, 145, 143, 141, 139, 137, 135, 134, 132, 130, 128, 127, 125, 123, 122, 120, 119, 117, 116, 114, 113, 111, 110, 108, 107, 106, 104, 103, 102, 101, 99, 98, 97, 96, 95, 94, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 79, 78, 77, 76, 75, 74, 73, 73, 72, 71, 70, 70, 69, 68, 67, 67, 66, 65, 64, 64, 63, 62, 62, 61, 61, 60, 59, 59, 58, 58, 57, 56, 56, 55, 55, 54, 54, 53, 53, 52, 52, 51, 51, 50, 50, 49, 49, 48, 48, 47, 47, 46, 46, 46, 45, 45, 44, 44, 43, 43, 43, 42, 42, 41, 41, 41, 40, 40, 40, 39, 39, 39, 38, 38, 38, 37, 37, 37, 36, 36, 36, 35, 35, 35, 34, 34, 34, 34, 33, 33, 33, 32, 32, 32, 32, 31, 31, 31, 31, 30, 30, 30, 30, 29, 29, 29, 29, 28, 28, 28, 28, 28, 27, 27, 27, 27, 26, 26, 26, 26, 26, 25, 25, 25, 25, 25, 25, 24, 24, 24, 24, 24, 23, 23, 23, 23, 23, 23, 22, 22, 22, 22, 22, 22, 21, 21, 21, 21, 21, 21, 20, 20, 20, 20, 20, 20, 20, 19, 19, 19, 19, 19, 19, 19, 19, 18, 18, 18, 18, 18, 18, 18, 18, 17, 17, 17, 17, 17, 17, 17, 17, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 
 volatile uint16_t __attribute__((persistent)) T_Counter =0;
 uint8_t __attribute__((persistent)) NumSamples =0;
 uint16_t __attribute__((persistent)) GT_Counter =0;
-
+volatile uint16_t On_Time_counter;
 
 ////////////////////////////////////////////////////////////////////////////
 int main(void)
@@ -51,9 +53,10 @@ int main(void)
     uint16_t ADCvalue=0;
     uint16_t TimeADC=0,EstimatedTime_ins = 0;
     int32_t temp= 0;
-    uint8_t DeviceID =77; //66 = SmallUFOP+Stash , 77 = ReconfigStorage , 99 = smallUFOP
+    uint8_t DeviceID =77; //77 = ReconfigStorage
     uint8_t newReading =0;
-    
+    uint8_t Config_storage_num;
+
     WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
     PM5CTL0 &= ~LOCKLPM5;
     Ports_config(); //  setting all unused ports as input with pull down resistors and the used ones as input only
@@ -88,73 +91,69 @@ int main(void)
         EstimatedTime_ins = CusTARD[TimeADC];
     }
     
-//    if (EstimatedTime_ins >=0 && EstimatedTime_ins <= 60 ){
-//
-//        if(Config_storage_num != 4)
-//        {
-//            Config_storage_num  +=1;
-//
-//
-//            switch(Config_storage_num)
-//            {
-//
-//                case 1:
-//                    Cap1_config();
-//                    break;
-//
-//                case 2 :
-//                    Cap2_config();
-//                    break;
-//
-//                case 3 :
-//                    Cap3_config();
-//                    break;
-//
-//                case 4 :
-//                    Cap4_config();
-//                    break;
-//
-//            }
-//        }
-//
-//
-//
-//
-//    }
+    if (EstimatedTime_ins <= 70 )
+    {
+        Config_storage_num =1;
+        while(Config_storage_num <5) //4 is a max number of caps
+        {
+                    
+                    switch(Config_storage_num)
+                    {
+
+                        case 1:
+                            Cap1_config();
+                            break;
+
+                        case 2 :
+                            Cap2_config();
+                            break;
+
+                        case 3 :
+                            Cap3_config();
+                            break;
+
+                        case 4 :
+                            Cap4_config();
+                            break;
+
+                    }
+                    Config_storage_num  +=1;
+                }
+        
+
+    }
     
-//    if ( EstimatedTime_ins > 60 )
-//    {
-//        
-//        while(Config_storage_num != 0)
-//        {
-//            
-//            
-//            
-//            switch(Config_storage_num)
-//            {
-//                    
-//                case 1:
-//                    Cap1_DeConfig();
-//                    break;
-//                    
-//                case 2 :
-//                    Cap2_DeConfig();
-//                    break;
-//                    
-//                case 3 :
-//                    Cap3_DeConfig();
-//                    break;
-//                    
-//                case 4 :
-//                    Cap4_DeConfig();
-//                    break;
-//                    
-//            }
-//            
-//            Config_storage_num  -=1;
-//        }
-//        
-//    }
+   else //deconfig all 4 CAPs, since outage was more than a minute
+    {
+        Config_storage_num = 4;
+        while(Config_storage_num > 0)
+        {
+
+            switch(Config_storage_num)
+            {
+
+                case 1:
+                    Cap1_DeConfig();
+                    break;
+
+                case 2 :
+                    Cap2_DeConfig();
+                    break;
+
+                case 3 :
+                    Cap3_DeConfig();
+                    break;
+
+                case 4 :
+                    Cap4_DeConfig();
+                    break;
+
+            }
+
+            Config_storage_num  -=1;
+        }
+
+    }
     
     
     
@@ -170,7 +169,7 @@ int main(void)
     
     P2DIR |= BIT0; // set Time_Charge(P2.0) as output
     P2OUT |=BIT0; //start to charge the time keeper cap by driving Time charge pin high
-    
+    On_Time_counter = 0;
     TimerA_config(); // configure TimerA0
     
     
@@ -219,6 +218,9 @@ int main(void)
             
         }//end tempreture sensor capacitor
         
+        
+   
+        
         if ( (P2IN & BIT7) && newReading ) //  if the radio capacitor is charged..  and a new reading stored in FRAM
         {
             //loading some info to TXbuffer
@@ -249,6 +251,38 @@ int main(void)
             Radio_Pins_config();
             newReading =0;
         }//end radio gate checking
+        
+        if (On_Time_counter >= 30 ) // increas the capcitance since the system is on for at least 15s without outages
+        {
+            Config_storage_num =1;
+            while(Config_storage_num <5) //4 is a max number of caps
+            {
+
+                switch(Config_storage_num)
+                {
+
+                    case 1:
+                        Cap1_config();
+                        break;
+
+                    case 2 :
+                        Cap2_config();
+                        break;
+
+                    case 3 :
+                        Cap3_config();
+                        break;
+
+                    case 4 :
+                        Cap4_config();
+                        break;
+
+                }
+                Config_storage_num  +=1;
+            }
+
+        }
+        
     }//end for loop
 }//end main
 ////////////////////////////////////////////////////////////////////
@@ -355,8 +389,9 @@ void Radio_Pins_config()
 void Cap1_config(){ //charge_ctrl pin P4.1, discharge_ctrl pin P2.4
     P4DIR |= BIT1; //set P4.1 as output
     P2DIR |= BIT4; //set P2.4 as output
-    P4OUT |= BIT1; // drive P4.1 high to close the switch
     P2OUT &= ~BIT4; //drive P2.4 low to prevent discharging the persistant switch's cap
+    P4OUT |= BIT1; // drive P4.1 high to close the switch
+    
     
     
 }
@@ -441,6 +476,7 @@ void __attribute__ ((interrupt(TIMER0_A0_VECTOR))) Timer_A(void)
     TA0CTL &= ~TAIFG; // TAIFG-> Timer_A interrupt flag, 0b = No interrupt pending
     
     T_Counter +=1;
+    On_Time_counter +=1;
     if(T_Counter>=20)
     {
         __bic_SR_register_on_exit(LPM3_bits | GIE); //  Exit LPM3 and clear Globle interrupt

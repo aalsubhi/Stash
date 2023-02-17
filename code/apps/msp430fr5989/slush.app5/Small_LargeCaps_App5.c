@@ -41,7 +41,8 @@ int main(void)
     uint16_t ADCvalue=0;
     uint16_t TimeADC=0,EstimatedTime_ins = 0;
     int32_t temp= 0;
-    uint8_t DeviceID =77; //66 = SmallUFOP+Stash , 77 = LargeUFOP , 99 = smallUFOP
+    uint8_t DeviceID =88
+    ; //88 = largeUFOP ,  99 = smallUFOP  //set up pin P2.5 as input without pulldown when SmallUFOP+Stash  is used
     uint8_t newReading =0;
 
     WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
@@ -84,7 +85,7 @@ int main(void)
     PJDIR |= BIT1;                 // set tempreture Gate PJ.1 as output
     P2DIR &=~BIT7;                 // set Radio_INT P2.7 as input
     P3DIR &=~BIT3;                 // set TempSensor_INT P3.3 as input
-
+//    P2DIR &=~BIT5;                 // set Slush_INT P2.5 as input
 
 
 
@@ -187,7 +188,7 @@ void Ports_config(){
 
     P2DIR = 0b00000000;
     P2OUT = 0b00000000;
-    P2REN = 0b01111110;
+    P2REN = 0b01111110;  //set up pin P2.5 as input without pulldown when SmallUFOP+Stash  is used
 
     P3DIR = 0b00000000;
     P3OUT = 0b00000000;

@@ -136,18 +136,18 @@ Radios_mid1.append(['Part','startTime','endTime'])
 Radios_mid2.append(['Part','startTime','endTime'])
 for i in range(len(Large_Cap_Data)):
         #find how many PK is sent
-        if int(Large_Cap_Data[i][8])== 1 and int(Large_Cap_Data[i+2][8])== 0:
-                if int(Large_Cap_Data[i+2][1]) - int(Large_Cap_Data[i][1]) >8:
+        if int(Large_Cap_Data[i][6])== 1 and int(Large_Cap_Data[i+2][6])== 0:
+                if float(Large_Cap_Data[i+2][1]) - float(Large_Cap_Data[i][1]) >8:
                         LargeCap_PKNB += 1
         #find how many sensor readings
-        if int(Large_Cap_Data[i][6])== 1:
+        if int(Large_Cap_Data[i][5]) == 1:
                 LargeCap_SamplesNB += 1
         #find start and end time for MCU to calculate total avaliablity time
-        if int(Large_Cap_Data[i][3])== 1 and LargeCap_MCU_startFlag == 0:
-                LargeCap_MCU_startTime = int(Large_Cap_Data[i][1])
+        if int(Large_Cap_Data[i][2])== 1 and LargeCap_MCU_startFlag == 0:
+                LargeCap_MCU_startTime = float(Large_Cap_Data[i][1])
                 LargeCap_MCU_startFlag =1
-        if int(Large_Cap_Data[i][3])== 0 and i !=0 and LargeCap_MCU_startFlag == 1 :
-                LargeCap_MCU_endTime = int(Large_Cap_Data[i][1])
+        if int(Large_Cap_Data[i][2])== 0 and i !=0 and LargeCap_MCU_startFlag == 1 :
+                LargeCap_MCU_endTime = float(Large_Cap_Data[i][1])
                 LargeCap_MCU_startFlag=0
         if (LargeCap_MCU_endTime and LargeCap_MCU_startTime):
             #print ("start time %f"%(LargeCap_MCU_startTime)+"end time %f"%(LargeCap_MCU_endTime))
@@ -193,10 +193,10 @@ for i in range(len(Large_Cap_Data)):
 
         #find start and end time for Sensor to calculate total avaliablity time
         if int(Large_Cap_Data[i][3])== 1 and LargeCap_Sensor_startFlag == 0:
-                LargeCap_Sensor_startTime = int(Large_Cap_Data[i][1])
+                LargeCap_Sensor_startTime = float(Large_Cap_Data[i][1])
                 LargeCap_Sensor_startFlag =1
         if int(Large_Cap_Data[i][3])== 0 and i !=0 and LargeCap_Sensor_startFlag == 1 :
-                LargeCap_Sensor_endTime = int(Large_Cap_Data[i][1])
+                LargeCap_Sensor_endTime = float(Large_Cap_Data[i][1])
                 LargeCap_Sensor_startFlag=0
         if (LargeCap_Sensor_endTime and LargeCap_Sensor_startTime):
             #print ("start time %f"%(LargeCap_Sensor_startTime)+"end time %f"%(LargeCap_Sensor_endTime))
@@ -244,10 +244,10 @@ for i in range(len(Large_Cap_Data)):
 
         #find start and end time for Radio to calculate total avaliablity time
         if int(Large_Cap_Data[i][4])== 1 and LargeCap_Radio_startFlag == 0:
-                LargeCap_Radio_startTime = int(Large_Cap_Data[i][1])
+                LargeCap_Radio_startTime = float(Large_Cap_Data[i][1])
                 LargeCap_Radio_startFlag =1
         if int(Large_Cap_Data[i][4])== 0 and i !=0 and LargeCap_Radio_startFlag == 1 :
-                LargeCap_Radio_endTime = int(Large_Cap_Data[i][1])
+                LargeCap_Radio_endTime = float(Large_Cap_Data[i][1])
                 LargeCap_Radio_startFlag=0
         if (LargeCap_Radio_endTime and LargeCap_Radio_startTime):
             #print ("start time %f"%(LargeCap_Radio_startTime)+"end time %f"%(LargeCap_Radio_endTime))
@@ -306,17 +306,17 @@ if len(Large_Cap_Data) >1 :
 for i in range(len(Slush_Cap_Data)):
         #find how many PK is sent
         if int(Slush_Cap_Data[i][6])== 1 and int(Slush_Cap_Data[i+1][6])== 0:
-                if int(Slush_Cap_Data[i+1][1]) - int(Slush_Cap_Data[i][1]) >8:
+                if float(Slush_Cap_Data[i+1][1]) - float(Slush_Cap_Data[i][1]) >8:
                         SlushCap_PKNB += 1
         #find how many sensor readings
         if int(Slush_Cap_Data[i][5])== 1:
                 SlushCap_SamplesNB += 1
         #find start and end time for MCU to calculate total avaliablity time
         if int(Slush_Cap_Data[i][2])== 1 and SlushCap_MCU_startFlag == 0:
-                SlushCap_MCU_startTime = int(Slush_Cap_Data[i][1])
+                SlushCap_MCU_startTime = float(Slush_Cap_Data[i][1])
                 SlushCap_MCU_startFlag =1
         if int(Slush_Cap_Data[i][2])== 0 and i !=0 and SlushCap_MCU_startFlag == 1 :
-                SlushCap_MCU_endTime = int(Slush_Cap_Data[i][1])
+                SlushCap_MCU_endTime = float(Slush_Cap_Data[i][1])
                 SlushCap_MCU_startFlag=0
         if (SlushCap_MCU_endTime and SlushCap_MCU_startTime):
             #print ("start time %f"%(SlushCap_MCU_startTime)+"end time %f"%(SlushCap_MCU_endTime))
@@ -362,10 +362,10 @@ for i in range(len(Slush_Cap_Data)):
 
         #find start and end time for Sensor to calculate total avaliablity time
         if int(Slush_Cap_Data[i][3])== 1 and SlushCap_Sensor_startFlag == 0:
-                SlushCap_Sensor_startTime = int(Slush_Cap_Data[i][1])
+                SlushCap_Sensor_startTime = float(Slush_Cap_Data[i][1])
                 SlushCap_Sensor_startFlag =1
         if int(Slush_Cap_Data[i][3])== 0 and i !=0 and SlushCap_Sensor_startFlag == 1 :
-                SlushCap_Sensor_endTime = int(Slush_Cap_Data[i][1])
+                SlushCap_Sensor_endTime = float(Slush_Cap_Data[i][1])
                 SlushCap_Sensor_startFlag=0
         if (SlushCap_Sensor_endTime and SlushCap_Sensor_startTime):
             #print ("start time %f"%(SlushCap_Sensor_startTime)+"end time %f"%(SlushCap_Sensor_endTime))
@@ -411,10 +411,10 @@ for i in range(len(Slush_Cap_Data)):
 
         #find start and end time for Sensor to calculate total avaliablity time
         if int(Slush_Cap_Data[i][4])== 1 and SlushCap_Radio_startFlag == 0:
-                SlushCap_Radio_startTime = int(Slush_Cap_Data[i][1])
+                SlushCap_Radio_startTime = float(Slush_Cap_Data[i][1])
                 SlushCap_Radio_startFlag =1
         if int(Slush_Cap_Data[i][4])== 0 and i !=0 and SlushCap_Radio_startFlag == 1 :
-                SlushCap_Radio_endTime = int(Slush_Cap_Data[i][1])
+                SlushCap_Radio_endTime = float(Slush_Cap_Data[i][1])
                 SlushCap_Radio_startFlag=0
         if (SlushCap_Radio_endTime and SlushCap_Radio_startTime):
             #print ("start time %f"%(SlushCap_Radio_startTime)+"end time %f"%(SlushCap_Radio_endTime))
@@ -471,17 +471,17 @@ print ("SlushCap MCU starts at %s"%Slush_Cap_Data[1][1]+" ms")
 for i in range(len(Small_Cap_Data)):
         #find how many PK is sent
         if int(Small_Cap_Data[i][6])== 1 and int(Small_Cap_Data[i+1][6])== 0:
-                if int(Small_Cap_Data[i+1][1]) - int(Small_Cap_Data[i][1]) >8:
+                if float(Small_Cap_Data[i+1][1]) - float(Small_Cap_Data[i][1]) >8:
                         SmallCap_PKNB += 1
         #find how many sensor readings
         if int(Small_Cap_Data[i][5])== 1:
                 SmallCap_SamplesNB += 1
         #find start and end time for MCU to calculate total avaliablity time
         if int(Small_Cap_Data[i][2])== 1 and SmallCap_MCU_startFlag == 0:
-                SmallCap_MCU_startTime = int(Small_Cap_Data[i][1])
+                SmallCap_MCU_startTime = float(Small_Cap_Data[i][1])
                 SmallCap_MCU_startFlag =1
         if int(Small_Cap_Data[i][2])== 0 and i !=0 and SmallCap_MCU_startFlag == 1 :
-                SmallCap_MCU_endTime = int(Small_Cap_Data[i][1])
+                SmallCap_MCU_endTime = float(Small_Cap_Data[i][1])
                 SmallCap_MCU_startFlag=0
         if (SmallCap_MCU_endTime and SmallCap_MCU_startTime):
             #print ("start time %f"%(SmallCap_MCU_startTime)+"end time %f"%(SmallCap_MCU_endTime))
@@ -527,10 +527,10 @@ for i in range(len(Small_Cap_Data)):
 
         #find start and end time for Sensor to calculate total avaliablity time
         if int(Small_Cap_Data[i][3])== 1 and SmallCap_Sensor_startFlag == 0:
-                SmallCap_Sensor_startTime = int(Small_Cap_Data[i][1])
+                SmallCap_Sensor_startTime = float(Small_Cap_Data[i][1])
                 SmallCap_Sensor_startFlag =1
         if int(Small_Cap_Data[i][3])== 0 and i !=0 and SmallCap_Sensor_startFlag == 1 :
-                SmallCap_Sensor_endTime = int(Small_Cap_Data[i][1])
+                SmallCap_Sensor_endTime = float(Small_Cap_Data[i][1])
                 SmallCap_Sensor_startFlag=0
         if (SmallCap_Sensor_endTime and SmallCap_Sensor_startTime):
             #print ("start time %f"%(SmallCap_Sensor_startTime)+"end time %f"%(SmallCap_Sensor_endTime))
@@ -577,10 +577,10 @@ for i in range(len(Small_Cap_Data)):
 
         #find start and end time for Radio to calculate total avaliablity time
         if int(Small_Cap_Data[i][4])== 1 and SmallCap_Radio_startFlag == 0:
-                SmallCap_Radio_startTime = int(Small_Cap_Data[i][1])
+                SmallCap_Radio_startTime = float(Small_Cap_Data[i][1])
                 SmallCap_Radio_startFlag =1
         if int(Small_Cap_Data[i][4])== 0 and i !=0 and SmallCap_Radio_startFlag == 1 :
-                SmallCap_Radio_endTime = int(Small_Cap_Data[i][1])
+                SmallCap_Radio_endTime = float(Small_Cap_Data[i][1])
                 SmallCap_Radio_startFlag=0
         if (SmallCap_Radio_endTime and SmallCap_Radio_startTime):
             #print ("start time %f"%(SmallCap_Radio_startTime)+"end time %f"%(SmallCap_Radio_endTime))
