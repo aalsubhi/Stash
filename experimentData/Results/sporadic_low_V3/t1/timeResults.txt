@@ -1,0 +1,24 @@
+LargeCap MCU total avaliable time is 495.071997 Seconds
+LargeCap Sensor total avaliable time is 192.132939 Seconds
+LargeCap Radio total avaliable time is 0.000435 Seconds
+LargeCap MCU starts at  142087.296020 ms
+SlushCap MCU total avaliable time is 512.896513 Seconds
+SlushCap Sensor total avaliable time is 498.976624 Seconds
+SlushCap Radio total avaliable time is 27.600591 Seconds
+SlushCap MCU starts at  12678.897773 ms
+SmallCap MCU total avaliable time is 521.301798 Seconds
+SmallCap Sensor total avaliable time is 508.108798 Seconds
+SmallCap Radio total avaliable time is 9.334759 Seconds
+SmallCap MCU starts at  6659.990741 ms
+ReconfigCap MCU total avaliable time is 452.715514 Seconds
+ReconfigCap Sensor total avaliable time is 303.324538 Seconds
+ReconfigCap Radio total avaliable time is 0.000000 Seconds
+ReconfigCap MCU starts at  13322.747022 ms
+LargeCap samples# 21
+LargeCap PK# 0
+SlushCap samples# 51
+SlushCap PK# 8
+SmallCap samples# 55
+SmallCap PK# 11
+ReconfigCap samples# 34
+ReconfigCap PK# 0

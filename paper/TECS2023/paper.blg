@@ -1,0 +1,111 @@
+This is BibTeX, Version 0.99d (TeX Live 2022)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: paper.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: persist.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--empty publisher in afanasov2020battery
+Warning--empty address in afanasov2020battery
+Warning--require articleno with numpages field in differentialcheckpoint
+Warning--empty publisher in alsubhi2020can
+Warning--empty address in alsubhi2020can
+Warning--empty publisher in cao2008virtual
+Warning--empty address in cao2008virtual
+Warning--require articleno with numpages field in colinchain
+Warning--empty publisher in colin2018reconfigurable
+Warning--empty address in colin2018reconfigurable
+Warning--require articleno with numpages field in chrt2020
+Warning--empty publisher in de2020reliable
+Warning--empty address in de2020reliable
+Warning--empty publisher in dressler2015protocol
+Warning--empty address in dressler2015protocol
+Warning--empty publisher in gomez2016dynamic
+Warning--empty address in gomez2016dynamic
+Warning--require articleno with numpages field in jhester:ufop:sensys
+Warning--empty publisher in hester2017flicker
+Warning--empty address in hester2017flicker
+Warning--page numbers missing in both pages and numpages fields in hester2017mayfly
+Warning--page numbers missing in both pages and numpages fields in hester2016persistent
+Warning--empty publisher in jackson2019capacity
+Warning--empty address in jackson2019capacity
+Warning--empty publisher in jiang2005perpetual
+Warning--empty address in jiang2005perpetual
+Warning--empty publisher in juang2002energy
+Warning--empty address in juang2002energy
+Warning--require articleno with numpages field in kansalpowermanagement
+Warning--empty publisher in lan2017capsense
+Warning--empty address in lan2017capsense
+Warning--no number and no volume in solarbiscuit
+Warning--empty publisher in Muramatsu5684935
+Warning--empty address in Muramatsu5684935
+Warning--empty publisher in nirjon2018lifelong
+Warning--empty address in nirjon2018lifelong
+Warning--require articleno with numpages field in parkpuma
+Warning--empty publisher in park2006ambimax
+Warning--empty address in park2006ambimax
+Warning--empty publisher in powergating
+Warning--empty address in powergating
+Warning--empty publisher in raghunathan2005design
+Warning--empty address in raghunathan2005design
+Warning--empty publisher in rahmati2012tardis
+Warning--empty address in rahmati2012tardis
+Warning--empty publisher in sandhu2021solar
+Warning--empty address in sandhu2021solar
+Warning--empty publisher in simjee2006everlast
+Warning--empty address in simjee2006everlast
+Warning--empty publisher in sorber2007eon
+Warning--empty address in sorber2007eon
+Warning--empty publisher in truong2018capband
+Warning--empty address in truong2018capband
+Warning--empty publisher in yang2021morphy
+Warning--empty address in yang2021morphy
+Warning--empty publisher in yildiz2020defragmenting
+Warning--empty address in yildiz2020defragmenting
+Warning--no number and no volume in zhan2021exploring
+Warning--page numbers missing in both pages and numpages fields in zhan2021exploring
+Warning--empty publisher in zhu2010eshare
+Warning--empty address in zhu2010eshare
+You've used 44 entries,
+            5580 wiz_defined-function locations,
+            1568 strings with 26167 characters,
+and the built_in function-call counts, 51126 in all, are:
+= -- 5675
+> -- 2344
+< -- 0
++ -- 737
+- -- 960
+* -- 4073
+:= -- 5752
+add.period$ -- 220
+call.type$ -- 44
+change.case$ -- 350
+chr.to.int$ -- 43
+cite$ -- 105
+duplicate$ -- 4099
+empty$ -- 2878
+format.name$ -- 939
+if$ -- 11776
+int.to.chr$ -- 2
+int.to.str$ -- 0
+missing$ -- 196
+newline$ -- 390
+num.names$ -- 351
+pop$ -- 1796
+preamble$ -- 1
+purify$ -- 569
+quote$ -- 0
+skip$ -- 1147
+stack$ -- 0
+substring$ -- 4076
+swap$ -- 432
+text.length$ -- 363
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 616
+warning$ -- 61
+while$ -- 323
+width$ -- 0
+write$ -- 808
+(There were 61 warnings)

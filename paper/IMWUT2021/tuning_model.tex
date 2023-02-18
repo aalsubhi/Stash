@@ -8,13 +8,13 @@ Intermittent system designers spend considerable time determining the appropriat
 
 We use the proposed model to determine the centralized and federated energy storage requirements of an intermittent system for a  sense-and-send application. To assist developers in choosing what energy storage approach fits the intermittent system application and the harvested condition for the sense-and-send example, we further demonstrate how different assumptions about harvested energy affect centralized and distributed energy storage options.
 
-The capacitor must be able to store at least as much energy as the task requires in order to ensure task completion. A task's energy consumption can be calculated with equation~\ref{energy_task}, where it is the product of current consumed~(I) in Amp, the system operating voltage~(V), and time required (t) to complete the task. From the datasheets of system components, such as microcontroller and sensors, developers can estimate the task current consumption. During development stages, a task's time can be determined by monitoring the sensor power gate or by monitoring a GIOP pin that can be pulled high before the task begins in the software and pulled low when the task is completed. In addition, the energy stored in any bypass capacitor used for the microcontroller or the peripherals must be added to the task's energy and calculated by equation~\ref{energy_capacitor}.
+The capacitor must be able to store at least as much energy as the task requires in order to ensure task completion. A task's energy consumption can be calculated with equation~\ref{energy_task}, where it is the product of current consumed~(I) in Amp, the system operating voltage~(V), and the time required (t) to complete the task. From the datasheets of system components, such as microcontrollers and sensors, developers can estimate the task's current consumption. During development stages, a task's time can be determined by monitoring the sensor power gate or by monitoring a GIOP pin that can be pulled high before the task begins in the software and pulled low when the task is completed. In addition, the energy stored in any bypass capacitor used for the microcontroller or the peripherals must be added to the task's energy and calculated by equation~\ref{energy_capacitor}.
 
 \begin{equation} \label{energy_task}
  E _{task} = I*V*t \\
 \end{equation}
 
- The amount of energy  a capacitor can store is calculated by using equation~\ref{energy_capacitor} where C is the capacitance in Farad and V is voltage stored in the capacitor. 
+ The amount of energy a capacitor can store is calculated by using equation~\ref{energy_capacitor} where C is the capacitance in Farad and V is the voltage stored in the capacitor. 
 
 \begin{equation} \label{energy_capacitor}
  E _{capacitor} = \frac{C*V^2}{2}\\
@@ -27,7 +27,7 @@ The capacitor must be able to store at least as much energy as the task requires
 E_{sys\_on} - E_{sys\_off}  \ge  E_{tasks}  
 \end{equation}
 
-The energy of the centralized capacitor at the on and off levels of the system voltage can be calculated from equation~\ref{energy_capacitor} . By substituting in equation~\ref{system_capacitor1} the energy stored in a centralized capacitor at both voltage levels, equation~\ref{system_capacitor2} is obtained.
+The energy of the centralized capacitor at the on and off levels of the system voltage can be calculated from equation~\ref{energy_capacitor}. By substituting in equation~\ref{system_capacitor1} the energy stored in a centralized capacitor at both voltage levels, equation~\ref{system_capacitor2} is obtained.
 
 \begin{equation} \label{system_capacitor2}
 \frac{C*V_{sys\_on}^2}{2} - \frac{C*V_{sys\_off} ^2}{2} \ge  E_{tasks}  
@@ -39,9 +39,9 @@ The energy of the centralized capacitor at the on and off levels of the system v
 C \ge  \frac{2*E_{tasks}}{V_{sys\_on}^2 - V_{sys\_off}^2}
 \end{equation}
 
-For example in the sense-and-send application, the measured energy to complete all tasks--including system initialization, get the temperature reading and send the reading through the radio-- is \SI{300.80}{\micro\joule}. The system turn on at \SI{2.8}{\volt} and off at \SI{2.4}{\volt}. The minimum capacitor size can be used in this case is equal or grater than \SI{289.23}{\micro\farad}. 
+For example in the sense-and-send application, the measured energy to complete all tasks--including system initialization, getting the temperature reading and sending the reading through the radio-- is \SI{300.80}{\micro\joule}. The system turn on at \SI{2.8}{\volt} and off at \SI{2.4}{\volt}. The minimum capacitor size that can be used in this case is equal to or greater than \SI{289.23}{\micro\farad}. 
 
-\textbf{Federated Energy option:} the microcontroller and each peripheral has its own capacitor to complete the required task. Thus, the minimum capacitor size should be store enough energy to complete certain tasks. For instance the main capacitor must have enough energy to initialize the system, get the temperature reading and send data to the radio peripheral which is about~\SI{9.321}{\micro\joule}. Using equation~\ref{system_capacitor_final}, the \SI{6.40}{\micro\farad} capacitor is the minimum capacitance required to complete all tasks related to the MCU. The capacitors for other peripherals are calculated in the same manner instead of using the the on and off system voltage level, the interrupt voltage level indicating that the peripheral's capacitor is fully charge, and the voltage level when the peripheral stop operating are used as in equation~\ref{peripheral_capacitor}.
+\textbf{Federated Energy option:} the microcontroller and each peripheral have their own capacitor to complete the required task. Thus, the minimum capacitor size should store enough energy to complete certain tasks. For instance, the main capacitor must have enough energy to initialize the system, get the temperature reading and send data to the radio peripheral which is about~\SI{9.321}{\micro\joule}. Using equation~\ref{system_capacitor_final}, the \SI{6.40}{\micro\farad} capacitor is the minimum capacitance required to complete all tasks related to the MCU. The capacitors for other peripherals are calculated in the same manner instead of using the on and off system voltage level, the interrupt voltage level indicating that the peripheral's capacitor is fully charged, and the voltage level when the peripheral stop operating are used as in equation~\ref{peripheral_capacitor}.
  \begin{equation} \label{peripheral_capacitor}
 C _{peripheral} \ge  \frac{2*E_{task}}{V_{peripheral\_INT}^2 - V_{peripheral\_off}^2}
 \end{equation}

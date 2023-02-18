@@ -6,7 +6,7 @@
   % include first image
   \includegraphics[width=0.9\columnwidth]{figs/SlushCap.pdf}
   \caption{
-Federated energy~(UFoP) architecture consisting of an energy harvester, a charge controller, a computational core, and two common peripherals.  \system expands UFoP by adding a large capacitor (\system~Cap) to store excess energy.
+Federated energy~(UFoP) architecture consists of an energy harvester, a charge controller, a computational core, and two common peripherals.  \system expands UFoP by adding a large capacitor (\system~Cap) to store excess energy.
   }
   \label{fig:SlushCap_design}
 \end{figure}
@@ -18,11 +18,11 @@ Instead of increasing the size of the device's total capacitance (or capacitors 
 
 
 
-\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys} with a negligible overhead (around \SI{110}{\nano\ampere} current draw), where each device's processor and peripherals have individual storage capacitors, and a charge controller that routes energy to those capacitors.
+\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys} with a negligible overhead (around \SI{110}{\nano\ampere} current draw)\hey{need to update it to reflect the new modification I did. -AA}, where each device's processor and peripherals have individual storage capacitors, and a charge controller that routes energy to those capacitors.
 %
-MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor), while waiting for other components (\ie sensors, radios) to charge up.
+MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.
 %
-Once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor for use later to extend device operation time.
+Once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor for use later to extend device operation time during energy scarcity and perform extra tasks during burst time. 
 %
 Using \system with minimal federated energy storage, devices can startup quickly under low energy conditions and use excess energy to extend operation when energy is scarce.
 
@@ -48,7 +48,7 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
   This energy routing requires minimal latency and no added software complexity. %\note{ addressing R2 comment :What happens in case the incoming energy becomes zero and the stash capacitor is not fully charged? Will the device be able to take energy from the partially charged stash capacitor?}
   %
  %\changetext{}
- The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving highest priority.%\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
+ The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving the highest priority.%\note{Hopefully  this addressed R2 concern : How Stash capacitor energy is distributed between processor and peripherals?}
  
  %\changetext{}
  The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
