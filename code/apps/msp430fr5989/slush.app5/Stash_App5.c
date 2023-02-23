@@ -84,7 +84,7 @@ int main(void)
     PJDIR |= BIT1;                 // set tempreture Gate PJ.1 as output
     P2DIR &=~BIT7;                 // set Radio_INT P2.7 as input
     P3DIR &=~BIT3;                 // set TempSensor_INT P3.3 as input
-//    P2DIR &=~BIT5;                 // set Slush_INT P2.5 as input
+    P2DIR &=~BIT5;                 // set Slush_INT P2.5 as input
 
 
 
@@ -187,7 +187,7 @@ void Ports_config(){
 
     P2DIR = 0b00000000;
     P2OUT = 0b00000000;
-    P2REN = 0b01011110;  //set up pin P2.5 as input without pulldown when SmallUFOP+Stash  is used
+    P2REN = 0b01011110;  //set up pin P2.5 as input without pulldown when Stash  is used
 
     P3DIR = 0b00000000;
     P3OUT = 0b00000000;

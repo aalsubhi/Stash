@@ -43,7 +43,7 @@ TX_buffer[0] = 88; //77 = smallCap , 88 = slushCap ,99 = largeCap
           ADC_Pins_config();
         // Note that  ADC12CTL0 ,  ADC12CTL1 and ADC12MCTL0 Can be modified only when ADC12ENC = 0.
         ADC12CTL0 &= ~ADC12ENC;                  //disable ADC conversion
-        ADC12MCTL0 |= ADC12INCH_10 ;       // ADC12INCH_1-> A10 ADC input select; Vref = VCC = 2V
+        ADC12MCTL0 |= ADC12INCH_10 ;       // ADC12INCH_10-> A10 ADC input select; Vref = VCC = 2V
       //turn on the wetness sensor by driving the gate high
           P5OUT |=BIT0;
         __delay_cycles(10000); // wait 1ms

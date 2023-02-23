@@ -32,17 +32,22 @@ LFLAGS = -L $(SUPPORT_FILE_DIRECTORY)
 DRIVER:= tilib
 
 # Compiling
-all: cc1101.o Small_LargeCaps_App6.c Stash_App6.c Reconfig_App6.c
+all: cc1101.o Small_LargeCaps_App6.c Stash_App6_uv.c  Stash_App6_temp.c Reconfig_App6.c
 	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Small_LargeCaps_App6.c -o Small_LargeCaps_App6.elf
-	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Stash_App6.c -o Stash_App6.elf
+	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Stash_App6_uv.c -o Stash_App6_uv.elf
+	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Stash_App6_temp.c -o Stash_App6_temp.elf
 	$(GCC) $(CXXFLAGS) $(LFLAGS) $< Reconfig_App6.c -o Reconfig_App6.elf
 		
 cc1101.o : $(RADIOLIBDIR)/cc1101.c
-	$(G++)  $(CXXFLAGS) $(LFLAGS) -c $< -o $@
+	$(GCC) -c $(CXXFLAGS) $(LFLAGS) -c $< -o $@
 
 # Upload to board
-install_stash: Stash_App6.elf
-	mspdebug $(DRIVER) "prog Stash_App6.elf" --allow-fw-update
+
+install_stash_solar: Stash_App6_uv.elf
+	mspdebug $(DRIVER) "prog Stash_App6_uv.elf" --allow-fw-update
+
+install_stash_thermal: Stash_App6_temp.elf
+	mspdebug $(DRIVER) "prog Stash_App6_temp.elf" --allow-fw-update
 
 install_small_large: Small_LargeCaps_App6.elf
 	mspdebug $(DRIVER) "prog Small_LargeCaps_App6.elf" --allow-fw-update

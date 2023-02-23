@@ -18,10 +18,10 @@ It runs on msp430fr5989 at 1MHz .
 #define INTMAP1_REGISTER 0x2a
 #define FILTER_CONTROL_REGISTER 0x2C
 #define TIMERA0_THRESHOLD 10
-#define TX_BUFFER_SIZE 19  // 61 is the maximum cc1101 radio PK size
+#define TX_BUFFER_SIZE 18  // 61 is the maximum cc1101 radio PK size
 #define FRAM_BUFFER_SIZE 16
 #define SAMPLES  0x1A
-#define DEVICE_ID 66  //66 = SmallUFOP+Stash , 77 = LargeUFOP , 99 = SmallUFOP
+#define DEVICE_ID 77  ///66 = Stash , 77 = ReconfigStorage , 99 = SmallUFOP,  88 = largeUFOP
 // 0x1A= 26 , 0x10 = 16 , 0xC=12
 
 
@@ -69,10 +69,12 @@ int main(void)
     WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
     PM5CTL0 &= ~LOCKLPM5;
     Ports_config(); //  setting all unused ports as input with pull down resistors and the used ones as input only
-//    P3DIR |= BIT7;                 // set  P3.7 as output for debugging
+    P3DIR |= BIT7;                 // set ACCEL_gate P3.7 as output
+    P3OUT &=~ BIT7;                 // set P3.7 low
    
     Clocks_config(); // configure the clocks first in order to configure the TimerA0
   
+    P3OUT |= BIT7;                 // set P3.7 high to turn on ACCEL
     
     ADC12_config(); // configure ADC12 module
     
@@ -298,12 +300,13 @@ int main(void)
             
             //loading some info to TXbuffer
             TX_buffer[0]= DEVICE_ID;
-            TX_buffer[1]= (uint8_t)(GT_Counter & 0xFF); //mask to get the low byte
-            TX_buffer[2]= (uint8_t)(GT_Counter  >> 8 ); // shift to get the high byte
+            TX_buffer[1]= 0;
+//            TX_buffer[1]= (uint8_t)(GT_Counter & 0xFF); //mask to get the low byte
+//            TX_buffer[2]= (uint8_t)(GT_Counter  >> 8 ); // shift to get the high byte
             //loading FRAM contents to TXbuffer
             for (i=0; i<FRAM_BUFFER_SIZE; i++)
             {
-                TX_buffer[i+3] = FRAMBuffer1[i];
+                TX_buffer[i+2] = FRAMBuffer1[i];
                 
             }
             
@@ -379,7 +382,7 @@ void Ports_config(){
     
     P3DIR = 0b00000000;
     P3OUT = 0b00000000;
-    P3REN = 0b10001111;  //set pull down for P3.7 if not used for debugging
+    P3REN = 0b00001111;  
     
     P4DIR = 0b00000000;
     P4OUT = 0b00000000;
@@ -704,6 +707,16 @@ void delayMillisec(unsigned long millis) {
     TA1CTL = TACLR + MC__STOP;
 }
 /////////////////////////////////////////////////////////////
+void Cap1_config(){ //charge_ctrl pin P4.1, discharge_ctrl pin P2.4
+    P4DIR |= BIT1; //set P4.1 as output
+    P2DIR |= BIT4; //set P2.4 as output
+    P2OUT &= ~BIT4; //drive P2.4 low to prevent discharging the persistant switch's cap
+    P4OUT |= BIT1; // drive P4.1 high to close the switch
+    
+    
+    
+}
+//////////////////////////////////////////////////////////
 
 void Cap1_DeConfig(){
     P4DIR |= BIT1; //set P4.1 as output

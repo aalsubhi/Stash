@@ -1,4 +1,4 @@
-
+fCap1_config
 /* This App is written to evaluate the reconfigurable storage aganist Slush cap in term of continuous sensing. The app will try to increase the front end capacitor gradually as long as the power outag is between 10s and 70s. When the outages last more than 70s, deactivate all the frontend cpacitors to use the small main cap on board. 
  This App for sensing tempreture every ~10 seconds using TimerA0 (fires every 0.5s) and CusTARD. Then write it to FRAM. When the radio is avilable, sends the whenever there is a new reading.
  

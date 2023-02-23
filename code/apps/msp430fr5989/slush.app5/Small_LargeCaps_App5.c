@@ -122,7 +122,7 @@ int main(void)
             P1DIR &= ~BIT2;                          // set up ADC pin P1.2 as input to save power
             
 //            P3OUT &= ~BIT7; // drive P3.7 low for debugging
-            temp = (((ADCvalue *2000L)/4096L)-500L)/10L; // convert ADC reading to tempreture in C
+            temp = (((ADCvalue *2000L)/4095L)-500L)/10L; // convert ADC reading to tempreture in C
             //shift the reading to get the new reading at the front
             for (i=FRAM_BUFFER_SIZE; i>1; i--)
             {
