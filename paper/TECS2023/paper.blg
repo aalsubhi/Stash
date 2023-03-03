@@ -6,8 +6,6 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Database file #1: persist.bib
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-Warning--empty publisher in afanasov2020battery
-Warning--empty address in afanasov2020battery
 Warning--require articleno with numpages field in differentialcheckpoint
 Warning--empty publisher in alsubhi2020can
 Warning--empty address in alsubhi2020can
@@ -57,8 +55,8 @@ Warning--empty publisher in simjee2006everlast
 Warning--empty address in simjee2006everlast
 Warning--empty publisher in sorber2007eon
 Warning--empty address in sorber2007eon
-Warning--empty publisher in truong2018capband
-Warning--empty address in truong2018capband
+Warning--empty publisher in xiang2013powering
+Warning--empty address in xiang2013powering
 Warning--empty publisher in yang2021morphy
 Warning--empty address in yang2021morphy
 Warning--empty publisher in yildiz2020defragmenting
@@ -67,45 +65,45 @@ Warning--no number and no volume in zhan2021exploring
 Warning--page numbers missing in both pages and numpages fields in zhan2021exploring
 Warning--empty publisher in zhu2010eshare
 Warning--empty address in zhu2010eshare
-You've used 44 entries,
+You've used 45 entries,
             5580 wiz_defined-function locations,
-            1568 strings with 26167 characters,
-and the built_in function-call counts, 51126 in all, are:
-= -- 5675
-> -- 2344
+            1573 strings with 26121 characters,
+and the built_in function-call counts, 52108 in all, are:
+= -- 5924
+> -- 2254
 < -- 0
-+ -- 737
-- -- 960
-* -- 4073
-:= -- 5752
-add.period$ -- 220
-call.type$ -- 44
-change.case$ -- 350
-chr.to.int$ -- 43
-cite$ -- 105
-duplicate$ -- 4099
-empty$ -- 2878
-format.name$ -- 939
-if$ -- 11776
++ -- 701
+- -- 1011
+* -- 4095
+:= -- 5781
+add.period$ -- 225
+call.type$ -- 45
+change.case$ -- 346
+chr.to.int$ -- 44
+cite$ -- 104
+duplicate$ -- 4114
+empty$ -- 2897
+format.name$ -- 907
+if$ -- 11980
 int.to.chr$ -- 2
 int.to.str$ -- 0
-missing$ -- 196
-newline$ -- 390
-num.names$ -- 351
-pop$ -- 1796
+missing$ -- 195
+newline$ -- 401
+num.names$ -- 359
+pop$ -- 1784
 preamble$ -- 1
-purify$ -- 569
+purify$ -- 570
 quote$ -- 0
-skip$ -- 1147
+skip$ -- 1151
 stack$ -- 0
-substring$ -- 4076
-swap$ -- 432
-text.length$ -- 363
+substring$ -- 4410
+swap$ -- 429
+text.length$ -- 530
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 616
-warning$ -- 61
-while$ -- 323
+type$ -- 630
+warning$ -- 59
+while$ -- 330
 width$ -- 0
-write$ -- 808
-(There were 61 warnings)
+write$ -- 829
+(There were 59 warnings)

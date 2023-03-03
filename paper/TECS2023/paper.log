@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.5.20)  17 FEB 2023 13:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.5.20)  3 MAR 2023 12:20
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -818,62 +818,62 @@ File: lstlang1.sty 2020/03/24 1.8d listings language file
 (/usr/local/texlive/2022/texmf-dist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2020/03/24 1.8d (Carsten Heinz)
 )
-Class acmart Info: Using journal code tecs on input line 186.
+Class acmart Info: Using journal code tecs on input line 198.
 Package translations Info: No language package found. I am going to use `englis
-h' as default language. on input line 196.
+h' as default language. on input line 208.
 
 (./paper.aux)
 \openout1 = `paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 196.
+LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 208.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line
- 196.
+ 208.
  (/usr/local/texlive/2022/texmf-dist/tex/latex/newtx/omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 196.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 208.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 208.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 208.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 208.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 208.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 208.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-196.
+208.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 196.
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 196.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 208.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 208.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 208.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 196.
+ 208.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 196.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 196.
+LaTeX Font Info:    ... okay on input line 208.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 208.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 196.
+e 208.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 196.
+LaTeX Font Info:    ... okay on input line 208.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 196.
+(Font)              scaled to size 8.0pt on input line 208.
 LaTeX Font Info:    Trying to load font information for OT1+LinuxLibertineT-TLF
- on input line 196.
+ on input line 208.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.
 fd
@@ -881,47 +881,47 @@ File: OT1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for OT1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 196.
+(Font)              scaled to size 8.0pt on input line 208.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.2pt on input line 196.
+(Font)              scaled to size 6.2pt on input line 208.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 5.5pt on input line 196.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 196
+(Font)              scaled to size 5.5pt on input line 208.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 208
 .
  (/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 196
+LaTeX Font Info:    Trying to load font information for U+msb on input line 208
 .
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-196.
+208.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-196.
+208.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2015/03/20 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-196.
+208.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
-LaTeX Info: Redefining \microtypecontext on input line 196.
-Package microtype Info: Applying patch `item' on input line 196.
-Package microtype Info: Applying patch `toc' on input line 196.
-Package microtype Info: Applying patch `eqnum' on input line 196.
+LaTeX Info: Redefining \microtypecontext on input line 208.
+Package microtype Info: Applying patch `item' on input line 208.
+Package microtype Info: Applying patch `toc' on input line 208.
+Package microtype Info: Applying patch `eqnum' on input line 208.
 
 
-Package microtype Warning: Unable to apply patch `footnote' on input line 196.
+Package microtype Warning: Unable to apply patch `footnote' on input line 208.
 
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
@@ -929,7 +929,7 @@ Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 196.
+LaTeX Info: Redefining \showhyphens on input line 208.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -937,7 +937,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 196.
+Package hyperref Info: Link coloring OFF on input line 208.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
 
@@ -950,9 +950,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count335
 )
-LaTeX Info: Redefining \ref on input line 196.
-LaTeX Info: Redefining \pageref on input line 196.
-LaTeX Info: Redefining \nameref on input line 196.
+LaTeX Info: Redefining \ref on input line 208.
+LaTeX Info: Redefining \pageref on input line 208.
+LaTeX Info: Redefining \nameref on input line 208.
  (./paper.out) (./paper.out)
 \@outlinefile=\write4
 \openout4 = `paper.out'.
@@ -1031,31 +1031,31 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 196.
+or `english'. on input line 208.
 \c@lstlisting=\count344
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 14.4pt on input line 285.
+(Font)              scaled to size 14.4pt on input line 297.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 285.
+(Font)              scaled to size 14.4pt on input line 297.
 LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF o
-n input line 285.
+n input line 297.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd
 File: T1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Lin
 uxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 285.
+(Font)              scaled to size 14.4pt on input line 297.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxBiolinumT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 285.
+(Font)              scaled to size 12.0pt on input line 297.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 285.
+(Font)              scaled to size 12.0pt on input line 297.
 LaTeX Font Info:    Trying to load font information for TS1+LinuxLibertineT-TLF
- on input line 285.
+ on input line 297.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.
 fd
@@ -1063,26 +1063,26 @@ File: TS1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for TS1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 285.
+(Font)              scaled to size 8.0pt on input line 297.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 285.
+(Font)              scaled to size 9.0pt on input line 297.
  (./abstract.tex)
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 9.0pt on input line 285.
+(Font)              scaled to size 9.0pt on input line 297.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 9.0pt on input line 285.
+(Font)              scaled to size 9.0pt on input line 297.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 285.
+(Font)              scaled to size 9.0pt on input line 297.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.3pt on input line 285.
+(Font)              scaled to size 7.3pt on input line 297.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
@@ -1095,14 +1095,16 @@ LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 1.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 10.95pt on input line 1.
-LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 22.
- [1.1{/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
+(Font)              scaled to size 10.0pt on input line 3.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 10.0pt on input line 41.
-) (./background.tex
+(Font)              scaled to size 10.0pt on input line 3.
+LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 10.0pt on input line 26.
+ [1.1{/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]) (
+./background.tex
 LaTeX Font Info:    Trying to load font information for TS1+LinuxBiolinumT-TLF 
-on input line 16.
+on input line 13.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.f
 d
@@ -1110,147 +1112,124 @@ File: TS1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for TS1/L
 inuxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 16.
+(Font)              scaled to size 10.0pt on input line 13.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxBiolinumT-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [2.2]) (./system_design.tex
-<figs/SlushCap.pdf, id=121, 349.305pt x 297.11pt>
+ [2.2]
+<figs/solar_traces/indoor_solar_traces.pdf, id=115, 505.89pt x 505.89pt>
+File: figs/solar_traces/indoor_solar_traces.pdf Graphic file (type pdf)
+<use figs/solar_traces/indoor_solar_traces.pdf>
+Package pdftex.def Info: figs/solar_traces/indoor_solar_traces.pdf  used on inp
+ut line 33.
+(pdftex.def)             Requested size: 221.62703pt x 221.62737pt.
+ [3.3 <./figs/solar_traces/indoor_solar_traces.pdf>])
+(./system_design.tex
+<figs/SlushCap.pdf, id=141, 349.305pt x 297.11pt>
 File: figs/SlushCap.pdf Graphic file (type pdf)
 <use figs/SlushCap.pdf>
 Package pdftex.def Info: figs/SlushCap.pdf  used on input line 7.
 (pdftex.def)             Requested size: 221.62703pt x 188.51314pt.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 10.0pt on input line 10.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [3.3]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 7.3pt on input line 25.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 5.5pt on input line 25.
-
-[4.4 <./figs/SlushCap.pdf>]
+ [4.4 <./figs/SlushCap.pdf>]
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 10.0pt on input line 65.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 7.3pt on input line 65.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
 (Font)              scaled to size 5.5pt on input line 65.
+ [5.5]
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 76.
 ) (./implementation.tex
-<figs/Stash_board.pdf, id=166, 606.34532pt x 317.98799pt>
+<figs/Stash_board.pdf, id=182, 606.34532pt x 317.98799pt>
 File: figs/Stash_board.pdf Graphic file (type pdf)
 <use figs/Stash_board.pdf>
 Package pdftex.def Info: figs/Stash_board.pdf  used on input line 15.
 (pdftex.def)             Requested size: 221.62703pt x 116.22719pt.
- [5.5]) (./eval.tex [6.6 <./figs/Stash_board.pdf>]
-<figs/sporadic_low_15m_3mLow_3moff_t3.pdf, id=209, 505.89pt x 505.89pt>
+
+[6.6 <./figs/Stash_board.pdf>]) (./eval.tex [7.7]
+<figs/sporadic_low_15m_3mLow_3moff_t3.pdf, id=225, 505.89pt x 505.89pt>
 File: figs/sporadic_low_15m_3mLow_3moff_t3.pdf Graphic file (type pdf)
 <use figs/sporadic_low_15m_3mLow_3moff_t3.pdf>
 Package pdftex.def Info: figs/sporadic_low_15m_3mLow_3moff_t3.pdf  used on inpu
-t line 74.
+t line 79.
 (pdftex.def)             Requested size: 226.14749pt x 226.15085pt.
-<figs/sensingCoverage_sporadic_low_15m_3mLow_0p4_1p1_3moff.pdf, id=210, 216.81p
+<figs/sensingCoverage_sporadic_low_15m_3mLow_0p4_1p1_3moff.pdf, id=226, 216.81p
 t x 216.81pt>
 File: figs/sensingCoverage_sporadic_low_15m_3mLow_0p4_1p1_3moff.pdf Graphic fil
 e (type pdf)
 <use figs/sensingCoverage_sporadic_low_15m_3mLow_0p4_1p1_3moff.pdf>
 Package pdftex.def Info: figs/sensingCoverage_sporadic_low_15m_3mLow_0p4_1p1_3m
-off.pdf  used on input line 81.
+off.pdf  used on input line 86.
 (pdftex.def)             Requested size: 135.68987pt x 135.69447pt.
+ [8.8]
+Underfull \vbox (badness 4846) has occurred while \output is active []
 
-Underfull \vbox (badness 1874) has occurred while \output is active []
-
- [7.7]
-[8.8 <./figs/sporadic_low_15m_3mLow_3moff_t3.pdf> <./figs/sensingCoverage_spora
-dic_low_15m_3mLow_0p4_1p1_3moff.pdf>]
-<figs/sporadic_high_15m_10shigh_40soff_t2.pdf, id=241, 505.89pt x 505.89pt>
-File: figs/sporadic_high_15m_10shigh_40soff_t2.pdf Graphic file (type pdf)
-<use figs/sporadic_high_15m_10shigh_40soff_t2.pdf>
-Package pdftex.def Info: figs/sporadic_high_15m_10shigh_40soff_t2.pdf  used on 
-input line 122.
-(pdftex.def)             Requested size: 226.14749pt x 226.15085pt.
-<figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.pdf, id=242, 216.81pt x 
-216.81pt>
-File: figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.pdf Graphic file (t
-ype pdf)
-<use figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.pdf>
-Package pdftex.def Info: figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.
-pdf  used on input line 129.
-(pdftex.def)             Requested size: 135.68987pt x 135.69447pt.
+ [9.9 <./figs/sporadic_low_15m_3mLow_3moff_t3.pdf> <./figs/sensingCoverage_spor
+adic_low_15m_3mLow_0p4_1p1_3moff.pdf>]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/it' will be
-(Font)              scaled to size 10.0pt on input line 139.
-<figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf, id=246, 505
-.89pt x 505.89pt>
-File: figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf Graphic
- file (type pdf)
-<use figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf>
-Package pdftex.def Info: figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40
-soff_t2.pdf  used on input line 156.
-(pdftex.def)             Requested size: 226.14749pt x 226.15085pt.
-<figs/SensingCoverage_hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t1.
-pdf, id=247, 216.81pt x 216.81pt>
-File: figs/SensingCoverage_hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40sof
-f_t1.pdf Graphic file (type pdf)
-<use figs/SensingCoverage_hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff
-_t1.pdf>
-Package pdftex.def Info: figs/SensingCoverage_hybird_low_high_20m_12m_3mLow_3mo
-ff_8m_10shigh_40soff_t1.pdf  used on input line 164.
-(pdftex.def)             Requested size: 135.68987pt x 135.69447pt.
- [9.9 <./figs/sporadic_high_15m_10shigh_40soff_t2.pdf> <./figs/sensingCoverage_
-sopradic_high_15m_10shigh_40soff.pdf>]
-[10.10 <./figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf> <.
-/figs/SensingCoverage_hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t1.
-pdf>]
-<figs/IndoorActivity_t1.pdf, id=287, 505.89pt x 505.89pt>
-File: figs/IndoorActivity_t1.pdf Graphic file (type pdf)
-<use figs/IndoorActivity_t1.pdf>
-Package pdftex.def Info: figs/IndoorActivity_t1.pdf  used on input line 200.
-(pdftex.def)             Requested size: 226.14749pt x 226.15085pt.
-<figs/SensingCoverage_indoorActivity.pdf, id=288, 216.81pt x 216.81pt>
-File: figs/SensingCoverage_indoorActivity.pdf Graphic file (type pdf)
-<use figs/SensingCoverage_indoorActivity.pdf>
-Package pdftex.def Info: figs/SensingCoverage_indoorActivity.pdf  used on input
- line 208.
-(pdftex.def)             Requested size: 135.68987pt x 135.69447pt.
+(Font)              scaled to size 10.0pt on input line 143.
 
-Underfull \vbox (badness 1014) has occurred while \output is active []
 
- [11.11 <./figs/IndoorActivity_t1.pdf> <./figs/SensingCoverage_indoorActivity.p
-df>])
-(./discussion.tex
-Underfull \vbox (badness 3668) has occurred while \output is active []
+LaTeX Warning: Reference `fig:sporadic_high_availability' on page 10 undefined 
+on input line 181.
+
+
+LaTeX Warning: Reference `fig:SmallCapWorst_sensing_Coverage' on page 10 undefi
+ned on input line 181.
+
+
+LaTeX Warning: Reference `fig:SlushCapBest_availability' on page 10 undefined o
+n input line 197.
+
+
+LaTeX Warning: Reference `fig:SlushCapBest_sensing_Coverage' on page 10 undefin
+ed on input line 197.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10.10]
+
+LaTeX Warning: Reference `fig:Indoor_availability' on page 11 undefined on inpu
+t line 238.
+
+
+LaTeX Warning: Reference `fig:Indoor_sensing_Coverage' on page 11 undefined on 
+input line 238.
+
+) (./discussion.tex [11.11]) (./related_work.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12.12])
-(./related_work.tex
-Underfull \vbox (badness 7362) has occurred while \output is active []
-
- [13.13])
 (./conclusions.tex) Excluding 'acks' comment. (./paper.bbl
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 8.0pt on input line 54.
-LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 75
+(Font)              scaled to size 8.0pt on input line 51.
+LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 57
 .
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 File: t1zi4.fd 2018/01/14 T1/zi4 (Inconsolata)
 )
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 8.0pt on input line 75.
+(Font)              scaled to size 8.0pt on input line 57.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 8.0pt on input line 75.
+(Font)              scaled to size 8.0pt on input line 57.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 6.2pt on input line 75.
- [14.14]
-[15.15])
+(Font)              scaled to size 6.2pt on input line 57.
+ [13.13]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [14.14])
 
 FiXme Summary: Number of notes: 0,
 (FiXme)        Number of warnings: 0,
@@ -1258,18 +1237,21 @@ FiXme Summary: Number of notes: 0,
 (FiXme)        Number of fatal errors: 0,
 (FiXme)        Total: 0.
 
-[16.16] (./paper.aux)
+[15.15] (./paper.aux)
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `paper.out' has not changed.
-(rerunfilecheck)             Checksum: AA706427313BEF7C086A20C9F49EEFD1;1940.
+(rerunfilecheck)             Checksum: 66FA4CCF2FD1131C624E060B6775E3C4;1978.
  ) 
 Here is how much of TeX's memory you used:
- 26409 strings out of 478268
- 483965 string characters out of 5846347
- 925385 words of memory out of 5000000
- 43313 multiletter control sequences out of 15000+600000
- 658649 words of font info for 504 fonts, out of 8000000 for 9000
+ 26359 strings out of 478268
+ 481295 string characters out of 5846347
+ 925467 words of memory out of 5000000
+ 43282 multiletter control sequences out of 15000+600000
+ 657490 words of font info for 495 fonts, out of 8000000 for 9000
  1308 hyphenation exceptions out of 8191
- 84i,18n,131p,998b,1048s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,131p,1492b,1044s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}{
 /usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/libertine/lbtn_ki75ao.enc}{/
 usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/libertine/lbtn_kijugd.enc}{/u
@@ -1291,10 +1273,10 @@ LibertineT.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/libertine
 rtine/LinLibertineTBI.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/publi
 c/libertine/LinLibertineTI.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/
 public/newtx/txsys.pfb>
-Output written on paper.pdf (16 pages, 8455594 bytes).
+Output written on paper.pdf (15 pages, 8439780 bytes).
 PDF statistics:
- 471 PDF objects out of 1000 (max. 8388607)
- 387 compressed objects within 4 object streams
- 86 named destinations out of 1000 (max. 500000)
- 111259 words of extra memory for PDF output out of 128383 (max. 10000000)
+ 428 PDF objects out of 1000 (max. 8388607)
+ 355 compressed objects within 4 object streams
+ 84 named destinations out of 1000 (max. 500000)
+ 111234 words of extra memory for PDF output out of 128383 (max. 10000000)
 

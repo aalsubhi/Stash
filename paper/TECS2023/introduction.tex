@@ -1,25 +1,19 @@
 \section{Introduction}
 \label{sec:intro}
-% Intermittent sensors are great but challenging!
-Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts in many sensing applications ranging from greenhouse and archaeological site monitoring~\cite{jhester:ufop:sensys, afanasov2020battery}
-to gesture recognition for interactive interfaces~\cite{truong2018capband}.
-With variable and unpredictable energy harvesting patterns and tight resource constraints, they are also challenging to design.
+Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainable alternative to their traditional battery-powered counterparts in many sensing applications, particularly: \textbf{1- health tracking}~\cite{sandhu2021solar, lan2017capsense, kalantarian2016pedometers,huang2018toward} , one of the most critical applications for everyone. Due to the low accessibility to healthcare, batteryless wearables would provide more features at reduced costs and maintenance for a larger number of populations, \eg elderly and children. \textbf{2- Animal tracking}~\cite{juang2002energy, dressler2015protocol, sorber2012tula}, with batteryless sensors, researchers would study the behavior of more undiscovered animal species without having to expose them to hazardous batteries or disturb them with frequent maintenance. 
 
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy.
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
-One challenge is tuning a device's energy storage.
-Energy harvesting is often difficult to predict, application requirements and behaviors evolve, and designers often don't know what size of the storage capacitor (or capacitors) to use for each application and harvesting environment.
-Small changes in energy storage capacity can significantly impact a device or an application's performance~\cite{zhan2021exploring}, and the conventional intuition---that more energy storage is always better---is often wrong.
+In the context of variable and unpredictable energy harvesting patterns in which such sensors will be deployed and the tight resource constraints, tuning the device's energy storage is a challenge. It is difficult to predict energy harvesting in mobile scenarios since application requirements and behaviors change, and designers are often unsure of the size of the storage capacitor (or capacitors) required for each application and harvesting environment. Small changes in energy storage capacity can significantly impact a device or an application’s performance~\cite{zhan2021exploring}, and the conventional intuition---that more energy storage is always better---is often wrong specifically for mobile devices. 
 
-
-For intermittent devices, the right storage size depends on both harvesting conditions and application needs.
-Larger capacitors can support longer tasks and do more work during their active periods, but they take longer to recover when they lose power, and may never charge up enough to turn on the device, during periods of low energy.
-In contrast, smaller capacitors charge more quickly, allowing devices to start up quickly and take advantage of low-energy situations or short bursts of energy.
-With less energy storage, a device's power outages are typically more frequent, periods of computation are shorter, and once fully charged the device cannot leverage the excess energy available during peak harvesting times.
-The device's ideal capacitor size may vary over time as energy harvesting conditions change.
+%For intermittent devices, the right storage size depends on both harvesting conditions and application needs.
+%Larger capacitors can support longer tasks and do more work during their active periods, but they take longer to recover when they lose power, and may never charge up enough to turn on the device, during periods of low energy.
+%In contrast, smaller capacitors charge more quickly, allowing devices to start up quickly and take advantage of low-energy situations or short bursts of energy.
+%With less energy storage, a device's power outages are typically more frequent, periods of computation are shorter, and once fully charged the device cannot leverage the excess energy available during peak harvesting times.
+%The device's ideal capacitor size may vary over time as energy harvesting conditions change.
 
 %proposed solutions for power management in batteryless systems:
-A few techniques aim to improve energy storage for intermittent devices.
+A few techniques aim to improve energy storage for intermittent devices where the harvested energy changes much more smoothly during the day or the year~\cite{kim2021ray}. \eg, the light condition outdoors /indoors changes in the granularity of hours, and not considering a mobile condition where the energy availability changes in millisecond granularity. \arwa{I tried to emphasize this point because a SenSys reviewer complained about why we don't evaluate Stash outdoors where the harvesting condition is changing smoothly.}
 Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially-charged but, but with fixed-sized capacitors, UFoP users still face the same tradeoffs.
 With Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} devices can adjust their energy storage to meet the needs of different application tasks; 
 %
@@ -30,25 +24,26 @@ This can delay reactions.
 When harvesting conditions change, the device can't adjust until after it is fully charged based on its current storage setting. 
 %
 If a large storage size is selected and energy becomes scarce during a power outage, that outage may last indefinitely, until 1)~harvesting conditions improve or 2)~the energy switches' state expires and resets (approx.\SI{3}{\minute} in the published version).
-\hey{do we need to mention Morphy~\cite{yang2021morphy}? -AA}
+%\arwa{do we need to mention Morphy~\cite{yang2021morphy}? I think we can include it in the related work and not mention it here since it is designed for IoT and not intermittent devices. }
 %
+
 GRANT~\cite{yildiz2020defragmenting} also provides a new mechanism for routing energy stored on one peripheral's capacitor to another at runtime---a mechanism that only works when the MCU is active, incurs additional computation costs and delays, and is unable to adapt to changing harvesting conditions during power outages.
 
 
 % This is the main motivation for stash
 All of these methods make energy storage more flexible to meet application needs, but none allow the system to adapt to changing harvesting conditions at all times (including during power outages).
-Different devices will likely harvest different amounts of energy and have different ideal capacitor sizes.
-A mobile device's harvested energy may change dramatically and unpredictably over time \eg animal~\cite{juang2002energy, dressler2015protocol, sorber2012tula} and human~\cite{sandhu2021solar, lan2017capsense, kalantarian2016pedometers,huang2018toward} activity tracker.
+
+Morphy~\cite{yang2021morphy} on the other hand, aims to maximize the operation time for Internet-of-Thing devices in response to changes in harvest environments by offering run-time configurable storage using an external MCU--different from the system's main MCU--that monitors the harvested condition frequently with a significant power overhead~(2.38~W in the published version) and with the assumption that MCU is always powered on using a supercapacitor.  
 %Similarly, a tree near a stationary solar-powered device can easily produce harvested energy that is unstable throughout the day and changes frequently from minute to minute.
 Current techniques approach dynamic energy harvesting conditions with static solutions, require developers to predict the unpredictable, and present an unnecessary decision between a quick recovery and effectively using available energy.
-These storage-sizing decisions are almost guaranteed to produce poor results for some devices at some point in time.
+These storage-sizing decisions are almost guaranteed to produce poor results for mobile devices at some point in time.
 
-This paper addresses this issue with \system, a flexible energy storage approach that extends energy storage for times of energy abundance and provides a run-time adaptation indicator, without lengthening recovery times and allowing devices to take advantage of short bursts of harvested energy when energy is scarce.
+This paper addresses this issue with \system, a flexible energy storage approach that extends energy storage for times of energy abundance and provides a run-time adaptation indicator, without lengthening recovery times and allowing mobile sensors to take advantage of short bursts of harvested energy when energy is scarce.
 Specifically, this paper makes the following contributions:
 
 \begin{compactenum}
-	\item We describe \system, a new hardware technique~\hey{IMWUT reviewers don't like call it technique: R1 " I would sell it as a new power
-    management system that uses excess energy, not as a "technique". -AA} that allows batteryless devices to use excess harvested energy without affecting the early start of the batteryless system under low energy.
+	\item We describe \system, a new hardware technique~\arwa{IMWUT reviewers don't like call it technique: R1 " I would sell it as a new power
+    management system that uses excess energy, not as a "technique".} that extending (UFoP~\cite{jhester:ufop:sensys})  to allow mobile batteryless devices to use excess harvested energy without affecting the early start of the batteryless system under low energy.
 	\item We provide a reference \system implementation that extends the Flicker hardware platform~\cite{hester2017flicker}, and which will be made available to the research community at the time of publication.
-	\item We evaluate \system using a range of synthetic and real recorded solar energy traces and two applications: indoor temperature sensing and human activity monitoring. These experiments compare \system to three other hardware configurations using small, large, and run-time reconfigurable federated energy storage to illustrate both the trade-off between starting up quickly and using excess energy to enable longer run times and how \system provides a compromise between these options.
+	\item We evaluate \system using a range of synthetic and real recorded solar energy traces and two applications: indoor temperature sensing and human activity monitoring. These experiments compare \system to three other hardware configurations using small, large, and run-time reconfigurable energy storage to illustrate both the trade-off between starting up quickly and using excess energy to enable longer run times and how \system provides a compromise between these options.
 \end{compactenum}

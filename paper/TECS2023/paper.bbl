@@ -38,24 +38,6 @@
 \providecommand\natexlab[1]{#1}
 \providecommand\showeprint[2][]{arXiv:#2}
 
-\bibitem[\protect\citeauthoryear{Afanasov, Bhatti, Campagna, Caslini, Centonze,
-  Dolui, Maioli, Barone, Alizai, Siddiqui, et~al\mbox{.}}{Afanasov
-  et~al\mbox{.}}{2020}]%
-        {afanasov2020battery}
-\bibfield{author}{\bibinfo{person}{Mikhail Afanasov},
-  \bibinfo{person}{Naveed~Anwar Bhatti}, \bibinfo{person}{Dennis Campagna},
-  \bibinfo{person}{Giacomo Caslini}, \bibinfo{person}{Fabio~Massimo Centonze},
-  \bibinfo{person}{Koustabh Dolui}, \bibinfo{person}{Andrea Maioli},
-  \bibinfo{person}{Erica Barone}, \bibinfo{person}{Muhammad~Hamad Alizai},
-  \bibinfo{person}{Junaid~Haroon Siddiqui}, {and} \bibinfo{person}{others}.}
-  \bibinfo{year}{2020}\natexlab{}.
-\newblock \showarticletitle{Battery-less zero-maintenance embedded sensing at
-  the mithr{\ae}um of circus maximus}. In \bibinfo{booktitle}{{\em Proceedings
-  of the 18th Conference on Embedded Networked Sensor Systems}}.
-  \bibinfo{pages}{368--381}.
-\newblock
-
-
 \bibitem[\protect\citeauthoryear{Ahmed, Bhatti, Alizai, Siddiqui, and
   Mottola}{Ahmed et~al\mbox{.}}{2019}]%
         {differentialcheckpoint}
@@ -308,6 +290,18 @@ Retrieved January 1, 2021 from
 \newblock
 
 
+\bibitem[\protect\citeauthoryear{Inc}{Inc}{2015}]%
+        {TMP35_datasheet}
+\bibfield{author}{\bibinfo{person}{Analog~Devices Inc}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \bibinfo{title}{Low Voltage Temperature Sensors Data sheet (Rev. H)}.
+\newblock   (\bibinfo{year}{2015}).
+\newblock
+\showURL{%
+Retrieved January 1, 2021 from
+  \url{https://www.analog.com/media/en/technical-documentation/data-sheets/TMP35_36_37.pdf}}
+
+
 \bibitem[\protect\citeauthoryear{Instruments}{Instruments}{2019}]%
         {MSP430FR5994}
 \bibfield{author}{\bibinfo{person}{Texas Instruments}.}
@@ -387,6 +381,20 @@ Retrieved April 5, 2020 from \url{https://www.ti.com/tool/MSP-EXP430FR5994}}
 \showISSN{1539-9087}
 \showDOI{%
 \url{https://doi.org/10.1145/1274858.1274870}}
+
+
+\bibitem[\protect\citeauthoryear{Kim, Ahn, Shin, and Cha}{Kim
+  et~al\mbox{.}}{2021}]%
+        {kim2021ray}
+\bibfield{author}{\bibinfo{person}{Daeyong Kim}, \bibinfo{person}{Junick Ahn},
+  \bibinfo{person}{Jun Shin}, {and} \bibinfo{person}{Hojung Cha}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Ray tracing-based light energy prediction for
+  indoor batteryless sensors}.
+\newblock \bibinfo{journal}{{\em Proceedings of the ACM on Interactive, Mobile,
+  Wearable and Ubiquitous Technologies\/}} \bibinfo{volume}{5},
+  \bibinfo{number}{1} (\bibinfo{year}{2021}), \bibinfo{pages}{1--27}.
+\newblock
 
 
 \bibitem[\protect\citeauthoryear{Lan, Ma, Xu, Hassan, and Hu}{Lan
@@ -574,18 +582,17 @@ Retrieved April 5, 2020 from \url{https://www.ti.com/tool/MSP-EXP430FR5994}}
 \newblock
 
 
-\bibitem[\protect\citeauthoryear{Truong, Zhang, Muncuk, Nguyen, Bui, Nguyen,
-  Lv, Chowdhury, Dinh, and Vu}{Truong et~al\mbox{.}}{2018}]%
-        {truong2018capband}
-\bibfield{author}{\bibinfo{person}{Hoang Truong}, \bibinfo{person}{Shuo Zhang},
-  \bibinfo{person}{Ufuk Muncuk}, \bibinfo{person}{Phuc Nguyen},
-  \bibinfo{person}{Nam Bui}, \bibinfo{person}{Anh Nguyen}, \bibinfo{person}{Qin
-  Lv}, \bibinfo{person}{Kaushik Chowdhury}, \bibinfo{person}{Thang Dinh}, {and}
-  \bibinfo{person}{Tam Vu}.} \bibinfo{year}{2018}\natexlab{}.
-\newblock \showarticletitle{Capband: Battery-free successive capacitance
-  sensing wristband for hand gesture recognition}. In \bibinfo{booktitle}{{\em
-  Proceedings of the 16th ACM Conference on Embedded Networked Sensor
-  Systems}}. \bibinfo{pages}{54--67}.
+\bibitem[\protect\citeauthoryear{Xiang, Chi, Li, Luo, Tang, Zhao, and
+  Yang}{Xiang et~al\mbox{.}}{2013}]%
+        {xiang2013powering}
+\bibfield{author}{\bibinfo{person}{Tianyu Xiang}, \bibinfo{person}{Zicheng
+  Chi}, \bibinfo{person}{Feng Li}, \bibinfo{person}{Jun Luo},
+  \bibinfo{person}{Lihua Tang}, \bibinfo{person}{Liya Zhao}, {and}
+  \bibinfo{person}{Yaowen Yang}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Powering indoor sensing with airflows: a trinity of
+  energy harvesting, synchronous duty-cycling, and sensing}. In
+  \bibinfo{booktitle}{{\em Proceedings of the 11th ACM Conference on Embedded
+  Networked Sensor Systems}}. ACM, \bibinfo{pages}{16}.
 \newblock
 
 

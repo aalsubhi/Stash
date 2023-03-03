@@ -1,29 +1,26 @@
 \section{Evaluation}
 \label{sec:evaluation}
-The goal of \system is to allow intermittent devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions.
+The goal of \system is to allow intermittent mobile devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions.
 %
-In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real energy traces.
+In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real solar and thermal energy traces.
 %
 For repeatability, we use Ekho~\cite{ekho-sensys} to both records the \iv surfaces and emulate the surfaces for each experimental run.
 
-Adafruit Analog Uv Light Sensor (Guva-S12Sd) 
+%Adafruit Analog Uv Light Sensor (Guva-S12Sd) 
 
-\noindpar{Hardware Configurations.} Throughout our evaluation, we compare three different hardware configurations: a UFoP system with small capacitors~(\textit{SmallUFoP}), a UFoP system with larger capacitors~(\textit{LargeUFoP}), and the SmallUFoP configuration augmented with \system ~(\textit{SmallUFoP + \system}).
-For the \textit{SmallUFoP} configuration, we selected the smallest acceptable capacitor sizes, using the guidelines that we discussed in~\ref{sec:system}.
+\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations: UFoP system with a small front-end (main) capacitor~(\textit{Small\_FE}), with a large front-end capacitor~(\textit{Large\_FE}),  with ~(\textit{Small\_FE}) augmented with \system ~(\textit{Small\_FE+ \_FEsystem}), and with reconfigurable front-end capacitors array~(\textit{Reconfig\_FE}) that can be configured in the run-time similar to Capybara~\cite{colin2018reconfigurable}. To make the comparison fair, we implement a simple adaptive reconfigure approach during run time based on the harvester conditions, unlike Capybara which reconfigures based on applications tasks.  During outage , (\textit{Reconfig\_FE}) maintains the reconfiguration switches status for about~\SI{2.5}{\minute}as in Capybara.  (\textit{Reconfig\_FE}) always start with the smallest capacitance that is equivalent to~(\textit{Small\_FE}) and increase the capacitance gradually if the power outages are less than~\SI{1}{\minute} which means there is harvested energy. When the outages are greater than \SI{1}{\minute}, \textit{Reconfig\_FE} falls back to the smallest capacitance and maintains it till the system is on for at least 15s without outages then expands to the maximum capacitance. 
+
+For the \textit{Small\_FE} configuration, we selected the smallest acceptable capacitor sizes, using the equations that we discussed in~\ref{sec:system}.
 %
-In contrast, for the \textit{LargeUFoP} configuration, we increase all capacitor sizes to make the total capacitance equivalent to the SmallUFoP+\system setting.
+In contrast, for the~\textit{Large\_FE} and~(\textit{Reconfig\_FE}) configurations, we increase the main single capacitor and series of capacitors size only respectively to make the total capacitance equivalent to the Small\_FE+\system setting.
 
 %\hey{add some explanation about why you did this. Why did you add what you added? Why distribute the extra storage throughout?_resolved AA}
-Both configurations use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary in the size of the federated capacitors.
+All configurations use the Flicker compute core, sensor, and radio peripherals along with overvoltage protection, and vary in the size of the front-end capacitors.
 %
-For the temperature sensing application, \textit{SmallUFoP} uses \SI{14.5}{\micro\farad}, \SI{420}{\nano\farad} and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{205}{\micro\farad}, \SI{15}{\micro\farad} and \SI{220}{\micro\farad} for main, sensor, and radio capacitors respectively.
-For the realtime human activity monitoring,  \textit{SmallUFoP} uses \SI{18}{\micro\farad}, and \SI{100}{\micro\farad} , while \textit{LargeUFoP} uses \SI{220}{\micro\farad}, and \SI{220}{\micro\farad} for main, and radio capacitors respectively.
-%\hey{You need to justify your decisions here. Why are you using different capacitor sizes for each set of experiments? It sounds from the text like it is due to the energy traces. I think it was actually due to the needs of each application. Right now, it just sounds arbitrary, and a little fishy. All of your decisions need to make sense._resolved AA}
+For the temperature sensing application, we use \SI{420}{\nano\farad} and \SI{100}{\micro\farad} for the sensor and radio respectively in all hardware configurations. \textit{Large\_FE}) uses a~\SI{347.5}{\micro\farad} front-end capacitor, \textit{Small\_FE} uses \SI{14.5}{\micro\farad} front-end capacitor,and~(\textit{Reconfig\_FE}) uses~a \SI{347.5}{\micro\farad} split in~\SI{14.5}{\micro\farad}, ~\SI{33}{\micro\farad}, and 3 capacitors of size~\SI{100}{\micro\farad}.
+For the realtime human activity monitoring, all configurations has \SI{100}{\micro\farad} for the radio peripheral,~\textit{Small\_FE} uses \SI{18}{\micro\farad}, and \ \textit{Large} uses \SI{351}{\micro\farad}, and ~(\textit{Reconfig\_FE}) uses~a \SI{351}{\micro\farad} split in~\SI{18}{\micro\farad}, ~\SI{33}{\micro\farad}, and 3 capacitors of size~\SI{100}{\micro\farad}.
 
-The \textit{SmallUFoP+\system} configuration is identical to the \textit{SmallUFoP} configuration except for an additional \system peripheral with a \SI{325}{\micro\farad} and \SI{322}{\micro\farad} capacitor for the temperature sensing  and the realtime human activity monitoring applications respectively.
-%
-%\hey{again, make it clear why you are differentiating --- it's not because of the traces. It's because of the application? Arbitrary numbers with no explanation is NOT your friend._resolved AA}
-%
+The \textit{Small\_FE+\system} configuration is identical to the \textit{Small\_FE} configuration except for an additional \system peripheral with a \SI{333}{\micro\farad}.
 
 %\hey{this is important. I think you want to mention or allude to it earlier because it answers some of my prior questions. Whenever possible you want to lead with motivation. When the reader hears about WHAT you did, it should make perfect sense to them WHY you did it. Even if they have to wait for 3--4 sentences for the explanation they will be annoyed during the brief period during which they don't understand your reasoning._resolved AA}
 %
@@ -36,7 +33,7 @@ We completely discharge all capacitors before each experiment in order to remove
 In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage.
 One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available} or charged up sufficiently to use.
 %
-Availability is defined by each application depending on it's specific needs.
+Availability is defined by each application depending on its specific needs.
 %
 A radio could be considered \emph{available} when it has enough energy to send a message.
 %
@@ -48,9 +45,9 @@ We monitor the availability of the MCU, sensor, and radio components throughout 
 %
 The typical input sampling currents for analog measurement devices, like oscilloscopes and data acquisition devices~(DAQs) --- while inconsequential in most system evaluations --- significantly affect our results and the correct operation of our test devices.
 %
-Instead, we use a Texas Instruments MSP430FR5994 Launchpad~\cite{MSP430FR5994}, and measure only digital inputs, which have much lower input bias current.
+Instead, we use a Texas Instruments MSP430FR5994 Launchpad~\cite{MSP430FR5994} and measure only digital inputs, which have much lower input bias current.
 %
-We power the launchpad externally at \SI{2.2}{\volt} to match the test device's logic levels, and program the launchpad to report pin state changes (from high to low and low to high) and the time stamps of those changes to a connected laptop through its USB connection.
+We power the launchpad externally at \SI{2.2}{\volt} to match the test device's logic levels and program the launchpad to report pin state changes (from high to low and low to high) and the time stamps of those changes to a connected laptop through its USB connection.
 %
 By reporting state changes only, we are able to monitor availability with sub-\si{\micro\second} accuracy.
 
@@ -62,11 +59,18 @@ Sensor coverage captures both the amount of work performed (number of sensor rea
 
 In our experiments, we use periodic sensing applications that attempt to sample and report sensor readings (energy permitting) every $T_{s}$ seconds, and whenever the base station receives a sensor reading (and accompanying timestamp), the $T_{s}$ seconds of time centered at the reading's time stamp are considered to be \emph{covered} by the reading.
 %
-An internal timer is used to time sensor readings, and CusTARD timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. %\hey{is it CusTARD-style or CusTARD? Earlier in the paper, we mention that Flicker has CusTARD on it. Need to keep those wording's consistent._resolved AA}
+An internal timer is used to time sensor readings, and CusTARD timekeeper~\cite{hester2016persistent} is used to account for additional delays incurred due to power outages. 
 %
 To provide redundancy in case of packet loss, each radio packet contains the most recent six readings along with their timestamps.
 %
-Using both the node-assigned and base station-assigned timestamps we map each reading to a window of covered time, and compute the sensor coverage of the experimental run by adding up all of the covered windows, minus any overlaps.
+Using both the node-assigned and base station-assigned timestamps we map each reading to a window of covered time and compute the sensor coverage of the experimental run by adding up all of the covered windows, minus any overlaps.
+
+\noindpar{Application:}
+In this first experiment, we use an indoor temperature sensing application that periodically collects temperature readings and sends those readings to a base station.
+In this application, the MCU wakes up from sleep~(LPM3) every 10 seconds using a timer to sense the temperature using a TMP35 sensor~\cite{TMP35_datasheet} and transmits the new value along with the five previous readings (if there are any) using the CC1101 radio when its storage capacitor is sufficiently charged. 
+When the radio is not available, it will continue to gather data, keeping up to six prior readings and their corresponding timestamps in a circular queue in nonvolatile FRAM, to be sent later when more energy is harvested and the radio becomes available.
+Once the queue is full, each new reading is added to the front of the queue and the oldest reading is discarded.  
+
 
 \begin{figure}[t]
 \begin{subfigure}[b]{0.5\textwidth}
@@ -83,23 +87,22 @@ Using both the node-assigned and base station-assigned timestamps we map each re
   \caption{Sensor Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both SmallUFoP and SmallUFoP+\system compared to LargeUFoP. Radio availability in SmallUFoP+\system is close to SmallUFoP where it never turned on in the LargeUFoP setting. (b)~SmallUFoP gives the highest sensor coverage followed by SmallUFoP+\system, while LargeUFoP was unable to charge up enough to send data.}
+\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both Small\_FE and Small\_FE+\system compared to both Reconfig\_FE and Large\_FE. Radio availability in Small\_FE+\system is close to Small\_FE where it is never turned on in both  Large\_FE and Reconfig\_FE settings. (b)~Small\_FE gives the highest sensor coverage followed by Small\_FE+\system, while Reconfig\_FE and Large\_FE were unable to charge up enough to send data.}
 \label{fig:LargeCapWorst}
 \end{figure}
 
 
 \subsection{Indoor Temperature Sensing Experiments}
-%\hey{I've been harping on this a bit, but I'm concerned about focusing these too much on the energy traces. It needs to be REALLY clear that these are driven by different applications._resolved AA}
-In order to understand how energy harvesting conditions impact \system's performance, we evaluate our \system peripheral prototype with SmallUFoP using example solar energy traces with harvesting patterns that favor the strengths and weaknesses of different capacitor sizes. In this experiment, we use the indoor temperature sensing application we described in section~\ref{sec:system}.
+In order to understand how energy harvesting conditions impact \system's performance, we evaluate our \system peripheral prototype with SmallUFoP using example solar energy traces with harvesting patterns that favor the strengths and weaknesses of different capacitor sizes. In this experiment, we use the indoor temperature sensing application we described above.
 %
 The purpose is both to provide intuition about how different harvesting characteristics impact device performance and to evaluate how well SmallUFoP+\system can adapt to those different scenarios.
 
-\noindpar{Energy traces.} For these experiments, we generate three different energy harvesting patterns using a programmable light box.
+\noindpar{Energy traces.} For these experiments, we generate three different energy harvesting patterns using a programmable lightbox.
 The box consists of a car headlight controlled by Arduino Duemilanove~\cite{Arduino_Duemilanove} and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light.
 A laptop, connected over USB to the Arduino, sends commands to adjust the light intensity over time, and the panel is connected to an Ekho~\cite{ekho-sensys}, which records current-voltage (\iv) pairs as light levels change.
 We use Ekho software tools to generate \iv surfaces from the collected pairs, which can then be emulated or played back, repeatedly, to test devices.
 
-The light box can generate a nearly-infinite range of possible harvesting patterns, but we focus on the following three traces that effectively capture the tradeoff between small and large federated capacitors:
+The light box can generate a nearly-infinite range of possible harvesting patterns, but we focus on the following three traces that effectively capture the tradeoff between small and large main capacitors:
 
 \noindpar{Trace 1.} The first energy trace represents an energy-scarce environment where little energy arrives for short periods of time.
 We create this trace by alternating between a dim light setting (around 240~lux) for 3~minutes and darkness (light off) for 3~minutes for a total duration of 15 minutes.
@@ -116,24 +119,24 @@ It starts with the first pattern (from Trace~1), which lasts for 12 minutes, fol
 We run nine experiments, using Ekho to emulate each of the three recorded energy traces to power each of our three hardware configurations.
 We repeat each experiment 3~times and calculate the average availability of both the MCU and peripherals, as well as the sensor coverage.
 
-\begin{figure}[t]
-  \centering
-\begin{subfigure}[b]{.5\textwidth}
-  % include first image
-  \includegraphics[width=\textwidth]{figs/sporadic_high_15m_10shigh_40soff_t2.pdf}
-  \caption{Availability of MCU and the peripherals}
-  \label{fig:sporadic_high_availability}
-\end{subfigure}
-\begin{subfigure}[b]{.3\textwidth}
- \centering
-  % include second image
-  \includegraphics[width=\textwidth]{figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.pdf}
-  \caption{Sensor Coverage}
-  \label{fig:SmallCapWorst_sensing_Coverage}
-\end{subfigure}
-\caption{Temperature sensing results using the sporadic high-energy trace. (a)~The availability of MCU and the temperature sensor are similar in both LargeUFoP and SmallUFoP+\system hardware options, unlike SmallUFoP which loses power frequently due to limited energy storage. (b)~LargeUFoP achieves the best sensor coverage, followed by SmallUFoP+\system, while SmallUFoP falls behind due to more frequent power failures when energy is scarce. }
-\label{fig:SmallCapWorst}
-\end{figure}
+%\begin{figure}[t]
+%  \centering
+%\begin{subfigure}[b]{.5\textwidth}
+%  % include first image
+%  \includegraphics[width=\textwidth]{figs/sporadic_high_15m_10shigh_40soff_t2.pdf}
+%  \caption{Availability of MCU and the peripherals}
+%  \label{fig:sporadic_high_availability}
+%\end{subfigure}
+%\begin{subfigure}[b]{.3\textwidth}
+% \centering
+%  % include second image
+%  \includegraphics[width=\textwidth]{figs/sensingCoverage_sopradic_high_15m_10shigh_40soff.pdf}
+%  \caption{Sensor Coverage}
+%  \label{fig:SmallCapWorst_sensing_Coverage}
+%\end{subfigure}
+%\caption{Temperature sensing results using the sporadic high-energy trace. (a)~The availability of MCU and the temperature sensor are similar in both LargeUFoP and SmallUFoP+\system hardware options, unlike SmallUFoP which loses power frequently due to limited energy storage. (b)~LargeUFoP achieves the best sensor coverage, followed by SmallUFoP+\system, while SmallUFoP falls behind due to more frequent power failures when energy is scarce. }
+%\label{fig:SmallCapWorst}
+%\end{figure}
 
 \noindpar{Results:}
 
@@ -150,25 +153,25 @@ The temperature sensor follows the same pattern, where it is ready to use in bot
 Throughout the entire 15-minute experiment, the LargeUFoP configuration's radio never becomes available, while SmallUFoP without/with \system are able to start sending packets after roughly 2~minutes.
 
 
-\begin{figure}[t]
-\begin{subfigure}[b]{.5\textwidth}%.40
-  \centering
-  % include first image
-  \includegraphics[width=\textwidth]{figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf}
-  \caption{Availability of MCU and the peripherals}
-  \label{fig:SlushCapBest_availability}
-\end{subfigure}
-%\par
-\begin{subfigure}[b]{.3\textwidth} %.25
- \centering
-  % include second image
-  \includegraphics[width=\textwidth]{figs/SensingCoverage_hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t1.pdf}
-  \caption{Sensor Coverage}
-  \label{fig:SlushCapBest_sensing_Coverage}
-\end{subfigure}
-\caption{Temperature sensing results using the hybrid energy trace. (a)~The MCU and the temperature sensor are available earlier in both SmallUFoP and SmallUFoP+\system compared to LargeUFoP. In SmallUFoP+\system, radio availability is close to SmallUFoP where it is 12 minutes behind in LargeUFoP. The availability of MCU and temperature sensor in SmallUFoP+\system becomes similar to LargeUFoP after 12 minutes, unlike SmallUFoP which loses power frequently due to its limited energy storage. (b) SmallUFoP+\system achieves the best sensor coverage followed by LargeUFoP option where SmallUFoP has the lowest sensor coverage.}
-\label{fig:SlushCapBest}
-\end{figure}
+%\begin{figure}[t]
+%\begin{subfigure}[b]{.5\textwidth}%.40
+%  \centering
+%  % include first image
+%  \includegraphics[width=\textwidth]{figs/hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t2.pdf}
+%  \caption{Availability of MCU and the peripherals}
+%  \label{fig:SlushCapBest_availability}
+%\end{subfigure}
+%%\par
+%\begin{subfigure}[b]{.3\textwidth} %.25
+% \centering
+%  % include second image
+%  \includegraphics[width=\textwidth]{figs/SensingCoverage_hybird_low_high_20m_12m_3mLow_3moff_8m_10shigh_40soff_t1.pdf}
+%  \caption{Sensor Coverage}
+%  \label{fig:SlushCapBest_sensing_Coverage}
+%\end{subfigure}
+%\caption{Temperature sensing results using the hybrid energy trace. (a)~The MCU and the temperature sensor are available earlier in both SmallUFoP and SmallUFoP+\system compared to LargeUFoP. In SmallUFoP+\system, radio availability is close to SmallUFoP where it is 12 minutes behind in LargeUFoP. The availability of MCU and temperature sensor in SmallUFoP+\system becomes similar to LargeUFoP after 12 minutes, unlike SmallUFoP which loses power frequently due to its limited energy storage. (b) SmallUFoP+\system achieves the best sensor coverage followed by LargeUFoP option where SmallUFoP has the lowest sensor coverage.}
+%\label{fig:SlushCapBest}
+%\end{figure}
 
 Whether we consider availability or sensor coverage, SmallUFoP has a slight edge over the one with \system.
 The difference is small, amounting to 1~additional packet transmission and a 2\% difference in sensor coverage.
@@ -194,25 +197,25 @@ In contrast, SmallUFoP consistently trails the other two with significantly wors
 The \textbf{\textit{hybrid energy trace}} results, shown in figures~\ref{fig:SlushCapBest_availability} and~\ref{fig:SlushCapBest_sensing_Coverage} demonstrate the advantage of using small federated energy with \system.
 When faced with energy conditions that vary between those that favor small capacitors and those that favor larger capacitors, SmallUFoP+\system's sensor coverage exceeded LargeUFoP and SmallUFoP by~4\% and~8\% respectively.
 
-\begin{figure}[t]
-\begin{subfigure}[b]{.5\textwidth}%.40
-  \centering
-  % include first image
-  \includegraphics[width=\textwidth]{figs/IndoorActivity_t1.pdf}
-  \caption{Availability of MCU and the peripherals}
-  \label{fig:Indoor_availability}
-\end{subfigure}
-%\par
-\begin{subfigure}[b]{.3\textwidth} %.25
- \centering
-  % include second image
-  \includegraphics[width=\textwidth]{figs/SensingCoverage_indoorActivity.pdf}
-  \caption{Sensor Coverage}
-  \label{fig:Indoor_sensing_Coverage}
-\end{subfigure}
-\caption{Real time human activity monitoring results using real energy traces. (a)~The MCU,  and accelerometer are more available in both SmallUFoP and SmallUFoP+\system compared to LargeUFoP. Radio is not available in LargeUFoP for over 10 minutes from the start of the experiment. (b)~SmallUFoP+\system achieves the highest coverage compared to the other two options. This improvement in the sensing comes from the flexibility afforded by small federated energy storage with \system peripheral that enables intermittent sensor operating under very low energy and extended the availability under burst energy.}
-\label{fig:Indoor_sensing}
-\end{figure}
+%\begin{figure}[t]
+%\begin{subfigure}[b]{.5\textwidth}%.40
+%  \centering
+%  % include first image
+%  \includegraphics[width=\textwidth]{figs/IndoorActivity_t1.pdf}
+%  \caption{Availability of MCU and the peripherals}
+%  \label{fig:Indoor_availability}
+%\end{subfigure}
+%%\par
+%\begin{subfigure}[b]{.3\textwidth} %.25
+% \centering
+%  % include second image
+%  \includegraphics[width=\textwidth]{figs/SensingCoverage_indoorActivity.pdf}
+%  \caption{Sensor Coverage}
+%  \label{fig:Indoor_sensing_Coverage}
+%\end{subfigure}
+%\caption{Real time human activity monitoring results using real energy traces. (a)~The MCU,  and accelerometer are more available in both SmallUFoP and SmallUFoP+\system compared to LargeUFoP. Radio is not available in LargeUFoP for over 10 minutes from the start of the experiment. (b)~SmallUFoP+\system achieves the highest coverage compared to the other two options. This improvement in the sensing comes from the flexibility afforded by small federated energy storage with \system peripheral that enables intermittent sensor operating under very low energy and extended the availability under burst energy.}
+%\label{fig:Indoor_sensing}
+%\end{figure}
 
 %
 Without performing any computation, SmallUFoP+\system adapts to the changing energy harvesting conditions.
@@ -221,7 +224,7 @@ And, in conditions where energy harvesting patterns change, SmallUFoP+\system gi
 
 
 \subsection{Real Time Activity Monitoring Experiment}
-In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFoP+\system head-to-head against SmallUFoP and LargeUFoP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use a continuous realtime human activity monitoring application we explained in section~\ref{sec:system}.
+In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios, we also evaluate SmallUFoP+\system head-to-head against SmallUFoP and LargeUFoP in a wearable activity monitoring application using real recorded energy traces. For this experiment, we use a continuous real-time human activity monitoring application we explained in section~\ref{sec:system}.
 
 \noindpar{Energy trace:} For this experiment, we recorded a 20-minute \iv surface using a body-worn Ekho.
 We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking.
