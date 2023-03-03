@@ -11,7 +11,7 @@ BS_Data_file= argumentList[0]
 LargeCap_Data_file = argumentList[1]
 SlushCap_Data_file = argumentList[2]
 SmallCap_Data_file = argumentList[3]
-
+REconfigCap_Data_file = argumentList[4]
 
 
 
@@ -52,26 +52,32 @@ with open(LargeCap_Data_file) as _file:
 with open(SlushCap_Data_file) as _file:
     csv_reader= csv.reader(_file, delimiter=',')
     SlushCap_Data = list(csv_reader)
+    
+with open(REconfigCap_Data_file) as _file:
+    csv_reader= csv.reader(_file, delimiter=',')
+    ReconfigCap_Data = list(csv_reader)
 
 
 SmallCap_EmulationStatTime = datetime.strptime(SmallCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p")
 LargeCap_EmulationStatTime = datetime.strptime(LargeCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p")
 SlushCap_EmulationStatTime = datetime.strptime(SlushCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p")
+ReconfigCap_EmulationStatTime = datetime.strptime(ReconfigCap_Data[0][0],"%Y-%m-%d_%I-%M-%S_%p")
 
 print(SmallCap_EmulationStatTime)
 print(LargeCap_EmulationStatTime)
 print(SlushCap_EmulationStatTime)
+print(ReconfigCap_EmulationStatTime )
 
 
 
 SmallCap_samples_coverage= []
 LargeCap_samples_coverage= []
 SlushCap_samples_coverage= []
-
+ReconfigCap_samples_coverage= []
 
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== "SmallUFOP":
+    if BS_Data[i][1]== "SmallCap":
         print("---------small--------------")
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p") #%Y-%m-%d_%I-%M-%S.%f_%p
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
@@ -86,6 +92,7 @@ for i in range(len(BS_Data)):
         j=4
         timeStamp = Endtime_period
         while(j<=LastIndex):
+            print("BS_data")
             print(int(BS_Data[i][j]))
             #hybird#############
             if(int(BS_Data[i][j]) == 25 and timeStamp <= 750):
@@ -97,6 +104,7 @@ for i in range(len(BS_Data)):
                 timeStamp -= (int(BS_Data[i][j]))*10
             if(timeStamp>0):
                 SmallCap_samples_coverage.append([timeStamp,timeStamp+10])
+            print("timeStamp")
             print(timeStamp)
             j=j+2
 
@@ -106,7 +114,7 @@ for i in range(len(BS_Data)):
 
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'LargeUFOP':
+    if BS_Data[i][1]== 'LargeCap':
         print("---------large--------------")
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p")
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
@@ -133,7 +141,7 @@ for i in range(len(BS_Data)):
         print("------------------------")
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'SmallUFOP+Stash':
+    if BS_Data[i][1]== 'Stash':
         print("---------slush--------------")
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p")
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
@@ -159,6 +167,34 @@ for i in range(len(BS_Data)):
             j=j+2
 
         print("------------------------")
+        
+for i in range(len(BS_Data)):
+    if BS_Data[i][1]== 'ReconfigCap':
+        print("---------Reconfig--------------")
+        RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p")
+        # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
+        Endtime_period = (RTime - ReconfigCap_EmulationStatTime).seconds
+        ReconfigCap_samples_coverage.append([Endtime_period,Endtime_period+10])
+        print(Endtime_period)
+        Totaltime = 0
+        if (int(BS_Data[i][2])<6):
+            LastIndex = int(BS_Data[i][2])*2
+        else:
+            LastIndex=12
+        j=4
+        timeStamp = Endtime_period
+        while(j<=LastIndex):
+            print(int(BS_Data[i][j]))
+            if(int(BS_Data[i][j]) >1):
+                timeStamp -= ((int(BS_Data[i][j])-2))*10
+            else:
+                timeStamp -= (int(BS_Data[i][j])*10)
+            if(timeStamp>0):
+                ReconfigCap_samples_coverage.append([timeStamp,timeStamp+10])
+            print(timeStamp)
+            j=j+2
+
+        print("------------------------")
 
 
 
@@ -170,7 +206,10 @@ print(LargeCap_samples_coverage)
 print("/////////////////////////")
 print(SlushCap_samples_coverage)
 print("/////////////////////////")
+print(ReconfigCap_samples_coverage)
+print("/////////////////////////")
 ob = Solution()
+
 SmallCap_samples_coverage_merged_intervals = ob.solve(SmallCap_samples_coverage) #sort and merge intervals
 print(SmallCap_samples_coverage_merged_intervals)
 SmallCap_coverage_time =0
@@ -199,4 +238,15 @@ for i in range(len(SlushCap_samples_coverage_merged_intervals)):
     SlushCap_coverage_time += (SlushCap_samples_coverage_merged_intervals[i][1]-SlushCap_samples_coverage_merged_intervals[i][0])
 print("SlushCap covered ")
 print(SlushCap_coverage_time)
+print("seconds")
+
+
+
+ReconfigCap_samples_coverage_merged_intervals = ob.solve(ReconfigCap_samples_coverage) #sort and merge intervals
+print(ReconfigCap_samples_coverage_merged_intervals)
+ReconfigCap_coverage_time =0
+for i in range(len(ReconfigCap_samples_coverage_merged_intervals)):
+    ReconfigCap_coverage_time += (ReconfigCap_samples_coverage_merged_intervals[i][1]-ReconfigCap_samples_coverage_merged_intervals[i][0])
+print("ReconfigCap covered ")
+print(ReconfigCap_coverage_time)
 print("seconds")

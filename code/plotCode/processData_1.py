@@ -154,8 +154,13 @@ for i in range(len(Large_Cap_Data)):
                 LargeCap_MCU_startFlag=0
         if (LargeCap_MCU_endTime and LargeCap_MCU_startTime):
             #print ("start time %f"%(LargeCap_MCU_startTime)+"end time %f"%(LargeCap_MCU_endTime))
-            MCUs.append(['LargeCap',LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
-            LargeCap.append(['MCU', LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
+            if (int (LargeCap_MCU_startTime*0.001) == int(LargeCap_MCU_endTime*0.001)):
+                MCUs.append(['LargeCap',LargeCap_MCU_startTime*0.001, (LargeCap_MCU_endTime*0.001)+1])
+                LargeCap.append(['MCU', LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
+
+            else:
+                MCUs.append(['LargeCap',LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
+                LargeCap.append(['MCU', LargeCap_MCU_startTime*0.001, LargeCap_MCU_endTime*0.001])
             
             LargeCap_MCU_total_avaliable_time += LargeCap_MCU_endTime - LargeCap_MCU_startTime
 #            if ((LargeCap_MCU_startTime*0.001 < 435)):
@@ -205,8 +210,12 @@ for i in range(len(Large_Cap_Data)):
                 LargeCap_Sensor_startFlag=0
         if (LargeCap_Sensor_endTime and LargeCap_Sensor_startTime):
             #print ("start time %f"%(LargeCap_Sensor_startTime)+"end time %f"%(LargeCap_Sensor_endTime))
-            Sensors.append(['LargeCap',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
-            LargeCap.append(['Sensor', LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
+            if(int(LargeCap_Sensor_startTime*0.001) == int(LargeCap_Sensor_endTime*0.001)):
+                Sensors.append(['LargeCap',LargeCap_Sensor_startTime*0.001, (LargeCap_Sensor_endTime*0.001)+1])
+                LargeCap.append(['Sensor', LargeCap_Sensor_startTime*0.001, (LargeCap_Sensor_endTime*0.001)+1])
+            else:
+                Sensors.append(['LargeCap',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
+                LargeCap.append(['Sensor', LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
 #            if ((LargeCap_Sensor_startTime*0.001 < 50)):
 #                if ((LargeCap_Sensor_endTime*0.001) < 50):
 #                    Sensors_start.append(['LargeCap',LargeCap_Sensor_startTime*0.001, LargeCap_Sensor_endTime*0.001])
@@ -257,8 +266,13 @@ for i in range(len(Large_Cap_Data)):
                 LargeCap_Radio_startFlag=0
         if (LargeCap_Radio_endTime and LargeCap_Radio_startTime):
             #print ("start time %f"%(LargeCap_Radio_startTime)+"end time %f"%(LargeCap_Radio_endTime))
-            Radios.append(['LargeCap',LargeCap_Radio_startTime*0.001, LargeCap_Radio_endTime*0.001])
-            LargeCap.append(['Radio', LargeCap_Radio_startTime*0.001, LargeCap_Radio_endTime*0.001])
+            if(int(LargeCap_Radio_startTime*0.001) == int(LargeCap_Radio_endTime*0.001)):
+                Radios.append(['LargeCap',LargeCap_Radio_startTime*0.001, (LargeCap_Radio_endTime*0.001)+1])
+                LargeCap.append(['Radio', LargeCap_Radio_startTime*0.001, (LargeCap_Radio_endTime*0.001)+1])
+
+            else:
+                Radios.append(['LargeCap',LargeCap_Radio_startTime*0.001, LargeCap_Radio_endTime*0.001])
+                LargeCap.append(['Radio', LargeCap_Radio_startTime*0.001, LargeCap_Radio_endTime*0.001])
 #            if ((LargeCap_Radio_startTime*0.001 < 50)):
 #                if ((LargeCap_Radio_endTime*0.001) < 50):
 #                    Radios_start.append(['LargeCap',LargeCap_Radio_startTime*0.001, LargeCap_Radio_endTime*0.001])
@@ -327,8 +341,13 @@ for i in range(len(Slush_Cap_Data)):
                 SlushCap_MCU_startFlag=0
         if (SlushCap_MCU_endTime and SlushCap_MCU_startTime):
             #print ("start time %f"%(SlushCap_MCU_startTime)+"end time %f"%(SlushCap_MCU_endTime))
-            MCUs.append(['SlushCap',SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
-            SlushCap.append(['MCU', SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
+            if(int(SlushCap_MCU_startTime*0.001)==int(SlushCap_MCU_endTime*0.001)):
+                MCUs.append(['SlushCap',SlushCap_MCU_startTime*0.001, (SlushCap_MCU_endTime*0.001)+1])
+                SlushCap.append(['MCU', SlushCap_MCU_startTime*0.001, (SlushCap_MCU_endTime*0.001)+1])
+
+            else:
+                MCUs.append(['SlushCap',SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
+                SlushCap.append(['MCU', SlushCap_MCU_startTime*0.001, SlushCap_MCU_endTime*0.001])
 
             SlushCap_MCU_total_avaliable_time += SlushCap_MCU_endTime - SlushCap_MCU_startTime
             SlushCap_MCU_endTime =0
@@ -343,12 +362,19 @@ for i in range(len(Slush_Cap_Data)):
                 SlushCap_Sensor_startFlag=0
         if (SlushCap_Sensor_endTime and SlushCap_Sensor_startTime):
             #print ("start time %f"%(SlushCap_Sensor_startTime)+"end time %f"%(SlushCap_Sensor_endTime))
-            Sensors.append(['SlushCap',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
-            SlushCap.append(['Sensor', SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
+            if(int(SlushCap_Sensor_startTime*0.001) ==int(SlushCap_Sensor_endTime*0.001)):
+                Sensors.append(['SlushCap',SlushCap_Sensor_startTime*0.001, (SlushCap_Sensor_endTime*0.001)+1])
+                SlushCap.append(['Sensor', SlushCap_Sensor_startTime*0.001, (SlushCap_Sensor_endTime*0.001)+1])
+
+            else:
+                Sensors.append(['SlushCap',SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
+                SlushCap.append(['Sensor', SlushCap_Sensor_startTime*0.001, SlushCap_Sensor_endTime*0.001])
 
             SlushCap_Sensor_total_avaliable_time += SlushCap_Sensor_endTime - SlushCap_Sensor_startTime
             SlushCap_Sensor_endTime = 0
             SlushCap_Sensor_startTime = 0
+            
+        
 
         #find start and end time for Sensor to calculate total avaliablity time
         if int(Slush_Cap_Data[i][4])== 1 and SlushCap_Radio_startFlag == 0:
@@ -359,8 +385,13 @@ for i in range(len(Slush_Cap_Data)):
                 SlushCap_Radio_startFlag=0
         if (SlushCap_Radio_endTime and SlushCap_Radio_startTime):
             #print ("start time %f"%(SlushCap_Radio_startTime)+"end time %f"%(SlushCap_Radio_endTime))
-            Radios.append(['SlushCap',SlushCap_Radio_startTime*0.001, SlushCap_Radio_endTime*0.001])
-            SlushCap.append(['Radio', SlushCap_Radio_startTime*0.001, SlushCap_Radio_endTime*0.001])
+            if(int(SlushCap_Radio_startTime*0.001) == int (SlushCap_Radio_endTime*0.001)):
+                Radios.append(['SlushCap',SlushCap_Radio_startTime*0.001, (SlushCap_Radio_endTime*0.001)+1])
+                SlushCap.append(['Radio', SlushCap_Radio_startTime*0.001, (SlushCap_Radio_endTime*0.001)+1])
+
+            else:
+                Radios.append(['SlushCap',SlushCap_Radio_startTime*0.001, SlushCap_Radio_endTime*0.001])
+                SlushCap.append(['Radio', SlushCap_Radio_startTime*0.001, SlushCap_Radio_endTime*0.001])
 #            if ((SlushCap_Radio_startTime*0.001 < 50)):
 #                if ((SlushCap_Radio_endTime*0.001) < 50):
 #                    Radios_start.append(['SlushCap',SlushCap_Radio_startTime*0.001,SlushCap_Radio_endTime*0.001])
@@ -427,8 +458,13 @@ for i in range(len(Small_Cap_Data)):
                 SmallCap_MCU_startFlag=0
         if (SmallCap_MCU_endTime and SmallCap_MCU_startTime):
             #print ("start time %f"%(SmallCap_MCU_startTime)+"end time %f"%(SmallCap_MCU_endTime))
-            MCUs.append(['SmallCap',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
-            SmallCap.append(['MCU', SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
+            if(int(SmallCap_MCU_startTime*0.001) == int(SmallCap_MCU_endTime*0.001)):
+                MCUs.append(['SmallCap',SmallCap_MCU_startTime*0.001, (SmallCap_MCU_endTime*0.001)+1])
+                SmallCap.append(['MCU', SmallCap_MCU_startTime*0.001, (SmallCap_MCU_endTime*0.001)+1])
+
+            else:
+                MCUs.append(['SmallCap',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
+                SmallCap.append(['MCU', SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
 #            if ((SmallCap_MCU_startTime*0.001 < 50)):
 #                if ((SmallCap_MCU_endTime*0.001) < 50):
 #                    MCUs_start.append(['SmallCap',SmallCap_MCU_startTime*0.001, SmallCap_MCU_endTime*0.001])
@@ -477,8 +513,13 @@ for i in range(len(Small_Cap_Data)):
                 SmallCap_Sensor_startFlag=0
         if (SmallCap_Sensor_endTime and SmallCap_Sensor_startTime):
             #print ("start time %f"%(SmallCap_Sensor_startTime)+"end time %f"%(SmallCap_Sensor_endTime))
-            Sensors.append(['SmallCap',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
-            SmallCap.append(['Sensor', SmallCap_Sensor_startTime*0.001, SmallCap_Sensor_endTime*0.001])
+            if(int(SmallCap_Sensor_startTime*0.001)== int(SmallCap_Sensor_endTime*0.001)):
+                Sensors.append(['SmallCap',SmallCap_Sensor_startTime*0.001,(SmallCap_Sensor_endTime*0.001)+1])
+                SmallCap.append(['Sensor', SmallCap_Sensor_startTime*0.001, (SmallCap_Sensor_endTime*0.001)+1])
+
+            else:
+                Sensors.append(['SmallCap',SmallCap_Sensor_startTime*0.001,SmallCap_Sensor_endTime*0.001])
+                SmallCap.append(['Sensor', SmallCap_Sensor_startTime*0.001, SmallCap_Sensor_endTime*0.001])
             
 #            if ((SmallCap_Sensor_startTime*0.001 < 50)):
 #                if ((SmallCap_Sensor_endTime*0.001) < 50):
@@ -529,8 +570,13 @@ for i in range(len(Small_Cap_Data)):
                 SmallCap_Radio_startFlag=0
         if (SmallCap_Radio_endTime and SmallCap_Radio_startTime):
             #print ("start time %f"%(SmallCap_Radio_startTime)+"end time %f"%(SmallCap_Radio_endTime))
-            Radios.append(['SmallCap',SmallCap_Radio_startTime*0.001,SmallCap_Radio_endTime*0.001])
-            SmallCap.append(['Radio', SmallCap_Radio_startTime*0.001, SmallCap_Radio_endTime*0.001])
+            if(int(SmallCap_Radio_startTime*0.001) == int (SmallCap_Radio_endTime*0.001)):
+                Radios.append(['SmallCap',SmallCap_Radio_startTime*0.001,(SmallCap_Radio_endTime*0.001)+1])
+                SmallCap.append(['Radio', SmallCap_Radio_startTime*0.001, (SmallCap_Radio_endTime*0.001)+1])
+
+            else:
+                Radios.append(['SmallCap',SmallCap_Radio_startTime*0.001,SmallCap_Radio_endTime*0.001])
+                SmallCap.append(['Radio', SmallCap_Radio_startTime*0.001, SmallCap_Radio_endTime*0.001])
 #            if ((SmallCap_Radio_startTime*0.001 < 50)):
 #                if ((SmallCap_Radio_endTime*0.001) < 50):
 #                    Radios_start.append(['SmallCap',SmallCap_Radio_startTime*0.001,SmallCap_Radio_endTime*0.001])
@@ -598,8 +644,13 @@ for i in range(len(Reconfig_Cap_Data)):
                 Reconfig_Cap_MCU_startFlag=0
         if (Reconfig_Cap_MCU_endTime and Reconfig_Cap_MCU_startTime):
             #print ("start time %f"%(Reconfig_Cap_MCU_startTime)+"end time %f"%(Reconfig_Cap_MCU_endTime))
-            MCUs.append(['ReconfigCaps',Reconfig_Cap_MCU_startTime*0.001, Reconfig_Cap_MCU_endTime*0.001])
-            ReconfigCap.append(['MCU',Reconfig_Cap_MCU_startTime*0.001, Reconfig_Cap_MCU_endTime*0.001])
+            if (int(Reconfig_Cap_MCU_startTime*0.001)== int(Reconfig_Cap_MCU_endTime*0.001)):
+                MCUs.append(['ReconfigCaps',Reconfig_Cap_MCU_startTime*0.001, (Reconfig_Cap_MCU_endTime*0.001)+1])
+                ReconfigCap.append(['MCU',Reconfig_Cap_MCU_startTime*0.001, (Reconfig_Cap_MCU_endTime*0.001)+1])
+
+            else:
+                MCUs.append(['ReconfigCaps',Reconfig_Cap_MCU_startTime*0.001, Reconfig_Cap_MCU_endTime*0.001])
+                ReconfigCap.append(['MCU',Reconfig_Cap_MCU_startTime*0.001, Reconfig_Cap_MCU_endTime*0.001])
 
 
             Reconfig_Cap_MCU_total_avaliable_time += Reconfig_Cap_MCU_endTime - Reconfig_Cap_MCU_startTime
@@ -615,8 +666,13 @@ for i in range(len(Reconfig_Cap_Data)):
                 Reconfig_Cap_Sensor_startFlag=0
         if (Reconfig_Cap_Sensor_endTime and Reconfig_Cap_Sensor_startTime):
             #print ("start time %f"%(Reconfig_Cap_Sensor_startTime)+"end time %f"%(Reconfig_Cap_Sensor_endTime))
-            Sensors.append(['ReconfigCaps',Reconfig_Cap_Sensor_startTime*0.001,Reconfig_Cap_Sensor_endTime*0.001])
-            ReconfigCap.append(['Sensor',Reconfig_Cap_Sensor_startTime*0.001,Reconfig_Cap_Sensor_endTime*0.001])
+            if(int(Reconfig_Cap_Sensor_startTime*0.001) == int(Reconfig_Cap_Sensor_endTime*0.001)):
+                Sensors.append(['ReconfigCaps',Reconfig_Cap_Sensor_startTime*0.001,(Reconfig_Cap_Sensor_endTime*0.001)+1])
+                ReconfigCap.append(['Sensor',Reconfig_Cap_Sensor_startTime*0.001,(Reconfig_Cap_Sensor_endTime*0.001)+1])
+
+            else:
+                Sensors.append(['ReconfigCaps',Reconfig_Cap_Sensor_startTime*0.001,Reconfig_Cap_Sensor_endTime*0.001])
+                ReconfigCap.append(['Sensor',Reconfig_Cap_Sensor_startTime*0.001,Reconfig_Cap_Sensor_endTime*0.001])
 
             Reconfig_Cap_Sensor_total_avaliable_time += Reconfig_Cap_Sensor_endTime - Reconfig_Cap_Sensor_startTime
             Reconfig_Cap_Sensor_endTime =0
@@ -631,8 +687,13 @@ for i in range(len(Reconfig_Cap_Data)):
                 Reconfig_Cap_Radio_startFlag=0
         if (Reconfig_Cap_Radio_endTime and Reconfig_Cap_Radio_startTime):
             #print ("start time %f"%(Reconfig_Cap_Radio_startTime)+"end time %f"%(Reconfig_Cap_Radio_endTime))
-            Radios.append(['ReconfigCaps',Reconfig_Cap_Radio_startTime*0.001,Reconfig_Cap_Radio_endTime*0.001])
-            ReconfigCap.append(['Radio',Reconfig_Cap_Radio_startTime*0.001,Reconfig_Cap_Radio_endTime*0.001])
+            if(int(Reconfig_Cap_Radio_startTime*0.001) == int(Reconfig_Cap_Radio_endTime*0.001)):
+                Radios.append(['ReconfigCaps',Reconfig_Cap_Radio_startTime*0.001,(Reconfig_Cap_Radio_endTime*0.001)+1])
+                ReconfigCap.append(['Radio',Reconfig_Cap_Radio_startTime*0.001,(Reconfig_Cap_Radio_endTime*0.001)+1])
+
+            else:
+                Radios.append(['ReconfigCaps',Reconfig_Cap_Radio_startTime*0.001,Reconfig_Cap_Radio_endTime*0.001])
+                ReconfigCap.append(['Radio',Reconfig_Cap_Radio_startTime*0.001,Reconfig_Cap_Radio_endTime*0.001])
             
             Reconfig_Cap_Radio_total_avaliable_time += Reconfig_Cap_Radio_endTime - Reconfig_Cap_Radio_startTime
             Reconfig_Cap_Radio_endTime =0

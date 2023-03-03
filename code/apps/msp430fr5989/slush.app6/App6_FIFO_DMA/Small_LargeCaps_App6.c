@@ -77,7 +77,7 @@ int main(void)
     ///////////////////////get Time ADC reading///////////////////////////
 
     ADC12CTL0 |= ADC12SC| ADC12ENC; // enable single ADC conversion
-//    P3OUT |= BIT7;                 // set P3.7 high for debugging
+
     while(ADC12CTL1 & ADC12BUSY){
         _bis_SR_register(LPM0_bits | GIE);     // LPM0, ADC12_ISR will force exit
       }

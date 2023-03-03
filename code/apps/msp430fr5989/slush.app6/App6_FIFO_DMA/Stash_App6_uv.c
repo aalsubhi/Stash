@@ -1,5 +1,5 @@
 
-/* This code is written to evaluate slush cap using real application where accelerametor is used to estimate human activity. The accelerametor fires interupt every~2.2s based on the selected FIFO size (26 samples) and tha=e selected sampling rate (12.5HZ).
+/* This code is written to evaluate slush cap using real application where accelerametor is used to estimate human activity. The accelerametor fires interupt every~2.2s based on the selected FIFO size (26 samples) and the selected sampling rate (12.5HZ).
  
 It runs on msp430fr5989 at 1MHz .
  written by Arwa Alsubhi, Feb, 2021.
@@ -266,14 +266,11 @@ int main(void)
             P5OUT &= ~BIT0;
             // configure all SPI pins of the Radio as input to save power
             Radio_Pins_config();
-            if(newReading){
+     
                 newReading = 0;
-            }
-            if (extraSenorReading)
-            {
+           
                 extraSenorReading =0;
-            }
-        
+         
         }//end radio gate checking
         
         if (P2IN & BIT5) // Stash_INT

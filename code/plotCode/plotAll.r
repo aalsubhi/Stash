@@ -22,7 +22,7 @@ adjustaxis<- adjustmentValue - MaxTime
 xMax<- MaxTime + adjustaxis
 
 
-p1 <- ggplot(LargeCap_data , aes(color=Part))+geom_segment( aes(x= startTime, xend= endTime , y= Part, yend= Part ), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11, limits=c(0,xMax))+theme(legend.position = "none",
+large <- ggplot(LargeCap_data , aes(color=Part))+geom_segment( aes(x= startTime, xend= endTime , y= Part, yend= Part ), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11, limits=c(0,xMax))+theme(legend.position = "none",
 plot.margin = unit(c(-2,1,1,0.5),"cm"), #c(bottom,left,top,right)
 panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
@@ -37,7 +37,7 @@ scale_color_manual(values=c("MCU"="darkolivegreen4","Sensor"="deepskyblue2","Rad
 scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2, 2)), drop=FALSE)+ylab("Availability")+xlab("Time in (s)")
 
 
-p2<- ggplot(SlushCap_data, aes(color=Part) )+geom_segment( aes(x = startTime, xend= endTime, y=Part, yend = Part ), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax))+theme(legend.position = "none",
+stash<- ggplot(SlushCap_data, aes(color=Part) )+geom_segment( aes(x = startTime, xend= endTime, y=Part, yend = Part ), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax))+theme(legend.position = "none",
 plot.margin = margin(-2, 1, 1, 0.5, "cm"),  #top, right, bottom, left
 panel.grid = element_blank(),
 #axis.title.x = element_blank(),
@@ -53,7 +53,7 @@ scale_color_manual(values=c("MCU"="darkolivegreen4", "Sensor"="deepskyblue2", "R
 scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = c(0.2, 2) ),drop=FALSE)+ylab("Availability")+xlab("Time in (s)")
 
 
-p3<- ggplot(ReconfigCap_data, aes(color=Part) )+geom_segment( aes(x = startTime, xend= endTime, y=Part, yend = Part ), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax))+theme(legend.position = "none",
+reconfig<- ggplot(ReconfigCap_data, aes(color=Part) )+geom_segment( aes(x = startTime, xend= endTime, y=Part, yend = Part ), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax))+theme(legend.position = "none",
 plot.margin = margin(-2, 1, 1, 0.5, "cm"),  #top, right, bottom, left
 panel.grid = element_blank(),
 #axis.title.x = element_blank(),
@@ -70,7 +70,7 @@ scale_y_discrete(limits = c("MCU", "Sensor", "Radio"),expand = expansion(mult = 
 
 
 
-p4<- ggplot(SmallCap_data,aes(color= Part))+geom_segment( aes(x = startTime , xend= endTime, y= Part , yend= Part), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax),position = "bottom")+ theme(legend.position = "none",
+small<- ggplot(SmallCap_data,aes(color= Part))+geom_segment( aes(x = startTime , xend= endTime, y= Part , yend= Part), linewidth =6)+ scale_x_continuous(expand = c(0, 0),n.breaks =11,limits=c(0,xMax),position = "bottom")+ theme(legend.position = "none",
 plot.margin = margin(-2,1, 1, 0.5, "cm"),  #c(bottom, left, top, right)
 panel.grid = element_blank(),
 axis.ticks.y= element_blank(),
@@ -92,7 +92,7 @@ pdf(file= paste(output ,".pdf",sep=""))
 #png(file=paste(path,basename(dirname(args[1])),".png"))
 
 #grid.arrange(p1, p3, p2, p4, vp=viewport(width=1, height=1, clip = TRUE))
-grid.arrange(p1, p3, p2, p4, ncol = 1, vp=viewport(width=1, height=0.9, clip = TRUE))
+grid.arrange( large , reconfig, small, stash, ncol = 1, vp=viewport(width=1, height=0.9, clip = TRUE))
 
 #grid.rect(width = 1, height = 1, gp = gpar(lwd = 1, col = "black", fill = NA))
 

@@ -1,0 +1,4 @@
+  trial1: LargeCap covers  0% , SmallCap covers 51%, Stash covers 42% , ReconfigCap covers 0%
+  trial2: LargeCap covers  0% , SmallCap covers 44%, Stash covers 42% , ReconfigCap covers 0%
+  trial3: LargeCap covers  0% , SmallCap covers 51%, Stash covers 47% , ReconfigCap covers 0%
+  in average : LargeCap covers  0% , SmallCap covers 48%, Stash covers 43% , ReconfigCap covers 0%

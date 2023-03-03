@@ -71,7 +71,7 @@ SlushCap_samples_coverage= []
 
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'SmallUFOP':
+    if BS_Data[i][1]== 'SmallCap':
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p") #%Y-%m-%d_%I-%M-%S.%f_%p
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
         Endtime_period = (RTime - SmallCap_EmulationStatTime).seconds
@@ -107,7 +107,7 @@ for i in range(len(BS_Data)):
 
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'LargeUFOP':
+    if BS_Data[i][1]== 'LargeCap':
 
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p")
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
@@ -138,7 +138,7 @@ for i in range(len(BS_Data)):
             j=j+2
 
 for i in range(len(BS_Data)):
-    if BS_Data[i][1]== 'SmallUFOP+Stash':
+    if BS_Data[i][1]== 'Stash':
         RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S.%f_%p")
         # RTime = datetime.strptime(BS_Data[i][0],"%Y-%m-%d_%I-%M-%S_%p")
         Endtime_period = (RTime - SlushCap_EmulationStatTime).seconds
@@ -187,7 +187,7 @@ for i in range(len(SmallCap_samples_coverage_merged_intervals)):
 print("SmallCap covered ")
 print(SmallCap_coverage_time)
 print("seconds")
-Small_coverage_percentage = (float(SmallCap_coverage_time)/1200) *100
+Small_coverage_percentage = (float(SmallCap_coverage_time)/900) *100
 print(Small_coverage_percentage, "%")
 
 
@@ -200,7 +200,7 @@ for i in range(len(LargeCap_samples_coverage_merged_intervals)):
 print("largeCap covered ")
 print(LargeCap_coverage_time)
 print("seconds")
-LargeCap_coverage_percentage = (float(LargeCap_coverage_time)/1200) *100
+LargeCap_coverage_percentage = (float(LargeCap_coverage_time)/900) *100
 print(LargeCap_coverage_percentage,"%")
 
 
@@ -213,5 +213,5 @@ for i in range(len(SlushCap_samples_coverage_merged_intervals)):
 print("SlushCap covered ")
 print(SlushCap_coverage_time)
 print("seconds")
-SlushCap_coverage_percentage = (float(SlushCap_coverage_time)/1200) *100
+SlushCap_coverage_percentage = (float(SlushCap_coverage_time)/900) *100
 print( SlushCap_coverage_percentage,"%")

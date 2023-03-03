@@ -1,0 +1,5 @@
+Hardware,coverage_percentage
+Large_FE,45
+Small_FE, 40
+Small_FE+Stash,60
+Reconfig_FE,42
