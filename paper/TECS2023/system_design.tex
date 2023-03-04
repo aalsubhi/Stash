@@ -1,38 +1,49 @@
 \section{\system}
 \label{sec:system}
 
-\begin{figure}[t]
-  \centering
-  % include the first image
-  \includegraphics[width=0.49\textwidth]{figs/SlushCap.pdf}
-  \caption{
-Federated energy~(UFoP) architecture consists of an energy harvester, a charge controller, a computational core, and two common peripherals.  \system expands UFoP by adding a large capacitor (\system~Cap) to store excess energy.
-  }
-  \label{fig:SlushCap_design}
+%\begin{figure}[t]
+%  \centering
+%  % include the first image
+%  \includegraphics[width=0.49\textwidth]{figs/SlushCap.pdf}
+%  \caption{
+%Federated energy~(UFoP) architecture consists of an energy harvester, a charge controller, a computational core, and two common peripherals.  \system expands UFoP by adding a large capacitor (\system~Cap) to store excess energy.
+%  }
+%  \label{fig:SlushCap_design}
+%\end{figure}
+
+
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.48\linewidth}
+    \includegraphics[width=\linewidth]{figs/Stash.pdf}
+    \caption{Federated energy~(UFoP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in sensor devices.  \system approach expands the UFoP by adding a large capacitor (\system~Cap) to store excess energy for scarce time use besides overvoltage protection with a very low power overhead as highlighted in the figure.}
+    \label{fig:Stash_design}
+\end{minipage}
+\hfill
+\begin{minipage}{.4\linewidth}
+    \includegraphics[width=\linewidth]{figs/Stash_flow_Chart.pdf}
+    \caption{UFoP system based and \system charging decision flowchart.}
+    \label{fig:Stash_flow_chart}
+\end{minipage}
 \end{figure}
 
-To overcome the rigidity in the state of the art for managing harvested energy efficiently, we propose a more flexible approach, called \system.
+
+To overcome the rigidity in the current state of the art for managing harvested energy efficiently for batteryless mobile sensors, we propose a more flexible approach, called~\system. 
 %
-\system is a simple change to how we store energy that has significant benefits.
+It is a simple change to how we store energy that has significant benefits.
 %
-Instead of increasing the size of the device's total capacitance (or capacitors in UFoP), \system uses an extra capacitor that is dedicated to storing excess energy when available and making that energy available during periods of energy scarcity.
+Instead of increasing the size of the device's total capacitance (or capacitors in UFoP), \system utilizes an additional backend capacitor to store excess energy when available, provide real-time notifications to the microcontroller for performing extra tasks, and in the event that harvested energy becomes scarce, \system uses the stored energy to extend sensor operation time.
+
 %\hey{I feel like there's a point that we're not getting through here as well as we could, though I'm not 100\% sure how best to weave it in (I tried a bit in previous sections). The crux of \system is the question of how should we add more storage to a device. Traditional approach -- add to the total capacitance or first-stage capacitor. Stash -- add it to the end (after everything else is charged). That's really what we're evaluating here.}
 
-
-
-\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys} with a negligible overhead (around \SI{110}{\nano\ampere} current draw)\hey{need to update it to reflect the new modification I did. -AA}, where each device's processor and peripherals have individual storage capacitors, and a charge controller that routes energy to those capacitors.
+\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys} with a negligible overhead (around \SI{407}{\nano\ampere} current draw), where each device's processor and peripherals have individual storage capacitors, and a charge controller that routes energy to those capacitors.
 %
-MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.  Using equation~\ref{system_capacitor_final}, calculate the minimum main capacitance required to complete all application tasks once. The minimum capacitor for each peripheral ($C _{p}$) can be calculated in the same manner instead of using the on and off system voltage level ($V_{sys\_on}$, $V_{sys\_off}$), the interrupt voltage level ($V_{p\_INT}$) indicating that the peripheral's capacitor is fully charged, and the voltage level when the peripheral stop operating ($V_{p\_off}$) is used as in equation~\ref{peripheral_capacitor}.
-  \begin{equation} \label{system_capacitor_final}
-C _{main}\ge  \frac{2*E_{tasks}}{V_{sys\_on}^2 - V_{sys\_off}^2}
-\end{equation}
+MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.  
 
- \begin{equation} \label{peripheral_capacitor}
-C _{p} \ge  \frac{2*E_{task}}{V_{p\_INT}^2 - V_{p\_off}^2}
-\end{equation}
 
 %
-Once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor for use later to extend device operation time during energy scarcity and perform extra tasks during burst time. 
+Once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor for use later to extend device operation time during energy scarcity and perform extra tasks during burst time, as shown in figure~\ref{fig:Stash_flow_chart}.
 %
 Using \system with minimal federated energy storage, devices can startup quickly under low energy conditions and use excess energy to extend operation when energy is scarce.
 
@@ -46,12 +57,12 @@ But, centralized designs nearly always result in larger main capacitors with lon
 %
 %And even if the central energy bank is able to start eventually under this condition, it suffers from the unfair distribution of energy among peripherals, causing any energy-hungry component to consume more of the harvested energy, resulting in system failures~\cite{jhester:ufop:sensys}. %\hey{I feel like this sentence is just retelling the UFOP paper. I think we can remove it. Agree?}
 %
-Figure~\ref{fig:SlushCap_design} shows how a federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} can be extended using \system to store excess energy.
+Figure~\ref{fig:Stash_design} shows how a federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} can be extended using \system to store excess energy.
 The UFoP architecture has four core components: an Energy Harvester that scavenges energy~(solar, thermal, RF, kinetic energy, etc) and provides DC power to the system; a Charge Controller that routes energy among the MCU and peripherals, prioritizing the main capacitor that supplies the microcontroller; a Computational Core, a microcontroller, that manages peripherals in order to collect and process data; and Peripherals like sensors for collecting data and radios to transmit gathered data.
   %
   %The capacitor size of the sensor depends on its power consumption and it is less than the radio's capacitor since the radio is the most power-hungry part of the system.
 
- \system adds an additional capacitor (the \system capacitor), which is the device's largest capacitor with the lowest charge priority, ensuring that all other peripherals are fully charged first.
+ \system adds an additional capacitor, which is the device's largest capacitor with the lowest charge priority, ensuring that all other peripherals are fully charged first.
   %
  % \changetext{}
   This capacitor is connected back to the system input power through a Schottky diode that automatically releases the stored energy when the main capacitor's voltage drops below the voltage on the \system capacitor, even when the \system capacitor is not fully charged, allowing continuous operation as long as the routed voltage is above the system off threshold. 
@@ -60,7 +71,40 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
  The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving the highest priority.%\note{Hopefully  this addressed R2 concern: How Stash capacitor energy is distributed between processor and peripherals?}
  
 
- The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
+ \system also provides overvoltage protection with a threshold lower than \system's charging.
+  This overvoltage protection uses a bleeder resistor which activates after ensuring all the system peripherals are fully charged including \system, thus adding a negligible overhead to the system (around \SI{55}{\nano\ampere}).
+  %
+  The commonly used overvoltage protection method--a Zener diode connected in parallel with the energy harvester, draws \SI{1}- \SI{2}{\micro\ampere} which may not be affordable by some batteryless systems.
+  %
+ Additionally, \system provides a real-time burst notification to the MCU that can be used to do additional useful tasks like real-time adaptation (\eg increase the sampling rate), on-the-device machine learning, sample an extra sensor, or do a heavy computation task.  
+  
+ \subsection{Choosing capacitors sizes}
+ \arwa{ this subsection to address SenSys reviewer concern about missing details design parameters (an analysis of the impact of key parameters on the overall effectiveness of the approach, such as the size of the Stash capacitor, the characteristics of the Shockley diode, and the size(s) of the main (and other) capacitor(s))}
+ 
+Choosing minimum federated energy storage that guarantees task completion at least once maximizes \system's benefits, including an early start-up and a longer operating time.
+ % 
+ During the development stage, developers can determine the size of the main capacitor using equation~\ref{system_capacitor_final} as well as other peripheral capacitors, by using the difference between interrupt voltage (indicating that the peripheral's capacitor is charged) and the peripheral's turn-off voltage rather than the difference between system operating and shutdown voltages. Where the required energy to complete a task can be calculated using equation~\ref{energy_task} as a product of the consumed current (I) in amp (from MCU and sensors datasheets), the operating voltage~(V), and the time (t) in seconds to complete the task that can be measured \eg by monitoring a GIOP pin, which can be pulled high before a task begins in the software and pulled low when the task is completed. 
+ Additionally, energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task's energy and can be calculated using equation~\ref{energy_capacitor}.
+ 
+  \begin{equation} \label{system_capacitor_final}
+C \ge  \frac{2*E_{tasks}}{V_{sys\_on}^2 - V_{sys\_off}^2}
+\end{equation}
+
+ 
+\begin{equation} \label{energy_task}
+ E _{task} = IVt \\
+\end{equation}
+
+\begin{equation} \label{energy_capacitor}
+ E _{cap} = \frac{CV^2}{2}\\
+\end{equation}
+
+
+% \begin{equation} \label{peripheral_capacitor}
+%C _{p} \ge  \frac{2*E_{task}}{V_{p\_INT}^2 - V_{p\_off}^2}
+%\end{equation}
+
+The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. \arwa{i hope this address SenSys reviewer concern about "how to determine the capacity of Stash? Blindly selecting a large-cap may not be optimal: the optimal capacity of Stash may be based on i) the power budget of the node, ii) the energy harvesting conditions, and iii)  the maximum expected interruption in available energy supply.}
  %
  The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{off}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Shockley diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. %\note{this to address R2 comment about \system capacitor size}
 
@@ -70,9 +114,4 @@ The UFoP architecture has four core components: an Energy Harvester that scaveng
 \end{equation}
   
     
-  \system also provides overvoltage protection with a threshold lower than \system's charging.
-  This overvoltage protection uses a bleeder resistor which activates after ensuring all the system peripherals are fully charged including \system, thus adding a negligible overhead to the system (around \SI{55}{\nano\ampere}).
-  %
-  The commonly used overvoltage protection method--a Zener diode connected in parallel with the energy harvester, draws \SI{1}- \SI{2}{\micro\ampere} which may not be affordable by some batteryless systems.
-  %
-  \system provides a real-time burst notification to the MCU that can be used to do a real-time adaptation (\eg increase the sampling rate), on-the-device machine learning, or do a heavy computation task.  
+  
