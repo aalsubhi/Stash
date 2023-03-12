@@ -22,10 +22,13 @@ This flexibility allows intermittent mobile systems that leverage \system to ach
 Small\_FE+\system is most useful for applications deployed in environments where the harvested condition is changing very quickly and unpredictably.
 This pattern of harvesting can be found in computational RFID applications \eg inventory management, and activity monitoring---where RF signals come in a burst, as well as solar, thermal, and knick-powered mobile applications for human activity monitoring and animal tracking.
 
-Environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area would also benefit from \system's real-time energy burst notification to complete extra work or perform on-device machine learning without impacting the system's main functionality and utilizing the extra energy accumulated in \system for smooth operation. 
+Environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area would also benefit from \system's real-time energy burst notification to complete extra work or perform on-device machine learning without impacting the system's main functionality and utilizing the extra energy accumulated in \system for smooth operation.
+
+Battery-free sensor nodes within multihop networks can leverage \system to significantly enhance their throughput by leveraging burst energy.
+As such, \system has the potential to offer substantial benefits to batteryless sensing applications, unlocking previously unrealized efficiency and performance gains.
 
 \subsection{Future Work}
-We would like to extend our work to take advantage \system run time burst notification to implement a run time adaptation for mobile sensors (\eg increasing the sampling rate) and support on-device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main task requirements of intermittently-powered systems.
+We would like to extend our work to take advantage of \system runtime burst notification to implement a runtime adaptation for mobile sensors (\eg increasing the sampling rate) and support on-device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main task requirements of intermittently-powered systems.
 The current \system design uses a single large capacitor to store the excess harvested energy.
 We aim to extend it to use multi-tier storage similar to the technique used in CHRT~\cite{de2020reliable}, where each hierarchy would begin to charge automatically when the previous one is fully charged.
 This way, the benefit of the excess energy would be maximized without affecting the early startup of the system or adding any extra complexity to the software system.

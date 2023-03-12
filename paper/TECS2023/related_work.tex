@@ -6,22 +6,23 @@ These new generation of intermittent systems adopt a variety of energy managemen
 For example, Everlast ~\cite{simjee2006everlast} utilizes a centralized power management approach---where harvested energy is stored in a single capacitor that powers all system components.
 Other systems like the UFoP~\cite{jhester:ufop:sensys} adopt a federated energy storage approach.
 Also, the power system solutions in these systems are either hardware-based~\cite{Muramatsu5684935}, software-based~\cite{cao2008virtual}, or a composition of hardware-software codesign~\cite{colin2018reconfigurable}.
-In this section, we provide a detailed summary of existing power management techniques and how \system improves the state-of-the-art.
+In this section, we highlight existing power management techniques and how \system improves the state-of-the-art.
 
 \noindpar{Centralized Power Management.}
 This technique adopts a single energy storage as the main source of power for all the components in a system.
 Components like sensors, processors, radios, and other peripherals are powered from a main storage which could be a battery or capacitor~\cite{jhester:ufop:sensys}.
 Prometheus ~\cite{jiang2005perpetual}, Everlast ~\cite{simjee2006everlast}, Heliomote~\cite{raghunathan2005design}, Permamote \cite{jackson2019capacity}, and Solar Biscuit~\cite{solarbiscuit} operate on a centralized power source.
 Despite the simplicity of this approach, it reduces system's flexibility and complicates the responsiveness of intermittently-powered battery-free systems~\cite{colin2018reconfigurable}, mainly due to prolonged charge time and unfair energy distribution among peripherals.
-Thereby, enabling hungry energy tasks or components to consume most of the harvested energy~\cite{jhester:ufop:sensys}.
+Thereby, enabling energy hungry tasks or components to consume most of the harvested energy~\cite{jhester:ufop:sensys}.
+Also, a defective software or hardware module has the potential to exhaust the energy reserve of the entire system, ultimately rendering the system inoperable.
 
 
 \noindpar{Federated Approach.}
 The federated approach allows harvested energy to be stored in different independent capacitors, such that, each peripheral or harvester has a dedicated energy storage.
 UFoP~\cite{jhester:ufop:sensys} provides the first implementation of energy federation on batteryless systems.
-AmbiMax~\cite{park2006ambimax} manages energy harvested from multiple sources into an array of supercapacitors with a backup battery to power the system when the supercapacitors are depleted.
+AmbiMax~\cite{park2006ambimax} manages energy harvested from multiple sources into an array of supercapacitors with a backup battery--used to power the system when the supercapacitors are depleted.
 PUMA~\cite{parkpuma} explores power defragmentation by routing multiple power sources to multiple subsystems.
-Interestingly, federating energy storage enables increased flexibility, lower energy consumption, fewer power failures, and better availability among other benefits.
+Federating energy storage enables increased flexibility, lower energy consumption, fewer power failures, and better availability among other benefits.
 Nevertheless, existing works have not utilized the period of energy abundance efficiently to achieve better performance on intermittent systems.
 
 \noindpar{Hardware Methods.}
@@ -38,8 +39,8 @@ Although software techniques are flexible, they are slower than hardware techniq
 
 \noindpar{Hardware-Software Codesign.}
 Co-designed hardware and software power systems are more flexible, reconfigurable, and well suited to address issues faced by intermittent battery free systems.
-Capybara~\cite{colin2018reconfigurable}, GRANT~\cite{yildiz2020defragmenting}, eShare~\cite{zhu2010eshare} and DEBS~\cite{gomez2016dynamic} all explore the hardware-software co-design approach for power management.
-Despite the benefits of this approach, it incurs additional energy and computational overhead compared with hardware-only approach. Thereby introducing latency in managing unpredictable harvested energy efficiently.
+Capybara~\cite{colin2018reconfigurable}, GRANT~\cite{yildiz2020defragmenting}, eShare~\cite{zhu2010eshare}, Morphy~\cite{yang2021morphy} and DEBS~\cite{gomez2016dynamic} have explored the hardware-software co-design approach for power management.
+Despite the benefits of this approach, it incurs additional energy and computational overhead compared to hardware-based power management methods. Thereby introducing latency in managing unpredictable harvested energy efficiently.
 
 
 On the other hand, \system, combined with small federated energy storage, adopts the hardware approach for power management due to its simplicity and low-latency feature.
