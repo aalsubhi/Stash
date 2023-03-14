@@ -6,9 +6,9 @@ Batteryless, energy-harvesting computing sensors have a peculiar relationship wi
 %
 They operate entirely on environmentally harvested energy, which often varies widely and unpredictably, and they typically store very little of the energy they collect in capacitors that are many orders of magnitude smaller than a typical rechargeable battery.
 %
-And, unlike traditional battery-powered devices, changes in harvested energy or the size of a batteryless device's storage capacitor dramatically impact the device will be able to turn on, what data it can gather, and what tasks it can perform.
+And, unlike traditional battery-powered devices, changes in harvested energy or the size of a batteryless device's storage capacitor dramatically impact when the device will be able to turn on, what data it can gather, and what tasks it can perform.
 %
-A device may operate continuously when energy is abundant \eg uncovered solar-powered wrist worn outdoors during the day, and not at all when energy is scarce \eg covered solar-powered wrist worn by a sleeve.
+A device may operate continuously when energy is abundant \eg uncovered solar-powered wrist-worn outdoors during the day, and not at all when energy is scarce \eg covered solar-powered wrist worn by a sleeve.\jacob{this sentences feels a bit clunky.}
 Devices often operate intermittently, saving up energy to perform tasks during short periods of active computation, punctuated by sporadic power outages.
 
 
@@ -16,7 +16,7 @@ Devices often operate intermittently, saving up energy to perform tasks during s
 The intermittent operation makes batteryless devices more difficult to design, program, debug, and deploy. While a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a mobile device is still a challenging task.
 
 
-Conventional wisdom favors larger capacitors that store more energy, which have advantages.
+Conventional wisdom favors larger capacitors that store more energy, which have several advantages.
 They allow devices to run longer without harvesting more energy, perform more complicated tasks without fear of being interrupted by a power outage, and avoid some power outages altogether.
 Unfortunately, larger capacitors also have drawbacks.
 They have a large leakage (wasting energy) and take longer to charge and recover from power outages.
@@ -30,18 +30,20 @@ Devices with smaller capacitors store less energy, are less reliable, and are mo
 \begin{figure}[t]
   \centering
   % include the first image
-  \includegraphics[width=0.49\textwidth]{figs/solar_traces/indoor_solar_traces.pdf}
-  \caption{ Same device running sense and send application operating for ten minutes under two indoor different harvested scenarios: static (wall mounted sensor (top) ), dynamic (wrist-worn sensor (bottom)). 
-   }
+  \includegraphics[width=0.75\textwidth]{figs/solar_traces/indoor_solar_traces.pdf}
+  \caption{ Same device running sense and send application operating for ten minutes under two different indoor harvesting scenarios: static (wall mounted sensor (top)), dynamic (wrist-worn sensor (bottom)).\jacob{give this figure some horizontal room to breath. } 
+  }\jacob{what exactly is the purpose of including this figure? It should be obvious from the caption.Also, it could give the impression that fixed sensors avoid intermittence, while mobile sensors don't (an incorrect conclusion, I think).} \jacob{also, this figure/caption doesn't provide any sense of time scale.}
   \label{fig:mobile_vs_static}
 \end{figure}
 
 
 This tension between responsiveness and fast charging (smaller capacitors) and more reliability and ability to complete more complicated tasks (larger capacitors) leaves device designers to choose capacitor sizes that match their computational tasks and the energy harvesting conditions they expect their devices to encounter when deployed.
 Determining per-task energy requirements is challenging.
-As shown in figure~\ref{fig:mobile_vs_static} same sensor node operates differently under static and dynamic indoor solar harvested energy for ten minutes. Indoor harvested conditions preserve a pattern that changes slowly over time \eg factors like the presence of daylight and occupancy schedule that effecting the indoor light operation. 
+As shown in figure~\ref{fig:mobile_vs_static} the same sensor node operates differently under static and dynamic indoor solar harvested energy for ten minutes. 
+Indoor harvested conditions preserve a pattern that changes slowly over time \eg factors like the presence of daylight and occupancy schedule that effecting the indoor light operation.\jacob{this is a bit awkward. The connection between the argument you are trying to make and the example you're using needs to be clearer.}
 %factors like the presence of daylight and occupancy schedule
-In contrast, the mobile sensor is changing unpredictably in milliseconds granularity. Similarly, when another source of harvested energy is used to power the sensor like kinetic energy harvested from the airflow of an AC~\cite{xiang2013powering} will have a predicted harvesting pattern coupled with the AC running schedule, but will be a completely random pattern when is used to power mobile sensor like shoe insole pedameter~\cite{huang2018toward,kalantarian2016pedometers}.  Thus, predicting future energy harvesting is often impossible for mobile sensors, and when energy harvesting conditions are highly variable, there is likely no single capacitor size that will optimally work well all of the time.
+In contrast, the mobile sensor is changing unpredictably in milliseconds granularity\jacob{the sensor is not changing. It's conditions are changing. And what's with the ms granularity? What does that mean? Especially given that you don't provide any sense of time scale in the figure.}. Similarly, when another source of harvested energy is used to power the sensor like kinetic energy harvested from the airflow of an HVAC system~\cite{xiang2013powering} will have a predicted harvesting pattern coupled with the AC running schedule, but will be a completely random pattern when is used to power mobile sensor like shoe insole pedameter~\cite{huang2018toward,kalantarian2016pedometers}. 
+Thus, predicting future energy harvesting is often impossible for mobile sensors, and when energy harvesting conditions are highly variable, there is likely no single capacitor size that will optimally work well all of the time.
 
 % the following paragraph is repeating what we mentioned in the intro 
 %Federated energy storage techniques, like UFoP~\cite{jhester:ufop:sensys}, distribute energy storage among device components.
