@@ -18,9 +18,10 @@ This flexibility allows intermittent mobile systems that leverage \system to ach
 %Although the overhead is negligible (around \SI{110}{\nano\ampere} current draw), it might prevent the system from working under extremely stringent harvesting conditions, where the SmallUFoP configuration could still work.
 %Additionally, extra hardware is required to implement \system compared to using SmallUFoP or LargeUFoP implementations.
 
-\noindpar{Applications:} Using \system with small federated storage enables low-power sensing applications that use multiple peripherals operating at different voltage levels.
-Small\_FE+\system is most useful for applications deployed in environments where the harvested condition is changing very quickly and unpredictably.
-This pattern of harvesting can be found in computational RFID applications \eg inventory management, and activity monitoring---where RF signals come in a burst, as well as solar, thermal, and knick-powered mobile applications for human activity monitoring and animal tracking.
+\noindpar{Applications:} Using \system with small federated storage enables low-power sensing applications that require multiple peripherals operating at different voltage levels.
+%
+Small\_FE+\system is most useful for applications deployed in environments where the harvesting condition is changing very quickly and unpredictably.
+This pattern of harvesting can be found in computational RFID applications \eg inventory management, and activity monitoring---where RF signals come in a burst, as well as solar, thermal, and kinetic-powered mobile applications for human activity monitoring and animal tracking.
 
 Environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area would also benefit from \system's real-time energy burst notification to complete extra work or perform on-device machine learning without impacting the system's main functionality and utilizing the extra energy accumulated in \system for smooth operation.
 
