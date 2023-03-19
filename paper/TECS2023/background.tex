@@ -1,4 +1,4 @@
-\section{Powering Intermittent Mobile Sensors}
+\section{Powering Intermittent Sensors}
 \label{sec:background}
 
 
@@ -8,12 +8,9 @@ They operate entirely on environmentally harvested energy, which often varies wi
 %
 And, unlike traditional battery-powered devices, changes in harvested energy or the size of a batteryless device's storage capacitor dramatically impact when the device will be able to turn on, what data it can gather, and what tasks it can perform.
 %
-A device may operate continuously when energy is abundant \eg uncovered solar-powered wrist-worn outdoors during the day, and not at all when energy is scarce \eg covered solar-powered wrist worn by a sleeve.\jacob{this sentences feels a bit clunky.}
 Devices often operate intermittently, saving up energy to perform tasks during short periods of active computation, punctuated by sporadic power outages.
 
-
-
-The intermittent operation makes batteryless devices more difficult to design, program, debug, and deploy. While a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a mobile device is still a challenging task.
+The intermittent operation makes batteryless devices more difficult to design, program, debug, and deploy. While a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a  device deployed in a highly dynamic energy-harvesting environment is still a challenging task.
 
 
 Conventional wisdom favors larger capacitors that store more energy, which have several advantages.
@@ -30,35 +27,22 @@ Devices with smaller capacitors store less energy, are less reliable, and are mo
 \begin{figure}[t]
   \centering
   % include the first image
-  \includegraphics[width=0.75\textwidth]{figs/solar_traces/indoor_solar_traces.pdf}
-  \caption{ Same device running sense and send application operating for ten minutes under two different indoor harvesting scenarios: static (wall mounted sensor (top)), dynamic (wrist-worn sensor (bottom)).\jacob{give this figure some horizontal room to breath. } 
-  }\jacob{what exactly is the purpose of including this figure? It should be obvious from the caption.Also, it could give the impression that fixed sensors avoid intermittence, while mobile sensors don't (an incorrect conclusion, I think).} \jacob{also, this figure/caption doesn't provide any sense of time scale.}
+  \includegraphics[width=0.8\textwidth]{figs/solar_traces/indoor_solar_traces.pdf}
+  \caption{An intermittent sensor runs a sense-and-send application for ten minutes under two different indoor harvesting scenarios: static (solar energy captured from a wall-mounted panel (top)), dynamic (solar energy captured from a wrist-worn panel (bottom)). Static harvesting preserves a pattern that changes smoothly over time and can be predicted, while dynamic harvesting is random and unpredictable.      
+  }
   \label{fig:mobile_vs_static}
 \end{figure}
-
+\jacob{what exactly is the purpose of including this figure? It should be obvious from the caption. Also, it could give the impression that fixed sensors avoid intermittence, while mobile sensors don't (an incorrect conclusion, I think).} \jacob{also, this figure/caption doesn't provide any sense of time scale.}
 
 This tension between responsiveness and fast charging (smaller capacitors) and more reliability and ability to complete more complicated tasks (larger capacitors) leaves device designers to choose capacitor sizes that match their computational tasks and the energy harvesting conditions they expect their devices to encounter when deployed.
-Determining per-task energy requirements is challenging.
-As shown in figure~\ref{fig:mobile_vs_static} the same sensor node operates differently under static and dynamic indoor solar harvested energy for ten minutes. 
-Indoor harvested conditions preserve a pattern that changes slowly over time \eg factors like the presence of daylight and occupancy schedule that effecting the indoor light operation.\jacob{this is a bit awkward. The connection between the argument you are trying to make and the example you're using needs to be clearer.}
-%factors like the presence of daylight and occupancy schedule
-In contrast, the mobile sensor is changing unpredictably in milliseconds granularity\jacob{the sensor is not changing. It's conditions are changing. And what's with the ms granularity? What does that mean? Especially given that you don't provide any sense of time scale in the figure.}. Similarly, when another source of harvested energy is used to power the sensor like kinetic energy harvested from the airflow of an HVAC system~\cite{xiang2013powering} will have a predicted harvesting pattern coupled with the AC running schedule, but will be a completely random pattern when is used to power mobile sensor like shoe insole pedameter~\cite{huang2018toward,kalantarian2016pedometers}. 
-Thus, predicting future energy harvesting is often impossible for mobile sensors, and when energy harvesting conditions are highly variable, there is likely no single capacitor size that will optimally work well all of the time.
+Determining per-task energy requirements is challenging especially in highly dynamic harvest environments.
 
-% the following paragraph is repeating what we mentioned in the intro 
-%Federated energy storage techniques, like UFoP~\cite{jhester:ufop:sensys}, distribute energy storage among device components.
-%A device's main processor and individual peripherals (like sensors and radios) each have their own capacitor, and those capacitors are charged in priority order, which allows the device to start up quickly while allowing more power-hungry components to charge up enough to be used.
-%UFoP allows for faster startup times, but still uses fixed capacitor sizes that may work better or worse under different energy harvesting conditions.
-%
-%Capybara~\cite{colin2018reconfigurable}, another multi-capacitor energy management approach, uses a switchable bank of capacitors to effectively create a variable-sized capacitor.
-%At runtime, the processor can adjust the size of the variable capacitor, reducing capacitance to provide faster start times when shorter tasks are required, and increasing capacitance when the device wants to perform longer computational tasks.
-%While Capybara focused completely on accommodating program tasks and ignored the impact of energy harvesting conditions, this runtime-adjustable capacitor would allow a device to adjust its energy storage capacity in response to changing energy harvesting conditions.
-%Unfortunately, adjusting energy capacity in Capybara requires its MCU to be powered on.
-%A Capybara enabled device would need to expend energy to predict energy harvesting conditions in software, and mispredictions (like setting the capacitance too large) could produce long delays before the device would be able to adapt.
-%
+Figure~\ref{fig:mobile_vs_static} illustrates how an intermittent sensor node behaves differently under static and dynamic indoor solar energy harvesting over ten minutes. Indoor harvesting conditions exhibit a smooth-changing pattern due to predictable factors such as natural light availability throughout the day and the timing of light operation based on occupancy schedules. This predictability has been used in some work to train models that can accurately predict harvested energy to manage sensors' power effectively~\cite{fraternali2020ember, ahn2023controlling}. In contrast, dynamic harvesting conditions fluctuate unpredictably and drastically. Similarly, when another source of harvested energy such as kinetic is used to power a static sensor (from the airflow in an HVAC system~\cite{xiang2013powering}), harvesting patterns are predicted (based on the AC operating schedule), but when it is used to power a mobile sensor, such as a shoe insole pedometer~\cite{huang2018toward,kalantarian2016pedometers}, harvesting patterns are completely random. 
+\jacob{this is a bit awkward. The connection between the argument you are trying to make and the example you're using needs to be clearer.}\arwa{I tried to fix it}
+Consequently, predicting future energy harvesting is often impossible for intermittent sensors operating in dynamic harvesting environments, and no single capacitor size will optimally work well all of the time.
+
 When energy is abundant, and the mobile sensor harvests more energy than it needs, that excess energy is often wasted.
 With UFoP~\cite{jhester:ufop:sensys}, we could increase the size of the first-stage capacitor, and with Capybara~\cite{colin2018reconfigurable}, we could increase the total effective capacitance, but that would sacrifice the sensor's ability to start up quickly and operate under low-energy conditions.
-
 
 The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
