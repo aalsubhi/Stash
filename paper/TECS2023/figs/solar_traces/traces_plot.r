@@ -54,14 +54,13 @@ geom_hline(yintercept=2.9, linetype=2,color = "chartreuse4", size=1)+
 geom_text(aes(635, 3.2, label = "System ON") , color = "chartreuse4", size = 3, fontface  = "bold")+
 theme(legend.position = "none",
 panel.grid = element_blank(),
-#plot.title = element_text(size = title_size,hjust = 0.45, vjust = -7),
+plot.title = element_text(size = title_size,hjust = 0.45, vjust = -7),
 axis.ticks.y = element_blank(),
 axis.title= element_text(face = "bold",  size = config_label_size),
 axis.text.y =  element_blank(),
 axis.line = element_line(color="black", linewidth = 0.5, arrow = arrow(type='closed', length = unit(10,'pt'))),
 ,panel.background = element_blank()
-)+ scale_y_continuous(expand = c(0, 0), limits=c(0.75,5.5))+scale_x_continuous(expand = c(-0.01, 0), limits=c(0,700), n.breaks =11)+ ylab("Stored Energy")+xlab("Time in s")
-#+ggtitle("Static Harvsted energy")
+)+ scale_y_continuous(expand = c(0, 0), limits=c(0.75,5.5))+scale_x_continuous(expand = c(-0.01, 0), limits=c(0,700), n.breaks =11)+ ylab("Stored Energy")+xlab("Time (s)")+ggtitle("Static Indoor Harvesting")
 #c(-0.01, 0)
 mobile_traces <-  ggplot() + geom_line(data = mobile_traces_data, aes(x = Sequence, y = Volt), lwd=0.1, color = "black")+
 geom_hline(yintercept=2.3, linetype=2,color = "red", size=1)+
@@ -70,14 +69,13 @@ geom_hline(yintercept=2.9, linetype=2,color = "chartreuse4", size=1)+
 geom_text(aes(635, 3.2, label = "System ON") , color = "chartreuse4", size = 3, fontface  = "bold")+
 theme(legend.position = "none",
 panel.grid = element_blank(),
-#plot.title = element_text(size = title_size,hjust = 0.45, vjust = -7),
+plot.title = element_text(size = title_size,hjust = 0.45, vjust = -1),
 axis.ticks.y = element_blank(),
 axis.text.y =  element_blank(),
 axis.title= element_text(face = "bold", size = config_label_size),
 axis.line = element_line(color="black", linewidth = 0.5, arrow = arrow(type='closed', length = unit(10,'pt'))),
 ,panel.background = element_blank()
-)+ scale_y_continuous(expand = c(0, 0), limits=c(0.75,5.5))+scale_x_continuous(expand = c(-0.01, 0), limits=c(0,700), n.breaks =11)+ ylab("Stored Energy")+xlab("Time in s")
-#+ggtitle("Dynamic Harvested Energy")
+)+ scale_y_continuous(expand = c(0, 0), limits=c(0.75,5.5))+scale_x_continuous(expand = c(-0.01, 0), limits=c(0,700), n.breaks =11)+ ylab("Stored Energy")+xlab("Time (s)")+ggtitle("Dynamic Indoor Harvesting")
 
 
 
