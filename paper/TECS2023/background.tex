@@ -28,7 +28,7 @@ Devices with smaller capacitors store less energy, are less reliable, and are mo
   \centering
   % include the first image
   \includegraphics[width=0.8\textwidth]{figs/solar_traces/indoor_solar_traces.pdf}
-  \caption{An intermittent sensor runs a sense-and-send application for ten minutes under two different indoor harvesting scenarios: static (solar energy captured from a wall-mounted panel (top)), dynamic (solar energy captured from a wrist-worn panel (bottom)). Static harvesting preserves a pattern that changes smoothly over time and can be predicted, while dynamic harvesting is random and unpredictable.      \nicole{So one thing with your figure 1... there are no values on the y-axis and I would add units to the y-axis label.  I would also change the x-axis label to just "Time (s)"}
+  \caption{An intermittent sensor runs a sense-and-send application for ten minutes under two different indoor harvesting scenarios: static (solar energy captured from a wall-mounted panel (top)), dynamic (solar energy captured from a wrist-worn panel (bottom)). Static harvesting preserves a pattern that changes smoothly over time and can be predicted, while dynamic harvesting is random and unpredictable.      \nicole{So one thing with your figure 1... there are no values on the y-axis and I would add units to the y-axis label.  I would also change the x-axis label to just "Time (s)" -- Also, it might be good to break this up into two subfigures so that you can label them explicitly "Static Indoor Harvesting" and "Dynamic Indoor Harvesting"}
   }
   \label{fig:mobile_vs_static}
 \end{figure}
@@ -44,9 +44,10 @@ Consequently, predicting future energy harvesting is often impossible for interm
 When energy is abundant, and the mobile sensor harvests more energy than it needs, that excess energy is often wasted.
 With UFoP~\cite{jhester:ufop:sensys}, we could increase the size of the first-stage capacitor, and with Capybara~\cite{colin2018reconfigurable}, we could increase the total effective capacitance, but that would sacrifice the sensor's ability to start up quickly and operate under low-energy conditions.
 
-The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change.
+The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage approach as energy harvesting conditions change. \nicole{Is there a better word than approach to use here?  I started to remove it but wasn't sure if that was the right move either.  Might have to think on that a bit.}
+\nicole{also, there is a weird 's' showing up at the end of this section that I cannot tell where it is coming from that needs to be tracked down lol}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+%
 %\begin{comment}
 %
 %
