@@ -96,22 +96,22 @@ The commonly used overvoltage protection method--a Zener diode connected in para
 \jacob{I'm wondering if this last sentence should go before the overvoltage stuff. The overvoltage stuff really isn't a key contribution. It's an add on. I think the notification is more important---I mean, you actually evaluate that part, right?}
 Additionally, \system provides a real-time burst notification to the MCU that can be used to do additional useful tasks like real-time adaptation (\eg increase the sampling rate), on-the-device machine learning, sample an extra sensor, or do a heavy computation task.  
   
-\subsection{Choosing capacitors sizes}
+\subsection{Choosing capacitor sizes}
 \arwa{ this subsection to address a SenSys reviewer's concern about missing details design parameters (an analysis of the impact of key parameters on the overall effectiveness of the approach, such as the size of the Stash capacitor, the characteristics of the Schottky diode, and the size(s) of the main (and other) capacitor(s))}
  
 In order to maximize the benefits of using \system---quick startup and longer operating times when surplus energy is available---we choose the smallest storage capacitors that guarantee our application's tasks will complete at least once.
 % 
-Developers can determine the best capacitor sizes empirically or by using equation~\ref{system_capacitor_final}, where $E_{\mathrm{task}}$ is the energy required for the task, $V_{\mathrm{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathrm{off}}$ is the voltage when it turns off.
+Developers can determine the best capacitor sizes empirically or by using equation~\ref{system_capacitor_final}, where $E_{\mathit{task}}$ is the energy required for the task, $V_{\mathit{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathit{off}}$ is the voltage when it turns off.
 %
 Where the required energy to complete a task can be calculated using equation~\ref{energy_task} as a product of the consumed current (I) in amp (from MCU and sensors datasheets), the operating voltage~(V), and the time (t) in seconds to complete the task that can be measured \eg by monitoring a GPIO pin, which can be pulled high before a task begins in the software and pulled low when the task is completed. 
 %
 Additionally, energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task's energy and can be calculated using equation~\ref{energy_capacitor}.
  
   \begin{equation} \label{system_capacitor_final}
-C \ge  \frac{2*E_{\mathrm{task}}}{V_{\mathrm{on}}^2 - V_{\mathrm{off}}^2}
+C \ge  \frac{2*E_{\mathit{task}}}{V_{\mathit{on}}^2 - V_{\mathit{off}}^2}
 \end{equation}
 
- 
+ \jacob{I removed these figures. I think you're getting a bit too deep in explaining basic physics to them. We need to spend less time on this.}
 %\begin{equation} \label{energy_task}
 % E _{task} = IVt \\
 %\end{equation}
