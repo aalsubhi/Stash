@@ -301,10 +301,9 @@ Later when the user moves closer to a window and energy becomes more abundant, L
 
 Across the whole~\SI{20}{\minute} trace, Small\_FE+\system achieves 8\% better sensor coverage than both (Small\_FE  and Large\_FE), and 7\% more coverage than Reconfig\_FE, while reporting~50 readings of the UV light sensor (an additional sensor activated only during energy bursts through \system real-time burst notifications) without interrupting the main tasks of the application.
 
- \textbf{\textit{Thermal energy trace}} the result of this experiment is shown in figures~\ref{fig:Indoor_thermal_availability} and~\ref{fig:Indoor_thermal_sensing_Coverage}. When the user sets near a fan, all configurations start, sample, and send; however, Large\_FE starts~\SI{10}{\second} later. 
- %
-Interestingly, when the user jogs the energy becomes abundant and she rests (the thermal harvester was covered by the sleeves’ thick fabric) during the last~\SI{7}{\minute} of emulation, Reconfig\_FE loses power frequently, similar to Small\_FE.
- %
- That because Because harvested energy is zero, switches in Reconfig\_FE lose power during harvester-off times, despite the fact that they have their own dedicated capacitors, resulting in Reconfig\_FE exhibiting similar but marginally better performance than Small\_FE.
+ \textbf{\textit{Thermal energy trace}} 
+ The results of this experiment are shown in figures~\ref{fig:Indoor_thermal_availability} and~\ref{fig:Indoor_thermal_sensing_Coverage}. During the first 12 minutes of emulation, all configurations run, sample, and send data while the user sits near a fan and crosses her arms occasionally. However, Large\_FE starts~\SI{10}{\second} after the others.
+
+Interestingly, during the last~\SI{7}{\minute}  of emulation, when the user jogs, the thermal harvester generates abundant energy, but when she rests and covers the watch with her sweatshirt sleeve, the energy drops to zero due to the absence of a thermal difference between her body and the watch external surface. Similarly to the Small\_FE, the Rconfig\_FE cannot sustain periods of energy drought due to the configuration switches leakage that depletes their dedicated capacitors quickly before charging up the system's maximum available capacitance during the energy burst. \arwa{not sure if this explanation makes sense.  In solar traces experiments, the energy was a lot during burst where the maximum capacitance is fully charged and helps to power the switches and comparators in Reconfig\_FE board during energy drought.}
  %
 Once again, in this unpredictable and variable mobile energy harvesting scenario, Small\_FE+\system is outperform all configurations and provides up to 5\% more sensor coverage.
