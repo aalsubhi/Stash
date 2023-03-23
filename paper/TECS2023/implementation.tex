@@ -1,34 +1,33 @@
 \section{Implementation}
 \label{sec:implementation}
-In order to evaluate the efficacy of our approach, we implement \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
-%why did we use flicker?
+In order to evaluate the efficacy \simeon{effectiveness} of our approach, we implement \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
 Flicker provides an ideal starting point for evaluating \system since it is designed for energy harvesting and batteryless operation, with built-in support for federated energy storage.
+\simeon{Flicker is a well-suited platform for assessing the performance of \system, given its energy harvesting and batteryless operation capabilities, as well as its built-in support for federated energy storage.}
 Flicker's modular peripheral interface allows us to use two different sensor peripherals to support two applications without changing the core computation board and common peripherals like radio and \system.
-
+\simeon{By leveraging Flicker's modular peripheral interface, we are able to incorporate two distinct sensor peripherals to support two applications without requiring modifications to the primary computation board or common peripherals, such as radio and \system.}
 Flicker also includes CusTARD~\cite{hester2016persistent} capacitive timekeeper to track time during power failures when the system's internal clocks are not working.
-%
 Maintaining a sense of time is critical for most intermittent sensors --- whether they use fixed or variable sampling rates --- to make sense of the gathered data and avoid two problematic conditions: over-sampling (where the device reboots and samples a sensor too soon, wasting energy on extra samples at the expense of other tasks) and under-sampling (gathering too few samples due to inaccurately estimating delays).
+\simeon{Furthermore, Flicker incorporates CusTARD~\cite{hester2016persistent}, a capacitive timekeeper that keeps track of time during power failures when the system's internal clocks are unable to operate. Maintaining a sense of time is critical for most intermittent sensors, regardless of whether they use fixed or variable sampling rates, as it enables precise interpretation of collected data and mitigates two potential issues: over-sampling, where the device prematurely reboots and redundantly samples a sensor, wasting energy and hindering other tasks, and under-sampling, which results in too few samples being collected due to inaccurate delay estimations.}
 
-
-%what custom boards did we use?
 We configure the radio, sensor, and \system boards as Flicker peripherals as shown in Figure~\ref{fig:Stash_board}.
-%
+\simeon{As shown in Figure~\ref{fig:Stash_board}, we set up the radio, sensor, and \system boards as peripherals to the Flicker platform, allowing for seamless integration and interoperability.}
 While Flicker supports dynamic software-configurable charging thresholds for ease of prototyping, we configure the platform to use fixed charging thresholds to reduce runtime energy overhead and latency during device reboots.
 %
 Flicker's compute core board consists of MSP430FR5989 with integrated \SI{128}KB FRAM. %\hey{Is this information in the Flicker paper that you cited above? yes it mentioned in the implementation section -AA.}
 This microcontroller consumes \SI{100}{\micro\ampere\/\per\mega\hertz} in active mode, and \SI{0.4}{\micro\ampere} in low-power mode~(LPM3) when the Low-Power Low-Frequency Internal Clock~(VLO) is used for periodic wakeups.
 %
-For convenience, we implement \system as a custom Flicker peripheral, which simply plugs into the core computation board. 
-%
+For convenience, we implement \system as a custom Flicker peripheral, which simply plugs into the core computation board.
 This board is \SI{13}{\milli\meter}~x~\SI{28}{\milli\meter}, costs \$\SI{15.00} due to small-quantity pricing, and includes additional components (headers and trimmer potentiometers) that are useful for prototyping and evaluation.
+\simeon{To facilitate ease of use, we implement \system as a bespoke Flicker peripheral that can be easily integrated into the core computation board via a simple plug-and-play mechanism. The compact peripheral, which measures \SI{13}{\milli\meter}~x~\SI{28}{\milli\meter}, is cost-effective, priced at \$\SI{15.00} due to small-quantity purchasing, and includes supplementary components such as headers and trimmer potentiometers that are instrumental in prototyping and evaluating our proposed solution.}
 %
-These potentiometers allow us to easily adjust charging and overvoltage protection thresholds to fit the needs of our two applications using a single board.
-%
+These potentiometers allow us to easily adjust charging and overvoltage protection thresholds to fit the needs of our applications using a single board.
 In a production device, they would be replaced by smaller, cheaper, fixed resistors.
 \system components would also be integrated into the device's existing board(s), resulting in minimal added cost and bulk.
+\simeon{Incorporating these trimmer potentiometers into our design enables simple and efficient customization of charging and overvoltage protection thresholds to accommodate the needs of our applications using a single board. In a production setting, these potentiometers would be substituted with smaller, more economical fixed resistors. Furthermore, integrating \system components into the device's pre-existing board(s) would result in minimal added bulk and cost, further enhancing the feasibility and practicality of our approach.}
 
 
 The charging controller unit in \system prioritizes the charge in cascading order, an MIC841 chip charges the main capacitor first at \SI{2.7}{\volt}.
-The sensor capacitor charges next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the voltage in the capacitor reaches \SI{3.2}{\volt}.
+The sensor capacitor charges next at \SI{2.8}{\volt} and fires an interrupt to the MCU when the capacitor voltage reaches \SI{3.2}{\volt}.
 Then, the CC1101 radio capacitor charges at \SI{3.2}{\volt} and fires an interrupt at \SI{3.8}{\volt}.
-Lastly, \system capacitor charges at \SI{3.9}{\volt}, fires an interrupt when the voltage reached~\SI{4.5}{\volt} and the harvested energy is producing~\SI{4.7}{\volt}. Then overvoltage protection will be activated at \SI{5}{\volt}. \arwa{I feel this paragraph has unnecessary information. Can I just delete it? } 
+Lastly, \system capacitor charges at \SI{3.9}{\volt}, fires an interrupt when the voltage reached~\SI{4.5}{\volt} and the harvested energy is producing~\SI{4.7}{\volt}. Then overvoltage protection will be activated at \SI{5}{\volt}. \arwa{I feel this paragraph has unnecessary information. Can I just delete it? }
+\simeon{The charging controller unit incorporated into \system adopts a hierarchical charging strategy, wherein charging occurs in a cascading sequence. The MIC841 chip serves as the primary charging source, charging the main capacitor initially at \SI{2.7}{\volt}. Subsequently, the sensor capacitor charges at \SI{2.8}{\volt}, generating an interrupt to the MCU when the capacitor voltage reaches \SI{3.2}{\volt}. The CC1101 radio capacitor follows, charging at \SI{3.2}{\volt} and firing an interrupt at \SI{3.8}{\volt}. Finally, the \system capacitor charges at \SI{3.9}{\volt}, generating an interrupt when the voltage reaches \SI{4.5}{\volt}, and harvested energy produces \SI{4.7}{\volt}. At 5 V, the overvoltage protection is activated, ensuring the safety and longevity of the system.}
