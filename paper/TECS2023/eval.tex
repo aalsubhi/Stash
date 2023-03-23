@@ -2,23 +2,24 @@
 \label{sec:evaluation}
 The goal of \system is to allow intermittent devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions.
 %
-In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar traces and real solar and thermal energy traces.
+In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar and real solar traces, as well as thermal energy traces.
 %
-For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces and emulate the surfaces for each experimental run.
+For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces of these traces and emulate the surfaces for each experimental run.
 
 
 
 \noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations. UFoP system with: 1- a small front-end (main) capacitor~(\textit{Small\_FE}). 2-~a large front-end capacitor~(\textit{Large\_FE}). 3-~(\textit{Small\_FE}) augmented with \system~(\textit{Small\_FE+ \system}). 4-~a reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) that can be configured at run-time similar to Capybara~\cite{colin2018reconfigurable}. 
+\nicole{This sentence is grammatically weird to read.  It is like a bunch of sentence fragments.  IDK if that is what you were going for or not.}
 %
-However, to ensure fair comparisons, we implement a simple run-time capacity configuration approach based on the harvest condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.
+However, to ensure fair comparisons, we implement a simple run-time capacity configuration approach based on the harvest condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.  \nicole{might want to describe here briefly why you had to implement something close to capybara but not exact to do the comparison "fairly"}
 %
  \textit{Reconfig\_FE} starts with the smallest capacitance, equivalent to~\textit{Small\_FE}, and gradually expands it to the maximum capacity, equivalent to~\system and \textit{Large\_FE}, as long as the power outage does not exceed~\SI{1}{\minute}. 
  %
  This indicates that the harvest condition is sufficient to charge the larger capacity for a more extended operation period without delaying the system's startup.
 %
-If the power outage lasts longer than~\SI{1}{\minute},\textit{Reconfig\_FE} switches to its smallest capacitance, indicating that the harvest condition is low, and the system should have a rapid startup with the smallest capacitor. 
+If the power outage lasts longer than~\SI{1}{\minute}, \textit{Reconfig\_FE} switches to its smallest capacitance, indicating that the harvest condition is low, and the system should have a rapid startup with the smallest capacitor. 
 %
-After a~\SI{15}{\second} outage-free period,\textit{Reconfig\_FE} starts to increase its storage capacity again. 
+After a~\SI{15}{\second} outage-free period, \textit{Reconfig\_FE} starts to increase its storage capacity again. 
 %
 Similar to Capybara, \textit{Reconfig\_FE} maintains its capacitor configuration for up to~\SI{2.5}{\minute} during power outages.
 
@@ -30,7 +31,7 @@ To eliminate the effects of manufacturing and other board-to-board variations, w
 %
 
 In the wearable indoor temperature sensing application, we use~\SI{420}{\nano\farad} and~\SI{100}{\micro\farad} for the sensor and radio, respectively, in all configurations. The only difference between all the settings is the size of the front-end and \system capacitors. Both~\textit{Large\_FE} and~\textit{Reconfig\_FE} configurations have a total capacitance of~\SI{347.5}{\micro\farad}, as a single capacitor or series of~\SI{14.5}{\micro\farad},~\SI{33}{\micro\farad}, and three capacitors of size~\SI{100}{\micro\farad}. In contrast, the~\textit{Small\_FE} configuration has a smaller main capacitor size of only~\SI{14.5}{\micro\farad}.
-
+\nicole{have you considered making a table of these values and configurations?}
 %
 In the real-time human activity monitoring application, all settings have~\SI{100}{\micro\farad} for the radio peripheral and again vary in the front-end capacitance. \textit{Large\_FE} and~\textit{Reconfig\_FE} have a total of \SI{351}{\micro\farad},with the latter split into~\SI{18}{\micro\farad},~\SI{33}{\micro\farad}, and three capacitors of size~\SI{100}{\micro\farad}. The \textit{Small\_FE} setting has the smallest capactiance among all~(\SI{18}{\micro\farad}). 
 
@@ -50,6 +51,7 @@ A radio could be considered \emph{available} when it has enough energy to send a
 A sensor could be defined as \emph{available} when it has enough energy to collect a single measurement.
 %
 The MCU is typically considered available whenever it is powered on and able to perform computations.
+\nicole{I would change "could be" to "is considered" when talking about the availability here.  You are describing what you meant it to be when you were doing your calculations, not just philosophically what "could be considered available", right?}
 
 We monitor the availability of the MCU, sensor, and radio components throughout each experimental run by measuring the MCU's regulated power input and the interrupt signal that each federated peripheral uses to notify the MCU when the peripheral is available.
 %
@@ -77,8 +79,8 @@ Using both the node-assigned and base station-assigned timestamps, we map each r
 
 \noindpar{Application:}
 In this first experiment, we use a wearable indoor temperature sensing application that periodically collects temperature readings and sends those readings to a base station which can then adjust an individual's thermal comfort in the workspace.
-In this application, the MCU wakes up from sleep~(LPM3) every 10 seconds using a timer to sense the temperature using a TMP35 sensor~\cite{TMP35_datasheet} and transmits the new value along with the five previous readings (if there are any) using the CC1101 radio when its storage capacitor is sufficiently charged. 
-When the radio is unavailable, it will continue to gather data, keeping up to six prior readings and their corresponding timestamps in a circular queue in nonvolatile FRAM, to be sent later when more energy is harvested, and the radio becomes available.
+In this application, the MCU wakes up from sleep~(LPM3) every 10 seconds using a timer to sense the temperature using a TMP35 sensor~\cite{TMP35_datasheet} and transmits the new value along with the five previous readings (if there are any) using a CC1101 radio when its storage capacitor is sufficiently charged. 
+When the radio is unavailable, it will continue to gather data, keeping up to six prior readings and their corresponding timestamps in a circular queue in nonvolatile FRAM, to be sent later when more energy is harvested and the radio becomes available.
 Once the queue is full, each new reading is added to the front of the queue, and the oldest reading is discarded.  
 
 
@@ -97,7 +99,7 @@ Once the queue is full, each new reading is added to the front of the queue, and
   \caption{Sensor Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both Small\_FE and Small\_FE+\system compared to both Reconfig\_FE and Large\_FE. Radio availability in Small\_FE+\system is close to Small\_FE where it is never turned on in both  Large\_FE and Reconfig\_FE settings. (b)~Small\_FE gives the highest sensor coverage followed by Small\_FE+\system, while Large\_FE and Reconfig\_FE were unable to charge up enough to send data.}
+\caption{Temperature sensing results using the sporadic low-energy trace. (a)~MCU and temperature sensor turn on earlier in both Small\_FE and Small\_FE+\system compared to both Reconfig\_FE and Large\_FE. Radio availability in Small\_FE+\system is close to Small\_FE where it is never turned on in both  Large\_FE and Reconfig\_FE settings. (b)~Small\_FE gives the highest sensor coverage followed by Small\_FE+\system, while Large\_FE and Reconfig\_FE were unable to charge up enough to send data. \nicole{I would label the top of this figure to make it more obvious that it is the extreme case of sporadic low-energy trace.  Took me a second to realize that while I was questioning why the radio wasn't showing in the graphs pictured for two of them.}}
 \label{fig:LargeCapWorst}
 \end{figure}
 
