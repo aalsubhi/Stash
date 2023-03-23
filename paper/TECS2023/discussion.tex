@@ -6,7 +6,7 @@ Incorporating \system with a small federated energy approach allows intermittent
  Operating under both synthetic and two types of real harvested energy, using \system with minimal federated energy storage gives both the benefit of early startup time---similar to using small federated energy capacitors with fast charging capability and long execution time---a feature of large federated capacitors with access to abundant harvested energy.
  %
 
-This flexibility allows intermittent mobile systems that leverage \system to achieve wider sensing coverage when compared with systems that use only small,  large, or run-time configurable capacitors.
+This flexibility allows intermittent mobile systems that leverage \system to achieve wider sensing coverage when compared with systems that use only fixed small,  large, or run-time configurable capacitors.
 
 %\noindpar{Limitations:} There are a few limitations to the current reference design of \system.
 %First, the energy stored in \system is not used when the harvester produces a voltage beyond the current voltage level of \system - this case is found in a steady high energy harvesting state.
@@ -30,6 +30,7 @@ As such, \system has the potential to offer substantial benefits to batteryless 
 
 \subsection{Future Work}
 We would like to extend our work to take advantage of \system runtime burst notification to implement a runtime adaptation for mobile sensors (\eg increasing the sampling rate) and support on-device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main task requirements of intermittently-powered systems.
+
 The current \system design uses a single large capacitor to store the excess harvested energy.
 We aim to extend it to use multi-tier storage similar to the technique used in CHRT~\cite{de2020reliable}, where each hierarchy would begin to charge automatically when the previous one is fully charged.
 This way, the benefit of the excess energy would be maximized without affecting the early startup of the system or adding any extra complexity to the software system.
