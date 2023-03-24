@@ -8,10 +8,9 @@ For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surface
 
 
 
-\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations. UFoP system with: 1- a small front-end (main) capacitor~(\textit{Small\_FE}). 2-~a large front-end capacitor~(\textit{Large\_FE}). 3-~(\textit{Small\_FE}) augmented with \system~(\textit{Small\_FE+ \system}). 4-~a reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) that can be configured at run-time similar to Capybara~\cite{colin2018reconfigurable}. 
-\nicole{This sentence is grammatically weird to read.  It is like a bunch of sentence fragments.  IDK if that is what you were going for or not.}
+\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations. UFoP system with a small front-end capacitor~(\textit{Small\_FE}), UFoP system with a large front-end capacitor~(\textit{Large\_FE}), UFoP system with (\textit{Small\_FE}) augmented with \system~(\textit{Small\_FE+ \system}), and UFoP system with a runt-time reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}. 
 %
-However, to ensure fair comparisons, we implement a simple run-time capacity configuration approach based on the harvest condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.  \nicole{might want to describe here briefly why you had to implement something close to capybara but not exact to do the comparison "fairly"}
+However, as we focus on managing harvested power based on its availability and to ensure fair comparisons, we implement a simple run-time capacity configuration approach based on the harvest condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.
 %
  \textit{Reconfig\_FE} starts with the smallest capacitance, equivalent to~\textit{Small\_FE}, and gradually expands it to the maximum capacity, equivalent to~\system and \textit{Large\_FE}, as long as the power outage does not exceed~\SI{1}{\minute}. 
  %
