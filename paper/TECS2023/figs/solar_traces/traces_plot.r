@@ -92,3 +92,4 @@ system(command = "pdfcrop",
         args    = c("--margins \'0 0 0 0\'"  , "indoor_solar_traces.pdf",
                     "indoor_solar_traces.pdf")
        )
+# pdfcrop --margins  '0 0 0 0'
