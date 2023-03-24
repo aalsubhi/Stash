@@ -5,13 +5,13 @@ Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainab
 
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy.
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
-One challenge is tuning a device’s energy storage. The unpredictable nature of harvested energy, along with the application requirements and behaviors, often makes it difficult for designers to decide on the size of the storage capacitor (or capacitors) required for each application and harvesting environment. 
-Small changes in energy storage capacity can significantly impact a device or an application’s performance~\cite{zhan2021exploring}, and the conventional intuition—that increasing front-end energy storage is always better—is often wrong, especially for devices that experience frequent fluctuations in harvested energy, such as kinetic/solar-powered wearables. Similarly, solar-powered devices located near trees can also experience inconsistent harvested energy, varying frequently from minute to minute.
+One challenge is tuning a device's energy storage. The unpredictable nature of harvested energy, along with the application requirements and behaviors, often makes it difficult for designers to decide on the size of the storage capacitor (or capacitors) required for each application and harvesting environment. 
+Small changes in energy storage capacity can significantly impact a device or an application's performance~\cite{zhan2021exploring}, and the conventional intuition—that increasing front-end energy storage is always better—is often wrong, especially for devices that experience frequent fluctuations in harvested energy, such as kinetic/solar-powered wearables. Similarly, solar-powered devices located near trees can also experience inconsistent harvested energy, varying frequently from minute to minute.
 
 %proposed solutions for power management in batteryless systems:
 A few techniques aim to improve energy storage for intermittent devices based on the premise that energy harvesting fluctuates smoothly over time, such as natural light intensity varying hourly during the day or seasonally throughout the year~\cite{kim2021ray}. 
 Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially charged, but with fixed-sized front-end capacitors, UFoP users still face the same tradeoffs.
-In contrast, Capybara’s front-end reconfigurable bank of capacitors~\cite{colin2018reconfigurable} provides devices with the ability to adjust their energy storage to meet the needs of different application tasks during run time.
+In contrast, Capybara's front-end reconfigurable bank of capacitors~\cite{colin2018reconfigurable} provides devices with the ability to adjust their energy storage to meet the needs of different application tasks during run time.
 %
 Nevertheless, Capybara is unable to adapt to quickly changing harvesting conditions since it can only make changes when its MCU is active.
 %
