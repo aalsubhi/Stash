@@ -27,12 +27,12 @@ GRANT~\cite{yildiz2020defragmenting} also provides a new mechanism for routing e
 
 
 % This is the main motivation for stash
-All of these methods make energy storage more flexible in order to meet application needs, but none allow the system to adapt to changing harvesting conditions at all times (including during power outages).
+All of these methods make energy storage more flexible in order to meet application needs, but none allow the system to adapt to changing harvesting conditions at all times (including during power outages).  nicole{This might be a great place to use the phrasing of energy left on the table discussion. }
 
 Morphy~\cite{yang2021morphy} on the other hand, aims to maximize the operation time for Internet-of-Thing devices in response to changes in harvesting environments by offering run-time configurable front-end storage using an additional co-processor that monitors the harvesting conditions frequently with a significant power overhead~(\SI{2.38}-~\SI{46.99}{\micro\watt} in the published version) and with the assumption that MCU is always powered on with the use of a supercapacitor.
 
 Current techniques approach dynamic energy harvesting conditions with static solutions, require developers to predict the unpredictable, and present an unnecessary decision between a quick recovery and effectively using available energy.
-These front-end storage-sizing decisions are almost guaranteed to produce poor results for intermittent devices at some point in time.
+These front-end storage-sizing decisions are almost guaranteed to produce poor results for intermittent devices at some point in time.  \nicole{'..time or aren't able to optimize their productivity when excess energy may become available over a sensor's lifetime.'  Something like this to address the other functionality that you have with Stash. }
 
 This paper addresses this issue with \system, a back-end energy storage approach that extends energy storage for times of energy abundance and provides a run-time adaptation indicator, without lengthening recovery times and allowing sensors to take advantage of short bursts of harvested energy when energy is scarce.
 Specifically, this paper makes the following contributions:
