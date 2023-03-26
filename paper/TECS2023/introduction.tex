@@ -6,12 +6,12 @@ Batteryless, intermittently-powered sensors promise a lower-cost, more-sustainab
 %The problem. Choosing the right capacitor sizes is difficult, even when using federated energy.
 %Why? the right capacitor size depends on both the application/task and the energy harvesting conditions
 One challenge is tuning a device's energy storage. The unpredictable nature of harvested energy, along with the application requirements and behaviors, often makes it difficult for designers to decide on the size of the storage capacitor (or capacitors) required for each application and harvesting environment. 
-Small changes in energy storage capacity can significantly impact a device or an application's performance~\cite{zhan2021exploring}, and the conventional intuition—that increasing front-end energy storage is always better—is often wrong, especially for devices that experience frequent fluctuations in harvested energy, such as kinetic/solar-powered wearables. Similarly, solar-powered devices located near trees can also experience inconsistent harvested energy, varying frequently from minute to minute.
+Small changes in energy storage capacity can significantly impact a device or an application's performance~\cite{zhan2021exploring}, and the conventional intuition—that increasing energy storage is always better—is often wrong, especially for devices that experience frequent fluctuations in harvested energy, such as kinetic/solar-powered wearables. Similarly, solar-powered devices located near trees can also experience inconsistent harvested energy, varying frequently from minute to minute.
 
 %proposed solutions for power management in batteryless systems:
-A few techniques aim to improve energy storage for intermittent devices based on the premise that energy harvesting fluctuates smoothly over time, such as natural light intensity varying hourly during the day or seasonally throughout the year~\cite{kim2021ray}. 
-Federating energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially charged, but with fixed-sized front-end capacitors, UFoP users still face the same tradeoffs.
-In contrast, Capybara's front-end reconfigurable bank of capacitors~\cite{colin2018reconfigurable} provides devices with the ability to adjust their energy storage to meet the needs of different application tasks during run time.
+A few techniques aim to improve energy storage for intermittent devices by proposing various approaches to size the front-end storage residing between the harvester and system load \arwa{I tried to make what I mean by front-end clear.}. These techniques premise that energy harvesting fluctuates smoothly over time, such as natural light intensity varying hourly during the day or seasonally throughout the year~\cite{kim2021ray}. 
+Federated energy storage~(UFoP~\cite{jhester:ufop:sensys}) decouples processor storage from its peripherals, allowing devices to turn on quickly even when only partially charged, but with fixed-sized capacitors, UFoP users still face the same tradeoffs.
+In contrast, Capybara's reconfigurable bank of capacitors~\cite{colin2018reconfigurable} provides devices with the ability to adjust their energy storage to meet the needs of different application tasks during run time.
 %
 Nevertheless, Capybara is unable to adapt to quickly changing harvesting conditions since it can only make changes when its MCU is active.
 %
@@ -27,14 +27,14 @@ GRANT~\cite{yildiz2020defragmenting} also provides a new mechanism for routing e
 
 
 % This is the main motivation for stash
-All of these methods make energy storage more flexible in order to meet application needs, but none allow the system to adapt to changing harvesting conditions at all times (including during power outages).  \nicole{This might be a great place to use the phrasing of energy left on the table discussion. }
+All of these methods make the front-end energy storage more flexible in order to meet application needs, but none allow the system to adapt to changing harvesting conditions at all times (including during power outages).  \nicole{This might be a great place to use the phrasing of energy left on the table discussion. }
 
 Morphy~\cite{yang2021morphy} on the other hand, aims to maximize the operation time for Internet-of-Thing devices in response to changes in harvesting environments by offering run-time configurable front-end storage using an additional co-processor that monitors the harvesting conditions frequently with a significant power overhead~(\SI{2.38}-~\SI{46.99}{\micro\watt} in the published version) and with the assumption that MCU is always powered on with the use of a supercapacitor.
 
 Current techniques approach dynamic energy harvesting conditions with static solutions, require developers to predict the unpredictable, and present an unnecessary decision between a quick recovery and effectively using available energy.
 These front-end storage-sizing decisions are almost guaranteed to produce poor results for intermittent devices at some point in time.  \nicole{'..time or aren't able to optimize their productivity when excess energy may become available over a sensor's lifetime.'  Something like this to address the other functionality that you have with Stash. }
 
-This paper addresses this issue with \system, a back-end energy storage approach that extends energy storage for times of energy abundance and provides a run-time adaptation indicator, without lengthening recovery times and allowing sensors to take advantage of short bursts of harvested energy when energy is scarce.
+This paper addresses this issue with \system, a back-end energy storage approach placed after the device load \arwa{I tried to make what I mean by back-end clear.} to extend energy storage for times of energy abundance and provides a run-time adaptation indicator, without lengthening recovery times and allowing sensors to take advantage of short bursts of harvested energy when energy is scarce.
 Specifically, this paper makes the following contributions:
 
 \begin{compactenum}
