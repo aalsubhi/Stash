@@ -2,13 +2,13 @@
 \label{sec:evaluation}
 The goal of \system is to allow intermittent devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions.
 %
-In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar and real solar traces, as well as thermal energy traces.
+In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar and real solar traces\jacob{if I'm being nitpicky, the lightbox traces are ``real solar traces''. Is there a more precise way to describe these? Maybe ``...and recorded solar and thermal energy traces from a range of conditions and activities.''?}, as well as thermal energy traces.
 %
 For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces of these traces and emulate the surfaces for each experimental run.
 
 
 
-\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations. UFoP system with a small front-end capacitor~(\textit{Small\_FE}), UFoP system with a large front-end capacitor~(\textit{Large\_FE}), UFoP system with (\textit{Small\_FE}) augmented with \system~(\textit{Small\_FE+ \system}), and UFoP system with a runtime reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}.
+\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations: a UFoP system with a small front-end capacitor~(\textit{Small\_FE}), a UFoP system with a large front-end capacitor~(\textit{Large\_FE}), a UFoP system with a small front-end capacitor augmented with \system~(\textit{Small\_FE+ \system}), and a UFoP system with a runtime reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}.
 %
 However, as we focus on managing harvested power based on its availability and to ensure fair comparisons, we implement a simple runtime capacity configuration approach based on the harvesting condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.
 %
