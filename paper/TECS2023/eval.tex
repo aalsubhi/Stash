@@ -2,16 +2,18 @@
 \label{sec:evaluation}
 The goal of \system is to allow intermittent devices to more effectively use their available energy to do useful work, across a wide range of energy harvesting conditions.
 %
-In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under both synthetic lightbox solar and real solar traces\jacob{if I'm being nitpicky, the lightbox traces are ``real solar traces''. Is there a more precise way to describe these? Maybe ``...and recorded solar and thermal energy traces from a range of conditions and activities.''?}, as well as thermal energy traces.
+In this section, we evaluate how well \system accomplishes this goal for two different applications---temperature sensing and mobile activity monitoring---under recorded solar and thermal energy traces from a range of conditions and activities.
+%\jacob{if I'm being nitpicky, the lightbox traces are ``real solar traces''. Is there a more precise way to describe these? Maybe ``...and recorded solar and thermal energy traces from a range of conditions and activities.''?}
 %
 For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces of these traces and emulate the surfaces for each experimental run.
 
 
-
-\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations: a UFoP system with a small front-end capacitor~(\textit{Small\_FE}), a UFoP system with a large front-end capacitor~(\textit{Large\_FE}), a UFoP system with a small front-end capacitor augmented with \system~(\textit{Small\_FE+ \system}), and a UFoP system with a runtime reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}.
+\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations: a UFoP system with a small front-end capacitor~(\textit{Small\_FE}), a UFoP system with a large front-end capacitor~(\textit{Large\_FE}), a UFoP system with a small front-end capacitor augmented with \system~(\textit{Small\_FE+ \system}), and a UFoP system with a runtime reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}. 
+As the Capybara board features additional circuitry components and multiple sensors, a head-to-head comparison would be unjust. In order to maintain fairness and prioritize energy management based on its availability, we implement a simple runtime capacity configuration approach that takes into account the harvesting condition (inferred from the system's on and off times) rather than the application's tasks, as is the case with Capybara~\cite{colin2018reconfigurable}.
+\arwa {does this make it clear why we don't compare against Capybara?}
 %
 \jacob{it needs to be clear to the reader why you don't just drop in Capybara---it's clear to us, but from the text I don't think all readers will understand}
-However, as we focus on managing harvested energy based on its availability and to ensure fair comparisons, we implement a simple runtime capacity configuration approach based on the harvesting condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.
+% As we focus on managing harvested energy based on its availability and to ensure fair comparisons, we implement a simple runtime capacity configuration approach based on the harvesting condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.
 %
  \textit{Reconfig\_FE} starts with the smallest capacitance, equivalent to~\textit{Small\_FE}, and gradually expands it to the maximum capacity, equivalent to~\system and \textit{Large\_FE}, as long as the power outage does not exceed~\SI{1}{\minute}.
  %
@@ -26,17 +28,16 @@ Similar to Capybara, \textit{Reconfig\_FE} maintains its capacitor configuration
 
 We choose the smallest capacitors for all peripherals in all configurations, including the~\textit{Small\_FE} capacitor, which we calculate using the equation in~\ref{sec:system}. However, for the~\textit{Large\_FE} and~\textit{Reconfig\_FE} configurations, we increase the size of the main capacitor(s) to ensure that the total capacitance is equivalent to that of the~\textit{Small\_FE+\system}.
 
-%\hey{add some explanation about why you did this. Why did you add what you added?
 To eliminate the effects of manufacturing and other board-to-board variations, we use the same Flicker compute core, sensor, and radio peripherals, as well as overvoltage protection for all hardware configurations. We only vary the size of the front-end capacitor with regard to the configuration and the presence of~\system.
 
 In the wearable indoor temperature sensing application, we use~\SI{420}{\nano\farad} and~\SI{100}{\micro\farad} for the sensor and radio, respectively, in all configurations. The only difference between all the settings is the size of the front-end and \system capacitors. Both~\textit{Large\_FE} and~\textit{Reconfig\_FE} configurations have a total capacitance of~\SI{347.5}{\micro\farad}, as a single capacitor or series of~\SI{14.5}{\micro\farad},~\SI{33}{\micro\farad}, and three capacitors of size~\SI{100}{\micro\farad}. In contrast, the~\textit{Small\_FE} configuration has a smaller main capacitor size of only~\SI{14.5}{\micro\farad}.
 \nicole{have you considered making a table of these values and configurations?}
 %
 In the real-time human activity monitoring application, all settings have~\SI{100}{\micro\farad} for the radio peripheral and again vary in the front-end capacitance. \textit{Large\_FE} and~\textit{Reconfig\_FE} have a total of \SI{351}{\micro\farad}, with the latter split into~\SI{18}{\micro\farad},~\SI{33}{\micro\farad}, and three capacitors of size~\SI{100}{\micro\farad}. The \textit{Small\_FE} setting has the smallest capactiance among all~(\SI{18}{\micro\farad}).
-
+%
 In both applications, the \textit{Small\_FE+\system} configuration is identical to the \textit{Small\_FE}  except for an additional \SI{333}{\micro\farad} back-end \system's capacitor.
-
-We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.\jacob{Are these last two sentences intended to each be a paragraph?}
+%
+We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.\jacob{Are these last two sentences intended to each be a paragraph?}\arwa{fixed}
 
 
 \noindpar{Metrics.}
@@ -44,9 +45,8 @@ In order to quantify \system's primary goal, we focus on two metrics: availabili
 One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available} or charged up sufficiently to use.
 Availability is defined by each application depending on its specific needs.
 A radio could be considered \emph{available} when it has enough energy to send a message.
-A sensor could be defined as \emph{available} when it has enough energy to collect a single measurement.
+A sensor is considered \emph{available} when it has enough energy to collect a single measurement.
 The MCU is typically considered available whenever it is powered on and able to perform computations.
-\nicole{I would change "could be" to "is considered" when talking about the availability here.  You are describing what you meant it to be when you were doing your calculations, not just philosophically what "could be considered available", right?}
 
 We monitor the availability of the MCU, sensor, and radio components throughout each experimental run by measuring the MCU's regulated power input and the interrupt signal that each federated peripheral uses to notify the MCU when the peripheral is available.
 %
