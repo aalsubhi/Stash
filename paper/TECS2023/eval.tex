@@ -10,11 +10,12 @@ For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surface
 
 \noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations: a UFoP system with a small front-end capacitor~(\textit{Small\_FE}), a UFoP system with a large front-end capacitor~(\textit{Large\_FE}), a UFoP system with a small front-end capacitor augmented with \system~(\textit{Small\_FE+ \system}), and a UFoP system with a runtime reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}.
 %
-However, as we focus on managing harvested power based on its availability and to ensure fair comparisons, we implement a simple runtime capacity configuration approach based on the harvesting condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.
+\jacob{it needs to be clear to the reader why you don't just drop in Capybara---it's clear to us, but from the text I don't think all readers will understand}
+However, as we focus on managing harvested energy based on its availability and to ensure fair comparisons, we implement a simple runtime capacity configuration approach based on the harvesting condition (inferred from the system's on and off times) rather than the application's tasks like Capybara~\cite{colin2018reconfigurable}.
 %
  \textit{Reconfig\_FE} starts with the smallest capacitance, equivalent to~\textit{Small\_FE}, and gradually expands it to the maximum capacity, equivalent to~\system and \textit{Large\_FE}, as long as the power outage does not exceed~\SI{1}{\minute}.
  %
- This indicates that the harvest condition is sufficient to charge the larger capacitor for a more extended operation period without delaying the system's startup time.
+ This indicates that the current harvested energy is sufficient to charge the larger capacitor for a more extended operation period without delaying the system's startup time.
 %
 If the power outage lasts longer than~\SI{1}{\minute}, \textit{Reconfig\_FE} switches to its smallest capacitance, indicating that the harvesting condition is poor, and the system should have a rapid startup with the smallest capacitor.
 %
@@ -31,11 +32,11 @@ To eliminate the effects of manufacturing and other board-to-board variations, w
 In the wearable indoor temperature sensing application, we use~\SI{420}{\nano\farad} and~\SI{100}{\micro\farad} for the sensor and radio, respectively, in all configurations. The only difference between all the settings is the size of the front-end and \system capacitors. Both~\textit{Large\_FE} and~\textit{Reconfig\_FE} configurations have a total capacitance of~\SI{347.5}{\micro\farad}, as a single capacitor or series of~\SI{14.5}{\micro\farad},~\SI{33}{\micro\farad}, and three capacitors of size~\SI{100}{\micro\farad}. In contrast, the~\textit{Small\_FE} configuration has a smaller main capacitor size of only~\SI{14.5}{\micro\farad}.
 \nicole{have you considered making a table of these values and configurations?}
 %
-In the real-time human activity monitoring application, all settings have~\SI{100}{\micro\farad} for the radio peripheral and again vary in the front-end capacitance. \textit{Large\_FE} and~\textit{Reconfig\_FE} have a total of \SI{351}{\micro\farad},with the latter split into~\SI{18}{\micro\farad},~\SI{33}{\micro\farad}, and three capacitors of size~\SI{100}{\micro\farad}. The \textit{Small\_FE} setting has the smallest capactiance among all~(\SI{18}{\micro\farad}).
+In the real-time human activity monitoring application, all settings have~\SI{100}{\micro\farad} for the radio peripheral and again vary in the front-end capacitance. \textit{Large\_FE} and~\textit{Reconfig\_FE} have a total of \SI{351}{\micro\farad}, with the latter split into~\SI{18}{\micro\farad},~\SI{33}{\micro\farad}, and three capacitors of size~\SI{100}{\micro\farad}. The \textit{Small\_FE} setting has the smallest capactiance among all~(\SI{18}{\micro\farad}).
 
 In both applications, the \textit{Small\_FE+\system} configuration is identical to the \textit{Small\_FE}  except for an additional \SI{333}{\micro\farad} back-end \system's capacitor.
 
-We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.
+We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.\jacob{Are these last two sentences intended to each be a paragraph?}
 
 
 \noindpar{Metrics.}
