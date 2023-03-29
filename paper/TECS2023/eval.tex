@@ -37,16 +37,16 @@ In the real-time human activity monitoring application, all settings have~\SI{10
 %
 In both applications, the \textit{Small\_FE+\system} configuration is identical to the \textit{Small\_FE}  except for an additional \SI{333}{\micro\farad} back-end \system's capacitor.
 %
-We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.\jacob{Are these last two sentences intended to each be a paragraph?}\arwa{fixed}
+We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.
 
 
 \noindpar{Metrics.}
 In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage.
 One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available} or charged up sufficiently to use.
 Availability is defined by each application depending on its specific needs.
-A radio could be considered \emph{available} when it has enough energy to send a message.
-A sensor is considered \emph{available} when it has enough energy to collect a single measurement.
-The MCU is typically considered available whenever it is powered on and able to perform computations.
+We consider our radio to be \emph{available} when it has enough energy to send a message.
+We consider our sensor to be \emph{available} when it has enough energy to collect a single measurement.
+The MCU is available whenever it is powered on and able to perform computations.
 
 We monitor the availability of the MCU, sensor, and radio components throughout each experimental run by measuring the MCU's regulated power input and the interrupt signal that each federated peripheral uses to notify the MCU when the peripheral is available.
 %
@@ -152,15 +152,15 @@ Under these conditions, a quick startup is key to a device's success.
 Small\_FE charges most quickly, followed by Small\_FE+\system.
 Due to their small capacitors, both are able to start up, get a sensor reading and send it to the base station, before the available energy expires.
 
-Reconfig\_FE setup experiences a delay of~\SI{30}{\second} compared to Small\_FE with or without~\system due to its hardware and software configuration overhead. It starts with the smallest capacitance available but quickly loses power when the capacitance is increased gradually. Eventually, it stabilizes and reaches the maximum capacitance after~\SI{22}{\second} of the first attempt at turning on.
-As a result, the temperature sensor is affected by the slow charge of the main configured capacitor and became available~\SI{2}{\minute} after Small\_FE+\system.
+The Reconfig\_FE setup experiences a delay of~\SI{30}{\second} compared to Small\_FE with or without~\system due to its hardware and software configuration overhead. It starts with the smallest capacitance available but quickly loses power when the capacitance is increased gradually. Eventually, it stabilizes and reaches the maximum capacitance after~\SI{22}{\second} of the first attempt at turning on.
+As a result, the temperature sensor is affected by the slow charge of the main configured capacitor and becomes available~\SI{2}{\minute} after Small\_FE+\system.
 
 In contrast, the Large\_FE configuration struggles.
 Its large main capacitor charges more slowly and leaks more energy.
 This impacts the other peripherals charging states.
 As shown in Figures~\ref{fig:LargeCapWorst_availability}, its MCU does eventually charge up, albeit nearly~\SI{80}{\second} after the others.
 The temperature sensor follows the same pattern, where it is ready to use in Small\_FE without/with \system and Reconfig\_FE after \SI{14}{\second}, \SI{16}{\second} and \SI{2}{\minute} respectively, but takes \SI{8}{\minute} in Large\_FE.
-Throughout the entire 15-minute experiment, both Reconfig\_FE and Large\_FE configurations' radio never becomes available, while Small\_FE without/with \system are able to start sending packets after roughly~\SI{2}{\minute}.
+Throughout the entire 15-minute experiment, both Reconfig\_FE and Large\_FE configurations' radios never become available, while Small\_FE with or without \system is able to start sending packets after roughly~\SI{2}{\minute}.
 
 
 \begin{figure}[t]
@@ -184,15 +184,15 @@ Throughout the entire 15-minute experiment, both Reconfig\_FE and Large\_FE conf
 \end{figure}
 
 Whether we consider availability or sensor coverage, Small\_FE has a slight edge over the one with \system.
-The difference is small, amounting to 2~additional packet transmission and a 5\% increase in sensor coverage.
+The difference is small, amounting to 2~additional packet transmissions and a 5\% increase in sensor coverage.
 %
-This difference is consistent across runs and is likely due to the overhead of \system's additional components and circuitry which incur a small amount of additional current draw.
+This difference is consistent across runs and is due to the overhead of \system's additional components and circuitry which incur a small amount of additional current draw.
 
 The \textbf{\textit{sporadic high energy trace}} results, shown in figures~\ref{fig:sporadic_high_availability} and~\ref{fig:SmallCapWorst_sensing_Coverage} demonstrate the other side of the capacitor size tradeoff.
 In contrast to the previous trace, now energy is abundant, and the keys to success are storing and using that energy effectively.
 %
 With more light and more energy, all four configurations charge quickly.
-Small\_FE without and with \system still starts first, with their MCUs turning on roughly \SI{5} and \SI{8}{\second} before Reconfig\_FE and Large\_FE respectively.
+The Small\_FE configurations, with and without \system, still start first, with their MCUs turning on roughly \SI{5} and \SI{8}{\second} before Reconfig\_FE and Large\_FE respectively.
 %
 Both the sensor and radio follow the same pattern.
 %
@@ -257,11 +257,15 @@ And, in conditions where energy harvesting patterns change, Small\_FE+\system gi
 \end{figure}
 
 
-\subsection{Real Time Activity Monitoring Experiments}
-In case you're wondering if the large and small capacitors tradeoff occurs in real harvesting scenarios {remove this or say it in another way, it sounds patronizing}, we also evaluate Small\_FE+\system head-to-head against Small\_FE, Large\_FE, and Reconfig\_FE in a wearable activity monitoring application using two real recorded energy traces. Additionally, we evaluate \system real-time energy burst to do an extra task without compromising the application's main tasks. \arwa{Jacob, I'm not sure if we want to include the last sentence}
+\subsection{Real-Time Activity Monitoring Experiments}
+\jacob{what is ``real-time'' about this activity monitoring experiment? Why are we including those words here?}
+In order to evaluate the large and small capacitor tradeoff under more organic harvesting conditions, we also evaluate Small\_FE+\system against Small\_FE, Large\_FE, and Reconfig\_FE in a wearable activity monitoring application using two mobile solar energy traces, recorded while performing common indoor activities. 
+%
+We also evaluate how \system's notifications allow devices to perform optional tasks during periods of surplus energy, without compromising the application's essential tasks. 
 
-\noindpar{Application:} For these experiments, we developed a continuous real-time human activity monitoring application that uses an ADXL362~\cite{ADXL362_datasheet} accelerometer to quantify the wearer's current level of activity.
-This provides sensing, processing, and communication behaviors comparable to step counters, calorie counters, and other commercially-available activity monitors.
+
+\noindpar{Application:} For these experiments, we developed a continuous real-time \jacob{again, what is ``real-time'' about this? You keep using these words. I'm not sure they mean what you think they mean.} human activity monitoring application that uses an ADXL362~\cite{ADXL362_datasheet} accelerometer to quantify the wearer's current level of activity.
+This application features sensing, processing, and communication behaviors comparable to step counters, calorie counters, and other commercially-available activity monitors.
 Since the ADXL362 consumes around \SI{1.3}{\micro\ampere} at the sampling rate we use and is the most energy efficient when powered continuously, using its FIFO, and waking up the MCU when its buffer is full, we power it directly from Flicker's GPIO pin rather than using federated energy.
 This means that it is available whenever the MCU is available.
 %
@@ -272,33 +276,40 @@ The estimated activity level value is stored in FRAM with its timestamp, along w
 A maximum of 7 readings are saved in FRAM, where new values replace the oldest value in the queue when it is full.
 These values are sent to a base station when the radio's capacitor is sufficiently charged and there is at least one new value in the queue.
 
-To showcase the benefit of \system's real-time burst notifications in performing an extra task without affecting the primary ones, we sample an extra sensor (Adafruit Analog UV Light Sensor (Guva-S12Sd)~\cite{guvaS12SD}) to measure and report UV exposure during solar energy burst.  This feature could potentially be used for real-time task adaptation in dynamic harvesting conditions where the current heuristic-based approach~\cite{bakar2021rehash} fails. However, this is not the main focus of our paper, and we will leave it for future work \simeon{rephrase this}.
+In order to evaluate \system's surplus energy notifications we sample an additional sensor (Adafruit Analog UV Light Sensor (Guva-S12Sd)~\cite{guvaS12SD}) that measures UV exposure---either to monitor indoor vs outdoor activities or the wearer's overall exposure to UV radiation.
+This feature could be used for task adaptation in dynamic harvesting conditions where heuristic-based adaptation techniques~\cite{bakar2021rehash} struggle\jacob{this seems out of nowhere. Can we give them a little intuition about what's going on here?}. However, this is not the main focus of our paper, and we will leave it for future work \simeon{rephrase this}\jacob{it feels like this belongs earlier in the paper when you talk about this feature and why it exists}.
 
 \noindpar{Energy traces:} We recorded two different 20-minute \iv surfaces (solar and thermal) using a body-worn Ekho.
-First, we attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking as shown in figure~\ref{fig:Indoor_solar_record_setup}.
+We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking as shown in figure~\ref{fig:Indoor_solar_record_setup}.
 The surface was recorded indoors under mixed light conditions that included both artificial light and natural light.
 Light levels ranged from 0~lux, when her sleeve partially or completely covered the panel or her hand was positioned under a desk, to 2000~lux, when working near a window.
 
-Second, we use the Prometheus PRMT21-18305 Watch~\cite{matrix} as shown in figure~\ref{fig:thermal_traces_recording_setup} to record thermal energy as a user carries out various activities.
-This harvester generates bursts of energy when uncovered and the user is positioned in close proximity to a fan or is engaging in indoor jogging, owing to the substantial temperature differential between the user's body and their surroundings. Conversely, if the wearer crosses her arms or covers the watch with her sweatshirt sleeves, the collected energy becomes zero since there is no temperature differential between the wearer's body and the surrounding environment.
-
-\noindpar{Results:}
-
- \textbf{\textit{Solar energy trace}}: figures~\ref{fig:Indoor_solar_availability} and~\ref{fig:Indoor_solar_sensing_Coverage}, show an outcome similar to the hybrid energy trace.
-
-Both Small\_FE without/with \system are able to gather, process, and deliver some real-time data, while Large\_FE is unable to charge sufficiently to send a packet for over 1 minute.
+We also use the Prometheus PRMT21-18305 Watch~\cite{matrix} as shown in figure~\ref{fig:thermal_traces_recording_setup} to record a thermal energy harvesting trace as a user carries out various activities.
 %
-Comparatively, Reconfig\_FE starts up as early as Small\_FE without/with \system using its smallest capacitor but loses power during the process of charging the expanded capacitance and is unable to transfer data for over a minute similar to Large\_FE.
+This harvester's energy output, which depends on the heat differential between the wearer's body and her environment, varies widely, mostly due to changes in airflow.
 %
- Although Large\_FE and Reconfig\_FE are able to transmit sensor data in the first 10 minutes of emulation, the opportunities are less than half of those for Small\_FE without/with~\system.
+When the device is partially or completely covered (when the wearer crosses her arms or the watch is covered by clothing) the harvested energy can drop to zero (no measurable energy harvesting) or near zero.
+%
+During periods of higher airflow, when the wearer moves quickly or passes near a fan or HVAC vent, the harvester produces much higher levels of energy. 
+
+
+\noindpar{Results:} \jacob{this macro is typically used for non-indented paragraphs where you want the first word(s) (included in the first text line) to act as a form or heading. It doesn't work as well for headings --- which seems to be what you're doing here. Not 100\% sure.}
+
+\noindpar{Solar energy trace}: figures~\ref{fig:Indoor_solar_availability} and~\ref{fig:Indoor_solar_sensing_Coverage}, show an outcome similar to the hybrid energy trace. \jacob{make this less terse, and I wouldn't connect it to the previous results. You ran this experiment for a reason (presumably it teaches something that the others didn't). So, tell us what it tells us.}
+
+Both Small\_FE with/without \system are able to gather, process, and deliver some real-time data, while Large\_FE is unable to charge sufficiently to send a packet for over 1 minute.\jacob{I feel like you might want to mention the periods when no devices was able to do much. After this sentence, I was looking at the figure trying to figure out what the 1-minute was that you were talking about. And, then I'm noticint several coverage gaps that affect all the configurations.}
+%
+Comparatively, Reconfig\_FE starts up as early as Small\_FE without/with \jacob{I think putting with first is more natural---seems to fit with common English usage ``with or without''---I don't hear people saying ``without or with''} \system using its smallest capacitor but loses power during the process of charging the expanded capacitance and is unable to transfer data for over a minute similar to Large\_FE.
+%
+Although Large\_FE and Reconfig\_FE are able to transmit sensor data in the first 10~minutes of emulation, the opportunities are less than half of those for Small\_FE without/with~\system.
 
 
 Later when the user moves closer to a window and energy becomes more abundant, Large\_FE, Reconfig\_FE, and Small\_FE+\system configurations outperform Small\_FE.
 %During the energy abundance, Small\_FE+\system seems to have a lower radio availability than the other two settings, but it continuously transmits real-time data more frequently than Small\_FE and closes to Large\_FE.
 
-Across the whole~\SI{20}{\minute} trace, Small\_FE+\system achieves 8\% better sensor coverage than both (Small\_FE  and Large\_FE), and 7\% more coverage than Reconfig\_FE, while reporting~50 readings of the UV light sensor (an additional sensor activated only during energy bursts through \system real-time burst notifications) without interrupting the main tasks of the application.
+Across the whole~\SI{20}{\minute} trace, Small\_FE+\system achieves 8\% better sensor coverage than both (Small\_FE  and Large\_FE), and 7\% more coverage than Reconfig\_FE, while reporting~50 readings of the UV light sensor (an additional sensor activated only during energy bursts\jacob{I think we do not want to call these ``energy bursts''. it's just a very imprecise term that could mean many things. Something like ``periods of energy surplus'' or ``excess'' would be more precise.} through \system real-time burst notifications) without interrupting the main tasks of the application.
 
- \textbf{\textit{Thermal energy trace}}:
+ \noindpar{Thermal energy trace}:
  the results of this experiment are shown in figures~\ref{fig:Indoor_thermal_availability} and~\ref{fig:Indoor_thermal_sensing_Coverage} \simeon{Maybe this shouldn't stand alone. I would say something like, As shown in Fig 9a and 9b etc}. During the first 12 minutes of emulation, all configurations run, sample, and send data while the user sits near a fan and crosses her arms occasionally. However, Large\_FE starts~\SI{10}{\second} after the others.
 
 Interestingly, during the last~\SI{7}{\minute}  of emulation, when the user jogs, the thermal harvester generates abundant energy, but when she rests and covers the watch with her sweatshirt sleeve \simeon{it feels like something is missing or maybe this needs to be revamped}, the energy drops to zero due to the absence of a thermal difference between her body and the watch external surface. Similarly to the Small\_FE, the Rconfig\_FE cannot sustain periods of energy drought due to the configuration switches leakage that depletes their dedicated capacitors quickly before charging up the system's maximum available capacitance during the energy burst. \arwa{not sure if this explanation makes sense.  In solar traces experiments, the energy was a lot during burst where the maximum capacitance is fully charged and helps to power the switches and comparators in Reconfig\_FE board during energy drought. And even during the drought periods, the solar panel was producing some, unlike thermal which is completely outputting zero.}
