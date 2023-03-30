@@ -313,8 +313,14 @@ Across the whole~\SI{20}{\minute} trace, Small\_FE+\system achieves 8\% better s
 
 
  \noindpar{Thermal energy trace}: 
- the results of this experiment are shown in figures~\ref{fig:Indoor_thermal_availability} and~\ref{fig:Indoor_thermal_sensing_Coverage} \simeon{Maybe this shouldn't stand alone. I would say something like, As shown in Fig 9a and 9b etc}. During the first 12 minutes of emulation, all configurations run, sample, and send data while the user sits near a fan and crosses her arms occasionally. However, Large\_FE starts~\SI{10}{\second} after the others.
+ the results of this experiment are shown in figures~\ref{fig:Indoor_thermal_availability} and~\ref{fig:Indoor_thermal_sensing_Coverage} \simeon{Maybe this shouldn't stand alone. I would say something like, As shown in Fig 9a and 9b etc}. During the first 12 minutes of emulation, all configurations run, sample, and send data while the user sits and crosses her arms occasionally. However, Large\_FE starts~\SI{10}{\second} after the others.
 
-Interestingly, during the last~\SI{7}{\minute}  of emulation, when the user jogs, the thermal harvester generates abundant energy, but when she rests and covers the watch with her sweatshirt sleeve \simeon{it feels like something is missing or maybe this needs to be revamped}, the energy drops to zero due to the absence of a thermal difference between her body and the watch external surface. Similarly to the Small\_FE, the Rconfig\_FE cannot sustain periods of energy drought due to the configuration switches leakage that depletes their dedicated capacitors quickly before charging up the system's maximum available capacitance during the energy burst. \arwa{not sure if this explanation makes sense.  In solar traces experiments, the energy was a lot during burst where the maximum capacitance is fully charged and helps to power the switches and comparators in Reconfig\_FE board during energy drought. And even during the drought periods, the solar panel was producing some, unlike thermal which is completely outputting zero.}
+Interestingly, during the last~\SI{7}{\minute}  of emulation, when the user moves quickly or passes near a fan or HVAC vent, energy becomes abundant, punctuated by drought periods when her sweatshirt sleeves cover the watch.
+%
+In this case, Rconfig\_FE behaves similarly to Small\_FE that is unable to sustain periods of energy drought, because the thermal harvester produces less energy than solar, along with the leakage of the configuration switches which prevent the system from rapidly charging up its maximum capacity before the energy surplus expires.
+% 
+Unlike solar energy traces where Rconfig\_FE survives energy scarcity following surpluses like Large\_FE and Small\_FE+\system because the excess energy is sufficient to compensate for the switches' leakage and able to charge the maximum capacitor before the surplus period expires.
+\arwa{not sure if this explanation makes sense. }
+
  %
 Once again, in this unpredictable and variable mobile energy harvesting scenario, Small\_FE+\system is outperform all configurations and provides up to 5\% more sensor coverage.
