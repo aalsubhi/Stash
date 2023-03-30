@@ -6,7 +6,7 @@
 
 \begin{figure}[h]
 \begin{minipage}[c]{0.4\linewidth}
-\centering  
+\centering
 \includegraphics[width=\textwidth]{figs/Stash.pdf}
 \caption{Federated energy~(UFoP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in sensor devices.  \system approach expands the UFoP by adding a large capacitor (\system~Cap) to store excess energy for scarce time use besides overvoltage protection with a very low power overhead as highlighted in the figure.}
 \label{fig:Stash_design}
@@ -32,26 +32,25 @@
 
 
 
-To overcome the rigidity in the current state of the art for managing harvested energy efficiently for batteryless sensors operating under dynamic harvesting conditions, we propose a more flexible approach, called~\system. 
-%
+To overcome the rigidity in the current state of the art for managing harvested energy efficiently for batteryless sensors operating under dynamic harvesting conditions, we propose a more flexible approach, called~\system.
 It is a simple change to how we store energy that has significant benefits.
-%
-Instead of increasing the device's front-end capacitance (or the per-peripheral capacitors in UFoP), \system{} uses an additional back-end capacitor to store excess energy once the device is fully charged---energy that can be used later when energy becomes scarce---without delaying device startup. 
+\simeon{\system is a flexible approach to managing harvested energy for batteryless sensors operating under dynamic harvesting conditions. It addresses the rigidity of current state-of-the-art techniques and offers significant benefits. Specifically, \system introduces a simple yet effective modification to the energy storage process.}
+Instead of increasing the device's front-end capacitance (or the per-peripheral capacitors in UFoP), \system{} uses an additional back-end capacitor to store excess energy once the device is fully charged---energy that can be used later when energy becomes scarce---without delaying device startup.
+\simeon{It introduces a novel approach for managing excess energy in batteryless sensors operating under dynamic harvesting conditions. Unlike the conventional method of increasing the device's front-end capacitance or adding per-peripheral capacitors in UFoP, \system utilizes an additional back-end capacitor to store surplus energy without causing delays in device startup. This unique mechanism ensures that any excess energy is retained and can be used during periods of low or scarce energy supply, thereby improving overall energy efficiency and availability of the system.}
+
 %\system{} also notifies the microcontroller when the excess storage is full and more energy is available, allowing the MCU to perform optional tasks during times of abundant energy.\arwa{not sure if we need the last sentence here, because later we talk about this again}
 
 \system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys} with a negligible overhead (around \SI{352}{\nano\ampere} current draw)\jacob{why is the overhead so high? The comparators each only draw 10s of nA, right?}\arwa{Yeah, but we have 3 of them plus a set of two resistors for each and the IC AND gate}, where each device's processor and peripherals have individual storage capacitors--preventing the system energy storage from being exhausted by energy-hungry tasks or components-- and a charge controller that routes energy to those capacitors.
 %
-MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.  
+MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.
 
-
+As shown in figure~\ref{fig:Stash_flow_chart}\simeon{The arrangement of Fig 2,3, and 4 feels somehow. Can you find a way to better arrange them?}, once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor to prolong device operation during periods of energy scarcity. \system also, provides a real-time burst notification to the MCU  when the excess storage is full and more energy is available.
 %
-As shown in figure~\ref{fig:Stash_flow_chart}, once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor to prolong device operation during periods of energy scarcity. \system also, provides a real-time burst notification to the MCU  when the excess storage is full and more energy is available. 
-%
-The batteryless device can leverage this capability to perform supplementary useful tasks, such as on-device machine learning, sampling of an additional sensor, or performing computationally intensive tasks, without compromising the main ones. This feature also could be used for task adaptation in dynamic harvesting conditions where heuristic-based adaptation techniques~\cite{bakar2021rehash} struggle. However, this is not the main focus of our paper, and we will leave it for future work.
+The batteryless device can leverage this capability to perform supplementary useful tasks, such as on-device machine learning, sampling of an additional sensor, or performing computationally intensive tasks, without compromising the main ones\simeon{you mean major tasks?}. This feature also could be used for task adaptation in dynamic harvesting conditions where heuristic-based adaptation techniques~\cite{bakar2021rehash} struggle. However, this is not the main focus of our paper\simeon{main focus of this work}, and we will leave it for future work\simeon{maybe remove this last part}.
 
 In this paper, we use \system to enhance devices using federated energy storage, but the approach is not limited to federated designs.
 %
-A device with centralized energy shared between its MCU and peripherals could also use \system to store excess energy. 
+A device with centralized energy \simeon{storage} shared between its MCU and peripherals could also use \system to store excess energy.
 But, centralized designs nearly always result in larger main capacitors with longer startup times, which reduces the benefit of using \system.
 
 %
@@ -62,25 +61,25 @@ The UFoP architecture has four core components: an \emph{energy harvester} that 
 
 \system adds an additional capacitor, which is the device's largest capacitor with the lowest charge priority---ensuring that it will only charge once all other peripherals are fully charged.
   %
-This capacitor is connected back to the system input power through a Schottky diode that automatically releases the stored energy when the main capacitor's voltage drops below the voltage on the \system capacitor, even when the \system capacitor is not fully charged, allowing continuous operation as long as the routed voltage is above the system's turn-off threshold. 
-This energy routing requires minimal latency and no added software complexity. 
+This capacitor is connected back to the system input power through a Schottky diode that automatically releases the stored energy when the main capacitor's voltage drops below the voltage on the \system capacitor, even when the \system capacitor is not fully charged, allowing continuous operation as long as the routed voltage is above the system's turn-off threshold.
+This energy routing requires minimal latency and no added software complexity.
 
-The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving the highest priority. 
+The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving the highest priority.
 
-%Additionally, \system provides a real-time burst notification to the MCU that can be used to do additional useful tasks like real-time adaptation (\eg increase the sampling rate), on-the-device machine learning, sample an extra sensor, or do a heavy computation task.  
+%Additionally, \system provides a real-time burst notification to the MCU that can be used to do additional useful tasks like real-time adaptation (\eg increase the sampling rate), on-the-device machine learning, sample an extra sensor, or do a heavy computation task.
 
 \system also provides overvoltage protection with a threshold higher than \system's charging.
 This overvoltage protection uses a bleeder resistor which activates after ensuring all the system peripherals are fully charged including \system, thus adding a negligible overhead to the system (around \SI{55}{\nano\ampere}).
 %
-The commonly used overvoltage protection method--a Zener diode connected in parallel with the energy harvester, draws \SI{1}--\SI{2}{\micro\ampere} which may not be affordable by some batteryless systems.
+The commonly used overvoltage protection method--a Zener diode connected in parallel with the energy harvester, draws \SI{1}--\SI{2}{\micro\ampere} \simeon{you can draws up to \SI{2}{\micro\ampere}} which may not be affordable by some batteryless systems.
 %
 
-  
+
 \subsection{Choosing capacitor sizes}
 \arwa{ this subsection to address a SenSys reviewer's concern about missing details design parameters (an analysis of the impact of key parameters on the overall effectiveness of the approach, such as the size of the Stash capacitor, the characteristics of the Schottky diode, and the size(s) of the main (and other) capacitor(s))}
- 
+
 In order to maximize the benefits of using \system---quick startup and longer operating times when surplus energy is available---we choose the smallest storage capacitors that guarantee our application's tasks will complete at least once.
-% 
+%
 Developers can determine the best capacitor sizes empirically or by using equation~\ref{system_capacitor_final}, where $E_{\mathit{task}}$ is the energy required for the task, $V_{\mathit{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathit{off}}$ is the voltage when it turns off.
 %
 Where the required energy to complete a task can be calculated based on the consumed current that can be found in datasheets, the operating voltage, and the time required to complete the task.
@@ -89,7 +88,7 @@ Additionally, energy stored in any bypass capacitor used by the microcontroller 
 %
 
 To prevent incomplete tasks resulting from underestimation, the tolerance of the capacitor should be considered when selecting the minimum estimated capacitor, as well as a few extra units added to compensate for leakage, especially when the device is expected to operate at high temperatures, as leakage increases with rising temperatures.
- 
+
   \begin{equation} \label{system_capacitor_final}
 C \ge  \frac{2*E_{\mathit{task}}}{V_{\mathit{on}}^2 - V_{\mathit{off}}^2}
 \end{equation}
@@ -97,11 +96,8 @@ C \ge  \frac{2*E_{\mathit{task}}}{V_{\mathit{on}}^2 - V_{\mathit{off}}^2}
 
 The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. \arwa{i hope this address SenSys reviewer's concern about "how to determine the capacity of Stash? Blindly selecting a large-cap may not be optimal: the optimal capacity of Stash may be based on i) the power budget of the node, ii) the energy harvesting conditions, and iii)  the maximum expected interruption in available energy supply.}
  %
- The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{off}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. 
- 
+ The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{off}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage.
+
   \begin{equation} \label{Stash_capacitor}
     C_{\mathit{\system}}  \ge  \frac{2E_{\mathit{tasks}}}{(V_{\mathit{\system}}-V_{d})^2  - V_{\mathit{off}}^2}
 \end{equation}
-  
-    
-  
