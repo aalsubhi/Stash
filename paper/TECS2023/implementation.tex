@@ -1,6 +1,6 @@
 \section{Implementation}
 \label{sec:implementation}
-In order to evaluate the efficacy of our approach, we implement \system as an extension and peripheral to the Flicker hardware platform~\cite{hester2017flicker}.
+In order to evaluate the efficacy of our approach, we implement \system as an extension and peripheral to Flicker hardware platform~\cite{hester2017flicker}.
 Flicker provides an ideal starting point for evaluating \system since it is designed for energy harvesting and batteryless operation, with built-in support for federated energy storage.
 %
 By leveraging Flicker's modular peripheral interface, we are able to incorporate two distinct sensor peripherals to support two applications without requiring modifications to the primary computation board or common peripherals, such as radio and \system.
@@ -28,5 +28,5 @@ In a production device, they would be replaced by smaller, cheaper, fixed resist
 
 The charging controller unit in Flicker prioritizes the charge in cascading order, an MIC841 chip charges the main capacitor first at \SI{2.7}{\volt}.
 Subsequently, the sensor capacitor charges at \SI{2.8}{\volt}, generating an interrupt to the MCU when the capacitor voltage reaches \SI{3.2}{\volt}. 
-The CC1101 radio capacitor follows, charging at \SI{3.2}{\volt} and firing an interrupt at \SI{3.8}{\volt}. Finally, the \system capacitor charges at \SI{3.9}{\volt}, generating an interrupt when the voltage reaches \SI{4.5}{\volt}, and harvested energy produces \SI{4.7}{\volt}. At 5 V, the overvoltage protection is activated, ensuring the system's safety. \arwa{I feel this paragraph has unnecessary information. Can I just delete it? }
+The CC1101 radio capacitor follows, charging at \SI{3.2}{\volt} and firing an interrupt at \SI{3.8}{\volt}. Finally, the \system capacitor charges at \SI{3.9}{\volt}, generating an interrupt when the voltage reaches \SI{4.5}{\volt} and harvested energy produces \SI{4.7}{\volt}. At 5 V, the overvoltage protection is activated, ensuring the system's safety. \arwa{I feel this paragraph has unnecessary information. Can I just delete it? }
 
