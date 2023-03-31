@@ -7,7 +7,7 @@ In this section, we evaluate how well \system accomplishes this goal for two dif
 For repeatability, we use Ekho~\cite{ekho-sensys} to both record the \iv surfaces of these traces and emulate the surfaces for each experimental run.
 
 
-\noindpar{Hardware Configurations.} Throughout our evaluation, we compare four different hardware configurations: a UFoP system with a small front-end capacitor~(\textit{Small\_FE}), a UFoP system with a large front-end capacitor~(\textit{Large\_FE}), a UFoP system with a small front-end capacitor augmented with \system~(\textit{Small\_FE+ \system}), and a UFoP system with a runtime reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}. 
+\noindpar{Hardware Configurations:} Throughout our evaluation, we compare four different hardware configurations: a UFoP system with a small front-end capacitor~(\textit{Small\_FE}), a UFoP system with a large front-end capacitor~(\textit{Large\_FE}), a UFoP system with a small front-end capacitor augmented with \system~(\textit{Small\_FE+ \system}), and a UFoP system with a runtime reconfigurable front-end capacitor array~(\textit{Reconfig\_FE}) similar to Capybara~\cite{colin2018reconfigurable}. 
 We do not compare to Capybara's original board, as it features additional circuitry, additional components, a higher capacitance, and multiple sensors that increase the overhead and prevent it from functioning under the conditions in which we are testing our hardware. In order to maintain fairness and prioritize energy management based on its availability, we implement a simple runtime capacity configuration approach that takes into account the harvesting condition (inferred from the system's on and off times) rather than the application's tasks, as is the case with Capybara~\cite{colin2018reconfigurable}.
 \arwa {does this make it clear why we don't compare against Capybara?}
 %
@@ -39,7 +39,7 @@ In both applications, the \textit{Small\_FE+\system} configuration is identical 
 We completely discharge all capacitors before each experiment to remove any residual energy from prior experiments.
 
 
-\noindpar{Metrics.}
+\noindpar{Metrics:}
 In order to quantify \system's primary goal, we focus on two metrics: availability and sensor coverage.
 One useful consequence of using federated energy storage is that we are able to record when each system component (MCU, sensors, and radio) is \emph{available} or charged up sufficiently to use.
 Availability is defined by each application depending on its specific needs.
@@ -103,7 +103,7 @@ In order to understand how energy harvesting conditions impact \system's perform
 %
 The purpose is both to provide intuition about how different harvesting characteristics impact device performance and to evaluate how well Small\_FE+\system can adapt to those different scenarios.
 
-\noindpar{Energy traces.} For these experiments, we generate three different energy harvesting patterns using a programmable lightbox.
+\noindpar{Energy traces:} For these experiments, we generate three different energy harvesting patterns using a programmable lightbox.
 The box consists of a car headlight controlled by Arduino Duemilanove~\cite{Arduino_Duemilanove} and a small solar panel~\cite{solarcell} placed \SI{10}{\centi\meter} from the light.
 A laptop, connected over USB to the Arduino, sends commands to adjust the light intensity over time, and the panel is connected to an Ekho~\cite{ekho-sensys}, which records current-voltage (\iv) pairs as light levels change.
 We use Ekho software tools to generate \iv surfaces from the collected pairs, which can then be emulated or played back, repeatedly, to test devices.
@@ -276,7 +276,7 @@ The estimated activity level value is stored in FRAM with its timestamp, along w
 A maximum of 7 readings are saved in FRAM, where new values replace the oldest value in the queue when it is full.
 These values are sent to a base station when the radio's capacitor is sufficiently charged and there is at least one new value in the queue.
 
-\noindpar{Additional tasks:} in order to evaluate \system's surplus energy notifications we sample an additional sensor (Adafruit Analog UV Light Sensor (Guva-S12Sd)~\cite{guvaS12SD}) that measures UV exposure---either to monitor indoor vs outdoor activities or the wearer's overall exposure to UV radiation when solar energy traces are used. This sensor is sampled once every time the MCU interrupts by \system when its capacitor is fully charged and more harvested energy is coming. \arwa{ I hope this addressed Jacob's comment about when this sensor is sampled and how often?}
+\noindpar{Additional tasks:} In order to evaluate \system's surplus energy notifications we sample an additional sensor (Adafruit Analog UV Light Sensor (Guva-S12Sd)~\cite{guvaS12SD}) that measures UV exposure---either to monitor indoor vs outdoor activities or the wearer's overall exposure to UV radiation when solar energy traces are used. This sensor is sampled once every time the MCU interrupts by \system when its capacitor is fully charged and more harvested energy is coming. \arwa{ I hope this addressed Jacob's comment about when this sensor is sampled and how often?}
 
 \noindpar{Energy traces:} We recorded two different 20-minute \iv surfaces (solar and thermal) using a body-worn Ekho.
 We attached a small solar panel to a user's wrist and recorded the harvested energy during common indoor activities, including typing, sitting, and walking as shown in figure~\ref{fig:Indoor_solar_record_setup}.
@@ -294,7 +294,7 @@ During periods of higher airflow, when the wearer moves quickly or passes near a
 
 \subsection*{\textbf{Results:}}% \jacob{this macro is typically used for non-indented paragraphs where you want the first word(s) (included in the first text line) to act as a form or heading. It doesn't work as well for headings --- which seems to be what you're doing here. Not 100\% sure.}
 
-\noindpar{Solar energy trace}: figures~\ref{fig:Indoor_solar_availability} and~\ref{fig:Indoor_solar_sensing_Coverage}, show the outcome of this experiment, highlighting the superiority of Small\_FE+\system over other configurations in mobile harvesting conditions.  Similar to most batteryless devices, all configurations operate intermittently, experiencing power interruptions when the harvested energy falls below the system's turning-on threshold, which cannot be avoided.
+\noindpar{Solar energy trace:} Figures~\ref{fig:Indoor_solar_availability} and~\ref{fig:Indoor_solar_sensing_Coverage}, show the outcome of this experiment, highlighting the superiority of Small\_FE+\system over other configurations in mobile harvesting conditions.  Similar to most batteryless devices, all configurations operate intermittently, experiencing power interruptions when the harvested energy falls below the system's turning-on threshold, which cannot be avoided.
 
 However, early in the trace emulation when energy levels are low due to user activity such as typing and setting, \jacob{make this less terse, and I wouldn't connect it to the previous results. You ran this experiment for a reason (presumably it teaches something that the others didn't). So, tell us what it tells us.}
 
@@ -312,8 +312,8 @@ Across the whole~\SI{20}{\minute} trace, Small\_FE+\system achieves 8\% better s
 %\jacob{I think we do not want to call these ``energy bursts''. it's just a very imprecise term that could mean many things. Something like ``periods of energy surplus'' or ``excess'' would be more precise.} 
 
 
- \noindpar{Thermal energy trace}: 
- the results of this experiment are shown in figures~\ref{fig:Indoor_thermal_availability} and~\ref{fig:Indoor_thermal_sensing_Coverage} \simeon{Maybe this shouldn't stand alone. I would say something like, As shown in Fig 9a and 9b etc}. During the first 12 minutes of emulation, all configurations run, sample, and send data while the user sits and crosses her arms occasionally. However, Large\_FE starts~\SI{10}{\second} after the others.
+ \noindpar{Thermal energy trace:} 
+ The results of this experiment are shown in figures~\ref{fig:Indoor_thermal_availability} and~\ref{fig:Indoor_thermal_sensing_Coverage} \simeon{Maybe this shouldn't stand alone. I would say something like, As shown in Fig 9a and 9b etc}. During the first 12 minutes of emulation, all configurations run, sample, and send data while the user sits and crosses her arms occasionally. However, Large\_FE starts~\SI{10}{\second} after the others.
 
 Interestingly, during the last~\SI{7}{\minute}  of emulation, when the user moves quickly or passes near a fan or HVAC vent, energy becomes abundant, punctuated by drought periods when her sweatshirt sleeves cover the watch.
 %
