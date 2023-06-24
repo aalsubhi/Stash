@@ -1,9 +1,6 @@
 \section{\system}
 \label{sec:system}
 
-
-
-
 \begin{figure}[h]
 \begin{minipage}[c]{0.4\linewidth}
 \centering
@@ -32,16 +29,12 @@
 
 
 
-To overcome the rigidity in the current state of the art for managing harvested energy efficiently for batteryless sensors operating under dynamic harvesting conditions, we propose a more flexible approach, called~\system.
+To overcome the rigidity in the current state of the art for managing harvested energy efficiently for batteryless sensors operating under dynamic harvesting conditions, we propose a more flexible approach called~\system.
 It is a simple change to how we store energy that has significant benefits.
 
 Instead of increasing the device's front-end capacitance (or the per-peripheral capacitors in UFoP), \system{} uses an additional back-end capacitor to store excess energy once the device is fully charged---energy that can be used later when energy becomes scarce---without delaying device startup.
-%\simeon{It introduces a novel approach for managing excess energy in batteryless sensors operating under dynamic harvesting conditions. Unlike the conventional method of increasing the device's front-end capacitance or adding per-peripheral capacitors in UFoP, \system utilizes an additional back-end capacitor to store surplus energy without causing delays in device startup. This unique mechanism ensures that any excess energy is retained and can be used during periods of low or scarce energy supply, thereby improving overall energy efficiency and availability of the system.}
 
-%\system{} also notifies the microcontroller when the excess storage is full and more energy is available, allowing the MCU to perform optional tasks during times of abundant energy.\arwa{not sure if we need the last sentence here, because later we talk about this again}
-
-\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys} with a negligible overhead (around \SI{352}{\nano\ampere} current draw)%\jacob{why is the overhead so high? The comparators each only draw 10s of nA, right?}\arwa{Yeah, but we have 3 of them plus a set of two resistors for each and the IC AND gate}
-, where each device's processor and peripherals have individual storage capacitors--preventing the system energy storage from being exhausted by energy-hungry tasks or components-- and a charge controller that routes energy to those capacitors.
+\system extends prior federated energy solutions like UFoP~\cite{jhester:ufop:sensys} with a negligible overhead (around \SI{352}{\nano\ampere} current draw), where each device's processor and peripherals have individual storage capacitors--preventing the system energy storage from being exhausted by energy-hungry tasks or components-- and a charge controller that routes energy to those capacitors.
 %
 MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.
 
@@ -78,27 +71,26 @@ The commonly used overvoltage protection method--a Zener diode connected in para
 
 \subsection{Choosing capacitor sizes}
 \label{capsize}
-\arwa{ this subsection to address a SenSys reviewer's concern about missing details design parameters (an analysis of the impact of key parameters on the overall effectiveness of the approach, such as the size of the Stash capacitor, the characteristics of the Schottky diode, and the size(s) of the main (and other) capacitor(s))}
 
 In order to maximize the benefits of using \system---quick startup and longer operating times when surplus energy is available---we choose the smallest storage capacitors that guarantee our application's tasks will complete at least once.
 %
-Developers can determine the best capacitor sizes empirically or by using equation~\ref{system_capacitor_final}, where $E_{\mathit{task}}$ is the energy required for the task, $V_{\mathit{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathit{off}}$ is the voltage when it turns off.
+\textcolor{blue}{Developers can determine the best capacitor sizes by considering the worst-case consumption either empirically using a current measurement instrument (for more complex tasks \eg using on-chip accelerator) or by using equation~\ref{system_capacitor_final} (for simple tasks)}, where $E_{\mathit{task}}$ is the energy required for the task, $V_{\mathit{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathit{off}}$ is the voltage when it turns off.
 %
 Where the required energy to complete a task can be calculated based on the consumed current that can be found in datasheets, the operating voltage, and the time required to complete the task.
 %
 Additionally, energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task energy.
 %
 
-To prevent incomplete tasks resulting from underestimation, designers should consider capacitor tolerance, leakage, and temperature factors, ensuring the device operates under all required conditions, especially when the device is expected to operate at high temperatures, as leakage increases with rising temperatures.
+To prevent incomplete tasks resulting from underestimation, designers should consider capacitor tolerance, \textcolor{blue}{equivalent series resistance (ESR), aging rate}, leakage, and temperature factors, ensuring the device operates under all required conditions, especially when the device is expected to operate at high temperatures, as leakage increases with rising temperatures.
 
   \begin{equation} \label{system_capacitor_final}
 C \ge  \frac{2*E_{\mathit{task}}}{V_{\mathit{on}}^2 - V_{\mathit{off}}^2}
 \end{equation}
 
 
-The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. \arwa{i hope this address SenSys reviewer's concern about "how to determine the capacity of Stash? Blindly selecting a large-cap may not be optimal: the optimal capacity of Stash may be based on i) the power budget of the node, ii) the energy harvesting conditions, and iii)  the maximum expected interruption in available energy supply.}
+The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
  %
- The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{off}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage.
+ The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{\system}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage.
 
   \begin{equation} \label{Stash_capacitor}
     C_{\mathit{\system}}  \ge  \frac{2E_{\mathit{tasks}}}{(V_{\mathit{\system}}-V_{d})^2  - V_{\mathit{off}}^2}
