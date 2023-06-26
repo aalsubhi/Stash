@@ -1,65 +1,20 @@
 \section{Related Work}
 \label{sec:related}
 
-Efficient power management is highly critical in achieving more sustainable and maintenance-free long-term sensing, specifically in emerging intermittent battery-free systems that operate entirely on harvested energy.
-This new generation of intermittent systems adopts a variety of energy management techniques to run applications successfully despite the transient nature of the harvested ambient energy~\cite{jhester:ufop:sensys}. These techniques fall into three categories software, hardware, and hardware-software codesign approaches. 
-
-%For example, Everlast ~\cite{simjee2006everlast} utilizes a centralized power management approach---where harvested energy is stored in a single capacitor that powers all system components.
-%Other systems like the UFoP~\cite{jhester:ufop:sensys} adopt a federated energy storage approach.
-%Also, the power system solutions in these systems are either hardware-based~\cite{Muramatsu5684935}, software-based~\cite{cao2008virtual}, or a composition of hardware-software codesign~\cite{colin2018reconfigurable}.
-%In this section, we highlight existing power management techniques and how \system improves the state-of-the-art.
-
-\noindpar{Centralized Power Management.}
-This technique adopts a single energy storage as the main source of power for all the components in a system.
-Components like sensors, processors, radios, and other peripherals are powered from main storage, which could be a battery or capacitor~\cite{jhester:ufop:sensys}.
-Prometheus ~\cite{jiang2005perpetual}, Everlast ~\cite{simjee2006everlast}, Heliomote~\cite{raghunathan2005design}, 
-and Solar Biscuit~\cite{solarbiscuit} operate on a centralized power source.
-Despite the simplicity of this approach, it reduces the system's flexibility and complicates the responsiveness of intermittently-powered battery-free systems~\cite{colin2018reconfigurable}, mainly due to prolonged charge time and unfair energy distribution among peripherals.
-Thereby, enabling energy-hungry tasks or components to consume most of the harvested energy~\cite{jhester:ufop:sensys}.
-Also, a defective software or hardware module has the potential to exhaust the energy reserve of the entire system, ultimately rendering the system inoperable.
+Efficient power management is essential for sustainable and maintenance-free long-term sensing in intermittent batteryless systems that rely on harvested energy. These systems face challenges in achieving optimal performance, including fast charging, prolonged operation, and task completion, particularly when operating under highly dynamic harvested energy conditions.
 
 
-\noindpar{Federated Approach.}
-The federated approach allows harvested energy to be stored in different independent capacitors, such that, each peripheral or harvester has dedicated energy storage.
-UFoP~\cite{jhester:ufop:sensys} provides the first implementation of energy federation on batteryless systems.
-AmbiMax~\cite{park2006ambimax} manages energy harvested from multiple sources into an array of supercapacitors with a backup battery--used to power the system when the supercapacitors are depleted.
-PUMA~\cite{parkpuma} explores power defragmentation by routing multiple power sources to multiple subsystems.
-Federating energy storage enables increased flexibility, lower energy consumption, fewer power failures, and better availability, among other benefits.
-Nevertheless, existing works have not utilized the period of energy abundance efficiently to achieve better performance on intermittent systems.
+Capybara~\cite{colin2018reconfigurable} focuses on completing one task at a time by configuring an array of capacitors to minimize charging time and meet the energy consumption requirements of the task. On the other hand, Culpeo~\cite{ruppel2022architectural} considers the high equivalent series resistance (ESR) of supercapacitors into account for setting up the threshold for configurable storage to successfully complete a set of tasks.  Both approaches lack isolation for defective or energy-intensive tasks, which can exhaust the entire system's energy buffer and render it inoperable. GRANT~\cite{yildiz2020defragmenting} attempts to address this limitation and support task completion and isolation by adapting the federated energy technique~\cite{jhester:ufop:sensys} and routing energy between the energy storage.
 
-\noindpar{Hardware Methods.}
-Both centralized and federated power management techniques can be controlled using a pure hardware approach.
-This involves the direct routing of power from the source to the appropriate subsystems or peripherals.
-Power-gating, power-matching, and leakage gating techniques~\cite{powergating,chennhua} have been explored as hardware-centric approaches for gating power to different blocks of a low-power sensing system.
-Hardware-based power management techniques are fast and free from software-related complexities but not robust enough to handle task level power management.
-
-Permamote~\cite{jackson2019capacity}, 
-
-\noindpar{Software Methods.}
-Software controlled power management techniques have been proposed for low-power sensing systems.
-
-In \cite{kansalpowermanagement}, abstractions were developed to characterize the complex time varying nature of harvested energy to achieve energy-neutral operation in energy-harvesting sensor networks. 
-
-CatNap~\cite{maeng2020adaptive} envent driven 
-AsTAR~\cite{yang2021astar}  schedules the application tasks' execution rates according to the changes in the harvesting condition based on preconfigured thresholds to minimize the overhead. However, it requires strict control over task execution rates that may be too restrictive for many application scenarios.
-Ember~\cite{fraternali2020ember}
-
-Although software techniques are flexible, they are slower than hardware techniques at managing rapid changes in harvested energy, and require programmers to make complex decisions during software development.
+However, these energy management approaches do not take into account the harvested conditions or utilize excess energy to extend system operation time when available. Morphy~\cite{yang2021morphy} attempts to overcome this by continuously monitoring the harvest condition using a secondary microcontroller that is always powered on, which is unsuitable for highly dynamic harvested energy.
 
 
+CHANCE~\cite{hoseinghorban2020chance} balances charging time and task completion by avoiding energy buffer array reconfiguration overhead in prior works\cite{colin2018reconfigurable,yang2021morphy}  and setting a predetermined threshold on a single capacitor based on average tasks consumption instead of the worst-case; resulting in incomplete tasks (waste energy) when energy is poor and force re-executing from none volatile memory to ensure completion across multiple power cycles even when harvesting condition improved which adds unnecessary consumption. Yet, this approach does not consider harvesting conditions nor uses energy bursts to extend operation.
 
 
-\noindpar{Hardware-Software Codesign.}
-Co-designed hardware and software power systems are more flexible, reconfigurable, and well suited to address issues faced by intermittent battery free systems.
-Capybara~\cite{colin2018reconfigurable}, GRANT~\cite{yildiz2020defragmenting}, eShare~\cite{zhu2010eshare}, Morphy~\cite{yang2021morphy} and DEBS~\cite{gomez2016dynamic} have explored the hardware-software co-design approach for power management. 
-Despite the benefits of this approach, it incurs additional energy and computational overhead compared to hardware-based power management methods. Thereby introducing latency in managing unpredictable harvested energy efficiently.
-
-Culpeo~\cite{ruppel2022architectural} targets supercapacitor-only systems.
-CapOS~\cite{choi2022capos}
-\cite{rottleuthner2021sense}
-Flicker~\cite{hester2017flicker}
+Other approaches aim to achieve energy-neutral operation (ENO) by balancing energy consumption and captured energy while completing the application tasks. They use in situ power measurement with some overhead~\cite{rottleuthner2021sense} or energy-aware schedulers based on predefined thresholds to minimize the management overhead~\cite{yang2021astar, sabovic2022energy}, but they may not be suitable for many applications. Additionally, some works utilize machine learning techniques to duty cycle event-driven sensors~\cite{fraternali2020ember,ahn2023controlling}, considering changes in harvested conditions that can be predictable where the device is deployed in a static place, and harvesting conditions change smoothly over time. However, these approaches typically rely on large capacitors that require more time to charge, resulting in system responsiveness delays under highly dynamic harvested conditions.
 
 
+In contrast, \system is a hardware, non-supercapacitor-based approach that combines small federated energy storage for an early startup and excess energy utilization for prolonged operation with low latency and minimum overhead to support batteryless devices to achieve better performance under highly dynamic harvested conditions where other energy management approach suffers. 
 
-On the other hand, \system, combined with small federated energy storage, adopts the hardware approach for power management due to its simplicity and low-latency feature.
-\system provides a way to utilize excess harvested energy during burst periods without affecting the early execution of system's tasks.
+
