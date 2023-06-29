@@ -331,6 +331,7 @@ int main(int argc, char **argv)
 
 
 }// end emulating for the required time
+/*
 /////////////////////////////////////////////////////
 required_emulation_length = 480.0;
 l_emulation_time = 0.0;
@@ -445,7 +446,7 @@ if(elapsed > required_emulation_length)
 
 }// end emulating for the required time
 
-
+*/
 
 
 ///////////////////////////////////////////////////////////
