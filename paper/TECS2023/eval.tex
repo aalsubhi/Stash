@@ -150,7 +150,7 @@ As a result, the temperature sensor is affected by the slow charge of the main c
 
 In contrast, the Large\_FE configuration struggles.
 Its large main capacitor charges more slowly and leaks more energy.
-This impacts the other peripherals charging states.
+This impacts the other peripherals' charging states.
 As shown in Figures~\ref{fig:LargeCapWorst_availability}, its MCU does eventually charge up, albeit nearly~\SI{80}{\second} after the others.
 The temperature sensor follows the same pattern, where it is ready to use in Small\_FE with/without \system and Reconfig\_FE after \SI{14}{\second}, \SI{16}{\second} and \SI{2}{\minute} respectively, but takes~\SI{8}{\minute} in Large\_FE.
 Throughout the entire~\SI{15}{\minute} experiment, both Reconfig\_FE and Large\_FE configurations' radios never become available, while Small\_FE with/without \system is able to start sending packets after roughly~\SI{2}{\minute}.
@@ -226,7 +226,7 @@ A maximum of 7 readings are saved in FRAM, where new values replace the oldest v
 These values are sent to a base station when the radio's capacitor is sufficiently charged and there is at least one new value in the queue.
 
 
-\noindpar{Additional tasks:} In order to evaluate \system's surplus energy notifications, we sample an additional sensor (Adafruit Analog UV Light Sensor (Guva-S12Sd)~\cite{guvaS12SD}) that measures UV exposure---either to monitor indoor vs outdoor activities or the wearer's overall exposure to UV radiation when solar energy traces are used. This sensor is sampled once every time~\system interrupts the MCU when its capacitor is fully charged and more energy is coming. \arwa{ I hope this addressed Jacob's comment about when this sensor is sampled and how often?}
+\noindpar{Additional tasks:} In order to evaluate \system's surplus energy notifications, we sample an additional sensor (Adafruit Analog UV Light Sensor (Guva-S12Sd)~\cite{guvaS12SD}) that measures UV exposure---either to monitor indoor vs outdoor activities or the wearer's overall exposure to UV radiation when solar energy traces are used. This sensor is sampled once every time~\system interrupts the MCU when its capacitor is fully charged and more energy is coming.
 
 \noindpar{Energy traces:} We record two different~\SI{20}{\minute}~\iv surfaces (solar and thermal) using a body-worn Ekho.
 We attach a small solar panel to a user's wrist and record the harvested energy during common indoor activities, including typing, sitting, and walking as shown in figure~\ref{fig:Indoor_solar_record_setup}.
@@ -248,7 +248,7 @@ We attach a small solar panel to a user's wrist and record the harvested energy 
  %
 \end{minipage}
 %
-  \caption{The \textbf{recorded solar energy traces} results from running the human activity monitoring application. (a)~The MCU, and accelerometer start early in Small\_FE and Small\_FE+\system and  Reconfig\_FE  settings compared to Large\_FE. Radio is not available in both Large\_FE and Reconfig\_FE  for over~\SI{2}{\minute} from the start of the experiment. (b)~Small\_FE+\system achieves the highest coverage compared to the other three options. This improvement in the sensing comes from the flexibility afforded by small federated energy storage with \system peripheral that enables intermittent wearable sensor operating under very low energy and extended the availability under burst energy. (c)~ Using a wearable solar panel connected to a mobile Ekho that is powered by a power bank to record mobile solar energy traces. \simeon{fig 8c looks small}}
+  \caption{The \textbf{recorded solar energy traces} results from running the human activity monitoring application. (a)~The MCU, and accelerometer start early in Small\_FE and Small\_FE+\system and  Reconfig\_FE  settings compared to Large\_FE. Radio is not available in both Large\_FE and Reconfig\_FE  for over~\SI{2}{\minute} from the start of the experiment. (b)~Small\_FE+\system achieves the highest coverage compared to the other three options. This improvement in the sensing comes from the flexibility afforded by small federated energy storage with \system peripheral that enables intermittent wearable sensor operating under very low energy and extended the availability under burst energy. (c)~ Using a wearable solar panel connected to a mobile Ekho that is powered by a power bank to record mobile solar energy traces.}
 \end{figure}
 
 The surface was recorded indoors under mixed light conditions that included both artificial light and natural light.
@@ -310,7 +310,6 @@ Interestingly, during the last~\SI{7}{\minute}  of emulation, when the user move
 In this case, Reconfig\_FE behaves similarly to Small\_FE that is unable to sustain periods of energy drought, because the thermal harvester produces less energy than solar, along with the leakage of the configuration switches which prevent the system from rapidly charging up its maximum configurable capacitance before the energy surplus expires.
 % 
 Unlike solar energy traces where Reconfig\_FE survives energy scarcity following surpluses like Large\_FE and Small\_FE+\system because the excess energy is sufficient to compensate for the switches' leakage and able to charge the maximum configurable capacitance before the surplus period expires.
-\arwa{not sure if this explanation makes sense. }
 
  %
 Once again, in this unpredictable and variable mobile energy harvesting scenario, Small\_FE+\system outperforms all configurations and provides up to 5\% more sensor coverage.

@@ -14,18 +14,23 @@ This flexibility allows intermittent systems that leverage \system to achieve wi
 Small\_FE+\system is most useful for applications deployed in environments where the harvesting condition is changing very quickly and unpredictably.
 This pattern of harvesting can be found in computational RFID applications \eg inventory management and activity monitoring---where RF signals come in a burst, as well as solar, thermal, and kinetic-powered mobile applications for human activity monitoring and animal tracking.
 
-\noindpar{\system's Generality:} 
-
 %Environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area would also benefit from \system's real-time energy burst notification.
-
-\textbf{On-device machine learning:} The inference can be enhanced utilizing the excess energy stored in \system and the real-time burst notification to reduce the inference latency across viewer power cycles~\cite{gobieski2019intelligence}, especially when the intermittent device is powered by RF energy.  Additionally, \system real-time burst notification can be used to dynamically adjust the inference workload to maximize analysis accuracy according to the fluctuating energy~\cite{lv2022deep}.
-
-
- without impacting the system's main functionality and utilizing the extra energy accumulated in \system for smooth operation.
-
-\textbf{Batteryless sensor network:} In static multi-hop networks, nodes can greatly benefit from the utilization of Stash to enhance their throughput, particularly by leveraging burst energy. This is particularly advantageous in scenarios where each node receives a varying amount of energy, which can affect their availability alignment and delay the synchronization process. 
-One of the main challenges in batteryless networks is the cost of listening, as nodes need to synch to the network. By utilizing \system, nodes can operate in two distinct modes based on their harvested energy conditions. In the conservative mode, when the harvested energy is low but sufficient for the node to perform data collection, the node listens for a very short period of time to sync with the network, which might require multiple cycles to synchronize successfully, similar to the existing work. On the other hand, in burst mode, when the Stash capacitor is fully charged, and more energy is available, the node receives real-time burst notifications. In this case, the node can utilize the coming energy to extend the node availability as well as the listening period, thereby increasing the probability of node availability alignment, which minimizes the synchronization time among nodes. Furthermore, the burst mode benefit intermediary nodes within the multihop network. These nodes can utilize the excess energy in their \system capacitors to extend their listening period, enabling them to receive data from downstream nodes attempting to relay their data to the upstream destination without scarifying their ability to deliver their own data. 
-Additionally, as \system would enhance the availability of the nodes under highly dynamic harvested conditions, this will spark the new future direction for intermittent dynamic batteryless networks protocols. 
+\textcolor{blue}{
+\noindpar{\system's Generality:}  
+Our evaluation demonstrates \system's effectiveness in highly dynamic harvested conditions for two sensing applications. However, the benefits of \system extend beyond these simple applications and can be leveraged to support complex tasks.
+%
+On-device machine learning inference can be improved by leveraging the excess energy stored in \system and utilizing real-time burst notifications to reduce inference latency across viewer power cycles~\cite{gobieski2019intelligence}. This is particularly relevant when intermittent devices are powered by RF energy, which is received in bursts. The real-time burst notifications from \system can be used to dynamically adjust the inference workload, maximizing analysis accuracy based on the fluctuating energy availability~\cite{lv2022deep}.
+%
+In static batteryless multi-hop networks, the integration of \system offers advantages in enhancing node throughput, particularly by leveraging burst energy. This becomes especially beneficial in scenarios where nodes receive varying amounts of energy, leading to misalignment in their availability and causing delays in the synchronization process.
+One of the primary challenges faced in batteryless networks is the cost associated with listening, as nodes need to synchronize with the network. To address this issue, the utilization of \system would enable nodes to operate in two distinct modes based on their harvested energy conditions.
+%
+In the conservative mode, when the harvested energy is low but sufficient for the node to perform data collection, the node engages in a brief listening period to synchronize with the network. However, due to the limited energy availability, successful synchronization may require multiple cycles, similar to previous work~\cite{geissdoerfer2021bootstrapping}.
+%
+On the other hand, in burst mode, when \system capacitor is fully charged and there is more energy available, the node receives real-time burst notifications. In this scenario, the node can leverage the additional energy to extend its availability and listening period. This extension enhances the probability of aligning node availability, thus minimizing the synchronization time among nodes.
+%
+Moreover, the burst mode offers benefits to intermediary nodes within a multihop network. These nodes can utilize the excess energy stored in their \system capacitors to extend their listening period. As a result, they can receive data from downstream nodes that are attempting to relay their data to the upstream destination without compromising their own ability to deliver their own data.
+% 
+Additionally, the utilization of  \system can effectively increase the availability of nodes in scenarios characterized by highly dynamic harvesting conditions. Consequently, this development holds the potential to pave the way for novel advancements in protocols designed for intermittent, dynamic batteryless networks.}
 
 
 \subsection{Future Work}
