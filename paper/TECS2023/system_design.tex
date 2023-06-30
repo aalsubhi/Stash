@@ -60,8 +60,6 @@ This energy routing requires minimal latency and no added software complexity.
 
 The released energy passes through the charge controller and is prioritized among MCU and peripherals, using the same charging and routing process used by harvested energy---the MCU receiving the highest priority.
 
-%Additionally, \system provides a real-time burst notification to the MCU that can be used to do additional useful tasks like real-time adaptation (\eg increase the sampling rate), on-the-device machine learning, sample an extra sensor, or do a heavy computation task.
-
 \system also provides overvoltage protection with a threshold higher than \system's charging.
 This overvoltage protection uses a bleeder resistor which activates after ensuring all the system peripherals are fully charged including \system, thus adding a negligible overhead to the system (around \SI{55}{\nano\ampere}).
 %
@@ -95,3 +93,11 @@ The \system capacitor size is determined by the desired burst energy duration an
   \begin{equation} \label{Stash_capacitor}
     C_{\mathit{\system}}  \ge  \frac{2E_{\mathit{tasks}}}{(V_{\mathit{\system}}-V_{d})^2  - V_{\mathit{off}}^2}
 \end{equation}
+
+
+\textcolor{blue}{
+The performance of a system using the \system approach is significantly influenced by the specific front-end (federated energy) and back-end (\system) capacitor sizes chosen. In order to ensure better performance and prevent potential issues, developers must carefully consider the capacitor sizes and their impact on various aspects of the system under harvested conditions in which the system will be deployed.
+%
+Underestimating the size of the federated energy capacitors can negatively impact the system. This can lead to incomplete tasks and system failure, as the stored energy may not be sufficient to meet the required operational demands, especially when \system capacitor is not charged yet to compensate for underestimation. On the other hand, overestimating capacitor sizes can result in delayed startup and completion of tasks, especially in situations where harvested energy is low. However, overestimation provides a safety margin that ensures successful task completion even in low-energy scenarios, albeit with potential delays.
+%
+Similarly, the selection of \system capacitor size is crucial for enhancing system performance. When burst energy is available for only short durations and infrequently, overestimating the Stash capacitor size can lead to delays in providing support for prolonged operation. On the contrary, underestimating the \system capacitor size enables faster support for prolonged operation, but this comes at the cost of shorter periods of sustained operation once the stored excess energy is depleted. }

@@ -8,25 +8,25 @@ Incorporating \system with a small federated energy approach allows intermittent
 
 This flexibility allows intermittent systems that leverage \system to achieve wider sensing coverage when compared with systems that use only fixed small,  large, or run-time reconfigurable front-end capacitors.
 
-%\noindpar{Limitations:} There are a few limitations to the current reference design of \system.
-%First, the energy stored in \system is not used when the harvester produces a voltage beyond the current voltage level of \system - this case is found in a steady high energy harvesting state.
-%In such a harvesting condition, the large federated capacitors perform better than the small federated energy with \system.
-%To overcome this limitation, a comparator can be used to notify the system MCU when there is additional stored energy in \system while the harvester is producing sufficient energy to complete extra tasks---for example, sending more radio packets or increasing the sensor sampling rate to extend the benefit of \system under a high steady energy state.
-%We leave this for the future work.
-%
-%Another limitation of the current prototype is the power overhead of the charging controller threshold of \system.
-%Although the overhead is negligible (around \SI{110}{\nano\ampere} current draw), it might prevent the system from working under extremely stringent harvesting conditions, where the SmallUFoP configuration could still work.
-%Additionally, extra hardware is required to implement \system compared to using SmallUFoP or LargeUFoP implementations.
 
 \noindpar{Applications:} Using \system with small federated storage enables low-power sensing applications that require multiple peripherals operating at different voltage levels.
 %
 Small\_FE+\system is most useful for applications deployed in environments where the harvesting condition is changing very quickly and unpredictably.
-This pattern of harvesting can be found in computational RFID applications \eg inventory management, and activity monitoring---where RF signals come in a burst, as well as solar, thermal, and kinetic-powered mobile applications for human activity monitoring and animal tracking.
+This pattern of harvesting can be found in computational RFID applications \eg inventory management and activity monitoring---where RF signals come in a burst, as well as solar, thermal, and kinetic-powered mobile applications for human activity monitoring and animal tracking.
 
-Environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area would also benefit from \system's real-time energy burst notification to complete extra work or perform on-device machine learning without impacting the system's main functionality and utilizing the extra energy accumulated in \system for smooth operation.
+\noindpar{\system's Generality:} 
 
-Batteryless sensor nodes within multihop networks also can leverage \system to significantly enhance their throughput by leveraging burst energy.
-As such, \system has the potential to offer substantial benefits to batteryless sensing applications, unlocking previously unrealized efficiency and performance gains.
+%Environments with steady energy harvesting conditions \eg building monitoring systems powered by a solar panel placed in a well-lit area would also benefit from \system's real-time energy burst notification.
+
+\textbf{On-device machine learning:} The inference can be enhanced utilizing the excess energy stored in \system and the real-time burst notification to reduce the inference latency across viewer power cycles~\cite{gobieski2019intelligence}, especially when the intermittent device is powered by RF energy.  Additionally, \system real-time burst notification can be used to dynamically adjust the inference workload to maximize analysis accuracy according to the fluctuating energy~\cite{lv2022deep}.
+
+
+ without impacting the system's main functionality and utilizing the extra energy accumulated in \system for smooth operation.
+
+\textbf{Batteryless sensor network:} In static multi-hop networks, nodes can greatly benefit from the utilization of Stash to enhance their throughput, particularly by leveraging burst energy. This is particularly advantageous in scenarios where each node receives a varying amount of energy, which can affect their availability alignment and delay the synchronization process. 
+One of the main challenges in batteryless networks is the cost of listening, as nodes need to synch to the network. By utilizing \system, nodes can operate in two distinct modes based on their harvested energy conditions. In the conservative mode, when the harvested energy is low but sufficient for the node to perform data collection, the node listens for a very short period of time to sync with the network, which might require multiple cycles to synchronize successfully, similar to the existing work. On the other hand, in burst mode, when the Stash capacitor is fully charged, and more energy is available, the node receives real-time burst notifications. In this case, the node can utilize the coming energy to extend the node availability as well as the listening period, thereby increasing the probability of node availability alignment, which minimizes the synchronization time among nodes. Furthermore, the burst mode benefit intermediary nodes within the multihop network. These nodes can utilize the excess energy in their \system capacitors to extend their listening period, enabling them to receive data from downstream nodes attempting to relay their data to the upstream destination without scarifying their ability to deliver their own data. 
+Additionally, as \system would enhance the availability of the nodes under highly dynamic harvested conditions, this will spark the new future direction for intermittent dynamic batteryless networks protocols. 
+
 
 \subsection{Future Work}
 We would like to extend our work to take advantage of \system runtime burst notification to implement a runtime adaptation for mobile sensors (\eg increasing the sampling rate) and support on-device lifelong machine learning~\cite{nirjon2018lifelong} without sacrificing the main task requirements of intermittently-powered systems.

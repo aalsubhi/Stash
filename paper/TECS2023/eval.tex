@@ -19,7 +19,7 @@ If the power outage lasts longer than~\SI{1}{\minute}, \textit{Reconfig\_FE} swi
 %
 After a~\SI{15}{\second} outage-free period, \textit{Reconfig\_FE} starts to increase its storage capacity again.
 %
-Similar to Capybara maintaining the status of switches across outages,  \textit{Reconfig\_FE} maintains its capacitor configuration for up to 2.5 min.
+\textcolor{blue}{Similar to Capybara maintaining the status of switches across outages,  \textit{Reconfig\_FE} maintains its capacitor configuration for up to 2.5 min.}
 
 We choose the smallest capacitors for all peripherals in all configurations, including the~\textit{Small\_FE} capacitor, which we calculate using the equation in~\ref{capsize}. However, for the~\textit{Large\_FE} and~\textit{Reconfig\_FE} configurations, we increase the size of the main capacitor(s) to ensure that the total capacitance is equivalent to that of the~\textit{Small\_FE+\system}.
 
@@ -114,7 +114,7 @@ We repeat each experiment 3~times and calculate the average availability of both
   \caption{Sensor Coverage}
   \label{fig:LargeCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{The \textbf{sporadic low-energy trace} results from running temperature sensing application. (a)~MCU and temperature sensor turn on earlier in both Small\_FE and Small\_FE+\system compared to both Reconfig\_FE and Large\_FE. Radio availability in Small\_FE+\system is close to Small\_FE where it is never turned on in both  Large\_FE and Reconfig\_FE settings. (b)~Small\_FE gives the highest sensor coverage followed by Small\_FE+\system, while Large\_FE and Reconfig\_FE were unable to charge up enough to send data. \nicole{I would label the top of this figure to make it more obvious that it is the extreme case of sporadic low-energy trace.  Took me a second to realize that while I was questioning why the radio wasn't showing in the graphs pictured for two of them.}}
+\caption{The \textbf{sporadic low-energy trace} results from running temperature sensing application. (a)~MCU and temperature sensor turn on earlier in both Small\_FE and Small\_FE+\system compared to both Reconfig\_FE and Large\_FE. Radio availability in Small\_FE+\system is close to Small\_FE where it is never turned on in both  Large\_FE and Reconfig\_FE settings. (b)~Small\_FE gives the highest sensor coverage followed by Small\_FE+\system, while Large\_FE and Reconfig\_FE were unable to charge up enough to send data.}
 \label{fig:LargeCapWorst}
 \end{figure}
 
@@ -134,7 +134,7 @@ We repeat each experiment 3~times and calculate the average availability of both
   \caption{Sensor Coverage}
   \label{fig:SmallCapWorst_sensing_Coverage}
 \end{subfigure}
-\caption{The \textbf{sporadic high-energy trace} results from running temperature sensing application. (a)~The availability of MCU and the temperature sensor are similar in Large\_FE, Reconfig\_FE, and Small\_FE+\system hardware options, unlike Small\_FE which loses power frequently due to limited energy storage. (b)~Reconfig\_FE achieves the best sensor coverage, followed by Large\_FE and Small\_FE+\system, while Small\_FE falls behind due to more frequent power failures when energy is scarce. \simeon{Is there a way to adjust or resize the figures for alignment, especially figures 5b 6b 7b etc}}
+\caption{The \textbf{sporadic high-energy trace} results from running temperature sensing application. (a)~The availability of MCU and the temperature sensor are similar in Large\_FE, Reconfig\_FE, and Small\_FE+\system hardware options, unlike Small\_FE which loses power frequently due to limited energy storage. (b)~Reconfig\_FE achieves the best sensor coverage, followed by Large\_FE and Small\_FE+\system, while Small\_FE falls behind due to more frequent power failures when energy is scarce.}
 \label{fig:SmallCapWorst}
 \end{figure}
 
