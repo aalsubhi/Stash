@@ -1,5 +1,5 @@
 /*****************************************************************
- Author: Simeon Babatunde and Arwa Alsubi
+ Author: Simeon Babatunde and Arwa Alsubhi
  Date: January 7, 2019
  Purpose:
  This library was written to enable easy debugging of Embedded C

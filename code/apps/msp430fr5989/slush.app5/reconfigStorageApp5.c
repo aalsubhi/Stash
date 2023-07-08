@@ -56,7 +56,7 @@ int main(void)
     uint8_t DeviceID =77; //77 = ReconfigStorage
     uint8_t newReading =0;
     uint8_t Config_storage_num;
-
+    
     WDTCTL = WDTPW + WDTHOLD; // Stop watchdog timer
     PM5CTL0 &= ~LOCKLPM5;
     Ports_config(); //  setting all unused ports as input with pull down resistors and the used ones as input only
@@ -96,63 +96,63 @@ int main(void)
         Config_storage_num =1;
         while(Config_storage_num <5) //4 is a max number of caps
         {
+            
+            switch(Config_storage_num)
+            {
                     
-                    switch(Config_storage_num)
-                    {
-
-                        case 1:
-                            Cap1_config();
-                            break;
-
-                        case 2 :
-                            Cap2_config();
-                            break;
-
-                        case 3 :
-                            Cap3_config();
-                            break;
-
-                        case 4 :
-                            Cap4_config();
-                            break;
-
-                    }
-                    Config_storage_num  +=1;
-                }
+                case 1:
+                    Cap1_config();
+                    break;
+                    
+                case 2 :
+                    Cap2_config();
+                    break;
+                    
+                case 3 :
+                    Cap3_config();
+                    break;
+                    
+                case 4 :
+                    Cap4_config();
+                    break;
+                    
+            }
+            Config_storage_num  +=1;
+        }
         
-
+        
     }
     
-   else //deconfig all 4 CAPs, since outage was more than a minute
+    else //deconfig all 4 CAPs, since outage was more than a minute
     {
         Config_storage_num = 4;
         while(Config_storage_num > 0)
         {
-
+            
             switch(Config_storage_num)
             {
-
+                    
                 case 1:
                     Cap1_DeConfig();
                     break;
-
+                    
                 case 2 :
                     Cap2_DeConfig();
                     break;
-
+                    
                 case 3 :
                     Cap3_DeConfig();
                     break;
-
+                    
                 case 4 :
                     Cap4_DeConfig();
                     break;
-
+                    
             }
-
+            
             Config_storage_num  -=1;
         }
-
+        
     }
     
     
@@ -219,7 +219,7 @@ int main(void)
         }//end tempreture sensor capacitor
         
         
-   
+        
         
         if ( (P2IN & BIT7) && newReading ) //  if the radio capacitor is charged..  and a new reading stored in FRAM
         {
@@ -257,30 +257,30 @@ int main(void)
             Config_storage_num =1;
             while(Config_storage_num <5) //4 is a max number of caps
             {
-
+                
                 switch(Config_storage_num)
                 {
-
+                        
                     case 1:
                         Cap1_config();
                         break;
-
+                        
                     case 2 :
                         Cap2_config();
                         break;
-
+                        
                     case 3 :
                         Cap3_config();
                         break;
-
+                        
                     case 4 :
                         Cap4_config();
                         break;
-
+                        
                 }
                 Config_storage_num  +=1;
             }
-
+            
         }
         
     }//end for loop

@@ -1,7 +1,7 @@
 
 /* This code is written to evaluate slush cap using real application where accelerametor is used to estimate human activity. The accelerametor fires interupt every~2.2s based on the selected FIFO size (26 samples) and tha=e selected sampling rate (12.5HZ).
  
-It runs on msp430fr5989 at 1MHz .
+ It runs on msp430fr5989 at 1MHz .
  written by Arwa Alsubhi, Feb, 2021.
  */
 
@@ -57,7 +57,7 @@ volatile uint16_t On_Time_counter;
 int main(void)
 {
     ////////////////variables declaration and initialization ////////////////////
-   
+    
     uint16_t TimeADC=0, EstimatedTime_ins = 0;
     int16_t totalValues;
     uint8_t Config_storage_num;
@@ -71,9 +71,9 @@ int main(void)
     Ports_config(); //  setting all unused ports as input with pull down resistors and the used ones as input only
     P3DIR |= BIT7;                 // set ACCEL_gate P3.7 as output
     P3OUT &=~ BIT7;                 // set P3.7 low
-   
+    
     Clocks_config(); // configure the clocks first in order to configure the TimerA0
-  
+    
     P3OUT |= BIT7;                 // set P3.7 high to turn on ACCEL
     
     ADC12_config(); // configure ADC12 module
@@ -83,13 +83,13 @@ int main(void)
     P1SEL0 |= BIT3;
     
     ///////////////////////get Time ADC reading///////////////////////////
-
+    
     ADC12CTL0 |= ADC12SC| ADC12ENC; // enable single ADC conversion
-//    P3OUT |= BIT7;                 // set P3.7 high for debugging
+    //    P3OUT |= BIT7;                 // set P3.7 high for debugging
     while(ADC12CTL1 & ADC12BUSY){
         _bis_SR_register(LPM0_bits | GIE);     // LPM0, ADC12_ISR will force exit
-      }
-//    P3OUT &=~ BIT7;                 // set P3.7 low for debugging
+    }
+    //    P3OUT &=~ BIT7;                 // set P3.7 low for debugging
     TimeADC = ADC12MEM0;                      // Save MEM0 value
     ADC12CTL0 &= ~ADC12ENC;                  //disable ADC conversion
     P1DIR &=~ BIT3;                // set Time_ADC as input to conserve power
@@ -112,63 +112,63 @@ int main(void)
         Config_storage_num =1;
         while(Config_storage_num <5) //4 is a max number of caps
         {
+            
+            switch(Config_storage_num)
+            {
                     
-                    switch(Config_storage_num)
-                    {
-
-                        case 1:
-                            Cap1_config();
-                            break;
-
-                        case 2 :
-                            Cap2_config();
-                            break;
-
-                        case 3 :
-                            Cap3_config();
-                            break;
-
-                        case 4 :
-                            Cap4_config();
-                            break;
-
-                    }
-                    Config_storage_num  +=1;
-                }
+                case 1:
+                    Cap1_config();
+                    break;
+                    
+                case 2 :
+                    Cap2_config();
+                    break;
+                    
+                case 3 :
+                    Cap3_config();
+                    break;
+                    
+                case 4 :
+                    Cap4_config();
+                    break;
+                    
+            }
+            Config_storage_num  +=1;
+        }
         
-
+        
     }
     
-   else //deconfig all 4 CAPs, since outage was more than a minute
+    else //deconfig all 4 CAPs, since outage was more than a minute
     {
         Config_storage_num = 4;
         while(Config_storage_num > 0)
         {
-
+            
             switch(Config_storage_num)
             {
-
+                    
                 case 1:
                     Cap1_DeConfig();
                     break;
-
+                    
                 case 2 :
                     Cap2_DeConfig();
                     break;
-
+                    
                 case 3 :
                     Cap3_DeConfig();
                     break;
-
+                    
                 case 4 :
                     Cap4_DeConfig();
                     break;
-
+                    
             }
-
+            
             Config_storage_num  -=1;
         }
-
+        
     }
     
     
@@ -178,12 +178,12 @@ int main(void)
     P5DIR |= BIT0;                 // set Radio Gate(P5.0) as output
     P2DIR &=~BIT7;                 // set Radio_INT P2.7 as input
     P2DIR |= BIT0;                  // set Time_Charge(P2.0) as output
-
+    
     
     ACCEL_SPI_config();                   //configure SPI module and accelerometer pins for SPI interface
     ADXL362_Init(SAMPLES); //configure ADXL and the FIFO interrupt and size
     ACCEL_Pins_config();
-
+    
     ACCEL_DATA_pinINT_config();           // configure accelerometer Data interrupt pin
     
     P2OUT |=BIT0;                   //start to charge the time keeper cap by driving Time charge pin high
@@ -194,9 +194,9 @@ int main(void)
     {
         
         
-
+        
         __bis_SR_register(LPM4_bits | GIE); // Enter LPM4 w/ interrupts
-       
+        
         T_Counter +=2;                          //increment the time counter by 2s based on the selected sample # and sampleing rate of the accelerometer
         On_Time_counter += 2;
         ACCEL_SPI_config();                   //configure SPI module and accelerometer pins for SPI interface
@@ -215,32 +215,32 @@ int main(void)
         DMA0SZ = FIFOsize;
         /* Configure the DMA0 transfer*/
         DMA0CTL = DMAIE   |                         /* Enable interrupt */
-                  DMAEN   |                             /* Enable DMA0 */
-                  DMADT_0 |                         /*  DMADT_0 = Single transfer mode DMAEN is automatically cleared when DMAxSZ transfers have been made*/
-                  DMASBDB |                         /* DMA transfer: source byte to destination byte */
-                  DMADSTINCR_1 ;                   /* Increment the destination address by 1*/
-
+        DMAEN   |                             /* Enable DMA0 */
+        DMADT_0 |                         /*  DMADT_0 = Single transfer mode DMAEN is automatically cleared when DMAxSZ transfers have been made*/
+        DMASBDB |                         /* DMA transfer: source byte to destination byte */
+        DMADSTINCR_1 ;                   /* Increment the destination address by 1*/
+        
         /* We depend on the DMA priorities here.  Both triggers occur at
-           the same time, since the source is identical.  DMA0 is handled
-           first, and retrieves the byte.  DMA1 is triggered next, and
-           sends the next byte. */
-
+         the same time, since the source is identical.  DMA0 is handled
+         first, and retrieves the byte.  DMA1 is triggered next, and
+         sends the next byte. */
+        
         /* Source DMA1 address:  the transmit buffer.  */
         __data16_write_addr((unsigned short) &DMA1SA, (unsigned short) &UCA1TXBUF);
         /* Destination DMA1 address: the transmit buffer. */
         __data16_write_addr((unsigned short) &DMA1DA, (unsigned short) &UCA1TXBUF);
-
+        
         /* The size of the block to be transferred */
         DMA1SZ = FIFOsize-1;
         /* Configure the DMA transfer*/
         DMA1CTL =
-                  DMADT_0 |                         /* Single transfer mode */
-                  DMASBDB ;                        /* Byte mode */
-
-       
+        DMADT_0 |                         /* Single transfer mode */
+        DMASBDB ;                        /* Byte mode */
+        
+        
         PJOUT &= ~ BIT2; // start transmission
         /* Kick off the transfer by sending the the FIFO reading command */
-         UCA1TXBUF = 0x0D;
+        UCA1TXBUF = 0x0D;
         /* Wait for previous tx to complete. */
         while (!(UCA1IFG & UCTXIFG));
         /* Setting TXBUF clears the TXIFG flag. */
@@ -250,12 +250,12 @@ int main(void)
         //////////////////////////////////////End FIFO Read////////////////////////////////
         
         ACCEL_Pins_config(); // reconfig accelerometer spi pins as input to conserve power
-
-//        P3OUT |= BIT7;  //set P3.7 high for debugging
+        
+        //        P3OUT |= BIT7;  //set P3.7 high for debugging
         ///////////shifting/masking to get the actual acceleration data from the FIFO array (see ADXL362 datasheet for details), and calculate human activity
         j =1;
         totalValues = 0;
-
+        
         while(j < (FIFOsize+1)-6)
         {
             //mask off data type 2 bits (bit14 and bit15)--see datasheet, combine low byte
@@ -276,12 +276,12 @@ int main(void)
             
             // get sign bits(bit12 and bit13) , copy into B15, B14, combine
             totalValues += ((Z_Reading & 0x3000) << 3) | Z_Reading;
-        
+            
             j +=6;
         }
         
         EnergyEstimation = abs(totalValues);
-    
+        
         newReading =1;
         
         //shift the all readings to make a space for a new reading at the front
@@ -291,18 +291,18 @@ int main(void)
         }
         FRAMBuffer1[0] =T_Counter;   //  //increment the time by 2s based on the selected sample # and sampleing rate of the accelerometer
         FRAMBuffer1[1] = (uint8_t)(EnergyEstimation & 0xff);  // mask to get the low byte. I need to fit the value in one byte
-//        P3OUT &=~ BIT7;                 // set P3.7 low for debugging
+        //        P3OUT &=~ BIT7;                 // set P3.7 low for debugging
         T_Counter =0;
         GT_Counter +=1;
-       
+        
         if ( (P2IN & BIT7) && newReading ) //  if the radio capacitor is charged..  and a new reading stored in FRAM
         {
             
             //loading some info to TXbuffer
             TX_buffer[0]= DEVICE_ID;
             TX_buffer[1]= 0;
-//            TX_buffer[1]= (uint8_t)(GT_Counter & 0xFF); //mask to get the low byte
-//            TX_buffer[2]= (uint8_t)(GT_Counter  >> 8 ); // shift to get the high byte
+            //            TX_buffer[1]= (uint8_t)(GT_Counter & 0xFF); //mask to get the low byte
+            //            TX_buffer[2]= (uint8_t)(GT_Counter  >> 8 ); // shift to get the high byte
             //loading FRAM contents to TXbuffer
             for (i=0; i<FRAM_BUFFER_SIZE; i++)
             {
@@ -310,7 +310,7 @@ int main(void)
                 
             }
             
-        
+            
             //turn on the radio by driving the gate high
             P5OUT |=BIT0;
             __delay_cycles(1);
@@ -326,7 +326,7 @@ int main(void)
             // configure all SPI pins of the Radio as input to save power
             Radio_Pins_config();
             newReading = 0;
-        
+            
         }//end radio gate checking
         
         if (On_Time_counter >= 15 ) // increas the capcitance since the system is on for at least 15s without outages
@@ -334,32 +334,32 @@ int main(void)
             Config_storage_num =1;
             while(Config_storage_num <5) //4 is a max number of caps
             {
-
+                
                 switch(Config_storage_num)
                 {
-
+                        
                     case 1:
                         Cap1_config();
                         break;
-
+                        
                     case 2 :
                         Cap2_config();
                         break;
-
+                        
                     case 3 :
                         Cap3_config();
                         break;
-
+                        
                     case 4 :
                         Cap4_config();
                         break;
-
+                        
                 }
                 Config_storage_num  +=1;
             }
-
+            
         }
-    
+        
     }//end for loop
 }//end main
 ////////////////////////////////////////////////////////////////////
@@ -405,7 +405,7 @@ void Ports_config(){
 void ADC12_config()
 {
     // Note that  ADC12CTL0 ,  ADC12CTL1 and ADC12MCTL0 Can be modified only when ADC12ENC = 0.
-                   
+    
     ADC12CTL0 &= ~ADC12ENC;  //disable ADC conversion
     ADC12CTL0 &= ~ADC12ON;
     ADC12CTL0 = ADC12SHT0_2 | ADC12ON;      //  Set ADC12SHT0 (select the number of cycles that you determined) ADC12SHT0_2-> sample-and-hold time=16 cycles, ADC12ON-> ADC enable
@@ -419,8 +419,8 @@ void ADC12_config()
 
 ///////////////////////////////////////////
 void ACCEL_SPI_config(){
-
-   //note in some MCU orders of the pin config and the module config matters. if the pins configured first then then the SPI module, SPI not going to work :(
+    
+    //note in some MCU orders of the pin config and the module config matters. if the pins configured first then then the SPI module, SPI not going to work :(
     //setup ACCEL_CS
     // important to set PxOUT before setting PxDIR for CS in SPI communication
     PJOUT |= BIT2;
@@ -447,7 +447,7 @@ void ACCEL_SPI_config(){
     UCA1BR1 = 0;
     
     UCA1CTLW0 &= ~UCSWRST; // release UCA1 for operation
-  
+    
 }
 ///////////////////////////////////////////
 void ACCEL_Pins_config(){
@@ -482,7 +482,7 @@ void ACCEL_DATA_pinINT_config(){
 
 ////////////////////////////////////////////
 void ADXL362_Init(uint8_t FIFOsize){
-
+    
     PJOUT &= ~BIT2; // start transmission by driving CS low
     
     /* 1- Reset */
@@ -504,13 +504,13 @@ void ADXL362_Init(uint8_t FIFOsize){
     
     
     PJOUT |= BIT2; // End transmission
-
+    
     
     delayMillisec(1); //  0.5 ms delay is required after softreset
     
-
+    
     PJOUT &= ~BIT2;   // start a new transmission
-  
+    
     /* 2- config FIFO*/
     
     UCA1TXBUF = 0x0A;  // write instruction
@@ -525,23 +525,23 @@ void ADXL362_Init(uint8_t FIFOsize){
     
     UCA1TXBUF = 0b00001010;  // value to wtite to the register
     /* bit0 and bit 1 = 10 FIFO Stream mode, bit2 = 0 don't Store Temperature Data to FIFO,
-    bit3 = 1 Above Half. This bit is the MSB of the FIFO_SAMPLES register, allowing FIFO samples a range of 0 to 511. */
+     bit3 = 1 Above Half. This bit is the MSB of the FIFO_SAMPLES register, allowing FIFO samples a range of 0 to 511. */
     /* Wait for a rx character? */
     while (!(UCA1IFG &  UCRXIFG ));
     UCA1IFG &= ~  UCRXIFG ;
-       
-
+    
+    
     PJOUT |= BIT2; // End transmission
-   
-
+    
+    
     PJOUT &= ~BIT2; //start a new transmission
     
-     /*Configure the number of samples to read into the FIFO before the
+    /*Configure the number of samples to read into the FIFO before the
      interrupt is triggered.  Note, if you want more than 255 samples
      you need to set the appropriate bit in the FIFO_CONTROL register.
      FIFO max size is 511.  We're storing (X,Y,Z) so we need to
      multiply the FIFO size specified in samples by 3.
-    */
+     */
     
     UCA1TXBUF = 0x0A;  // write instruction
     /* Wait for a rx character? */
@@ -560,7 +560,7 @@ void ADXL362_Init(uint8_t FIFOsize){
     
     PJOUT |= BIT2; // End transmission
     
-
+    
     PJOUT &= ~BIT2; // start a new transmission
     
     /*3- Set up  the sample rate*/
@@ -570,14 +570,14 @@ void ADXL362_Init(uint8_t FIFOsize){
      bit 4 = 0 = Disable "halved bandwidth" or else the data will be smoothed. , 1 = enable "halved bandwidth"
      bit 3 = 0 = don't require external interrupt to trigger sample
      bit 2-0 =
-                000 12.5 Hz
-                001 25 Hz
-                010 50 Hz
-                011 100 Hz (reset default)
-                100 200 Hz
-                101…111 400 Hz
-        I set it to 12.5 Hz for now.
-    */
+     000 12.5 Hz
+     001 25 Hz
+     010 50 Hz
+     011 100 Hz (reset default)
+     100 200 Hz
+     101…111 400 Hz
+     I set it to 12.5 Hz for now.
+     */
     
     UCA1TXBUF = 0x0A;  // write instruction
     /* Wait for a rx character? */
@@ -596,18 +596,18 @@ void ADXL362_Init(uint8_t FIFOsize){
     
     PJOUT |= BIT2; // End transmission
     
-
+    
     PJOUT &= ~BIT2; //start a new transmission
     
     /* 4- Setup FIFO Interrupt*/
     
-     /*Set up the INT1 interrupt to trigger when the FIFO reaches FIFOsize
+    /*Set up the INT1 interrupt to trigger when the FIFO reaches FIFOsize
      This is known as the "FIFO watermark interrupt"
      Setting bit 7 (MSB) to: zero means the generated interrupt will
      set the INT1 pin high, to one: means the generated interrupt will
      set the INT1 pin low.  All other interrupts are currently
      disabled.
-      */
+     */
     
     UCA1TXBUF = 0x0A;  // write instruction
     /* Wait for a rx character? */
@@ -624,11 +624,11 @@ void ADXL362_Init(uint8_t FIFOsize){
     while (!(UCA1IFG &  UCRXIFG ));
     UCA1IFG &= ~  UCRXIFG ;
     
-
-
+    
+    
     PJOUT |= BIT2; // End transmission
-   
-
+    
+    
     PJOUT &= ~BIT2;  // start a new transmission
     
     /*5- put ADXL in measurement mode.*/
@@ -649,11 +649,11 @@ void ADXL362_Init(uint8_t FIFOsize){
     while (!(UCA1IFG &  UCRXIFG ));
     uint8_t temp = UCA1RXBUF ;
     
-   // turn on measurement mode
+    // turn on measurement mode
     uint8_t tempwrite = temp | 0x02 ;            // 0x02= turn on measurement // 0x08 = operates in wake up mode
-
+    
     PJOUT |= BIT2; // End transmission
-   
+    
     PJOUT &= ~BIT2; // start a new transmission
     
     UCA1TXBUF = 0x0A;  // write instruction
@@ -670,10 +670,10 @@ void ADXL362_Init(uint8_t FIFOsize){
     /* Wait for a rx character? */
     while (!(UCA1IFG &  UCRXIFG ));
     UCA1IFG &= ~  UCRXIFG ;
-
+    
     PJOUT |= BIT2; // End transmission
-   
-
+    
+    
 } // End of ADXL362_Init
 
 
@@ -831,9 +831,9 @@ void __attribute__ ((interrupt(DMA_VECTOR))) DMA0_ISR(void)
         DMA0CTL &= ~DMAEN;                          //disable DMA0
         DMA1CTL &= ~DMAEN;                          //disable DMA1
         __bic_SR_register_on_exit(LPM2_bits| GIE);
-
+        
     }
-
+    
 }
 
 
