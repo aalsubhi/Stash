@@ -5,7 +5,7 @@
 \begin{minipage}[c]{0.4\linewidth}
 \centering
 \includegraphics[width=\textwidth]{figs/Stash.pdf}
-\caption{Federated energy~(UFoP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in sensor devices.  \system approach expands the UFoP by adding a large capacitor (\system~Cap) to store excess energy for scarce time use and provide a real-time burst notification beside overvoltage protection with a very low power overhead as highlighted in the figure.}
+\caption{Federated energy~(UFoP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in sensor devices.  \system approach expands the UFoP by adding a large capacitor (\system~Cap) to store excess energy for scarce time use and provide a real-time burst notification beside overvoltage protection with a very low power overhead as highlighted in the figure. The charge priority is determined during the design phase using voltage thresholds, as explained in section~\ref{sec:implementation}.}
 \label{fig:Stash_design}
 \end{minipage} \
 \hfill% not: "\hspace{0.5cm}"
@@ -15,10 +15,8 @@
 \caption{UFoP system based and \system charging \\decision flowchart.}
 \label{fig:Stash_flow_chart}
 
-%\end{minipage}%
-%\hfill% not: "\hspace{0.5cm}"
-%\begin{minipage}[t]{0.2\linewidth}
-\centering  % redundant
+
+\centering 
 \includegraphics[width=0.6\textwidth]{figs/Stash_board.pdf}
 \caption{Flicker device equipped to \system board, \\temperature sensor, and communicate via radio.}
 \label{fig:Stash_board}
