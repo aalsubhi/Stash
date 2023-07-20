@@ -5,7 +5,7 @@
 \begin{minipage}[c]{0.4\linewidth}
 \centering
 \includegraphics[width=\textwidth]{figs/Stash.pdf}
-\caption{Federated energy~(UFoP) hardware architecture solution that consists of four core components: an energy harvester, a charging controller, a computational core, and two commonly used peripherals in sensor devices.  \system approach expands the UFoP by adding a large capacitor (\system~Cap) to store excess energy for scarce time use and provide a real-time burst notification beside overvoltage protection with a very low power overhead as highlighted in the figure. The charge priority is determined during the design phase using voltage thresholds, as explained in section~\ref{sec:implementation}.}
+\caption{\textbf{\system Overview:} In addition to the typical federated energy~(UFoP) components (energy harvester, charge controller, computational core, and peripherals), \system adds an additional back-end energy store~(\system~Cap) to store excess energy for later use when energy becomes scarce. \system also adds signaling circuitry to notify the MCU when the \system~Cap is charged, and lightweight overvoltage protection. Charge priorities (shown as circled numbers on the figure) are determined during the design phase using voltage thresholds, as explained in Section~\ref{sec:implementation}.}
 \label{fig:Stash_design}
 \end{minipage} \
 \hfill% not: "\hspace{0.5cm}"
@@ -36,7 +36,7 @@ Instead of increasing the device's front-end capacitance (or the per-peripheral 
 %
 MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.
 
-As shown in figure~\ref{fig:Stash_flow_chart}\simeon{The arrangement of Fig 2,3, and 4 feels somehow. Can you find a way to better arrange them?}, once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor to prolong device operation during periods of energy scarcity. \system also, provides a real-time burst notification to the MCU  when the excess storage is full and more energy is available.
+As shown in figure~\ref{fig:Stash_flow_chart}\simeon{The arrangement of Fig 2,3, and 4 feels somehow. Can you find a way to better arrange them?}\jacob{agreed. you typically want figures at the top or bottom of the page. In the middle usually looks strange}, once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor to prolong device operation during periods of energy scarcity. \system also, provides a real-time burst notification to the MCU  when the excess storage is full and more energy is available.
 %
 The batteryless device can leverage this capability to perform supplementary useful tasks, such as on-device machine learning, sampling of an additional sensor, or performing computationally intensive tasks, without compromising the essential ones. This feature also could be used for task adaptation in dynamic harvesting conditions where heuristic-based adaptation techniques~\cite{bakar2021rehash} struggle. However, this is not the main focus of this work, and we will leave it for future work.
 
