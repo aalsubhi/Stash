@@ -11,15 +11,11 @@
 \hfill% not: "\hspace{0.5cm}"
 \begin{minipage}[c]{0.5\linewidth}
 \centering  % redundant
-\includegraphics[width=0.7\textwidth]{figs/Stash_flow_Chart.pdf}
+\includegraphics[width=\textwidth]{figs/Stash_flow_Chart.pdf}
 \caption{UFoP system based and \system charging \\decision flowchart.}
 \label{fig:Stash_flow_chart}
 
 
-\centering 
-\includegraphics[width=0.6\textwidth]{figs/Stash_board.pdf}
-\caption{Flicker device equipped to \system board, \\temperature sensor, and communicate via radio.}
-\label{fig:Stash_board}
 \end{minipage}
 \end{figure}
 
@@ -36,7 +32,7 @@ Instead of increasing the device's front-end capacitance (or the per-peripheral 
 %
 MCU and per-peripheral capacitors are sized based on minimum system requirements, allowing the intermittent device to quickly turn on core functionality~(like the main processor) while waiting for other components (\ie sensors, and radios) to charge up.
 
-As shown in figure~\ref{fig:Stash_flow_chart}\simeon{The arrangement of Fig 2,3, and 4 feels somehow. Can you find a way to better arrange them?}\jacob{agreed. you typically want figures at the top or bottom of the page. In the middle usually looks strange}, once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor to prolong device operation during periods of energy scarcity. \system also, provides a real-time burst notification to the MCU  when the excess storage is full and more energy is available.
+As shown in figure~\ref{fig:Stash_flow_chart}, once the individual capacitors are charged, \system diverts excess energy to the dedicated \system capacitor to prolong device operation during periods of energy scarcity. \system also, provides a real-time burst notification to the MCU  when the excess storage is full and more energy is available.
 %
 The batteryless device can leverage this capability to perform supplementary useful tasks, such as on-device machine learning, sampling of an additional sensor, or performing computationally intensive tasks, without compromising the essential ones. This feature also could be used for task adaptation in dynamic harvesting conditions where heuristic-based adaptation techniques~\cite{bakar2021rehash} struggle. However, this is not the main focus of this work, and we will leave it for future work.
 
