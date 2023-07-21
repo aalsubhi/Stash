@@ -13,12 +13,11 @@ In order to maintain fairness and prioritize energy management based on its avai
 %
  \textit{Reconfig\_FE} starts with the smallest capacitance, equivalent to~\textit{Small\_FE}, and gradually expands it to the maximum capacity, equivalent to~\system and \textit{Large\_FE}, as long as the power outage does not exceed~\SI{1}{\minute}.
  %
- This indicates that the current harvested energy is sufficient to charge the larger capacitor for a more extended operation period without delaying the system's startup time.
+ This indicates that the current harvested energy is sufficient to charge the larger capacitor for a more extended operation period without delaying the system's startup time, \textcolor{blue}{as large capacitor selection takes longer than~\SI{1}{\minute} to charge under low harvested conditions.}
 %
 If the power outage lasts longer than~\SI{1}{\minute}, \textit{Reconfig\_FE} switches to its smallest capacitance, indicating that the harvesting condition is poor, and the system should have a rapid startup with the smallest capacitor.
 %
-After a~\SI{15}{\second} outage-free period, \textit{Reconfig\_FE} starts to increase its storage capacity again.
-%
+\textcolor{blue}{After a~\SI{15}{\second} outage-free period, \textit{Reconfig\_FE} starts to increase its storage capacity again, ensuring that outages are not triggered solely by expanding capacity, such as connecting capacitors, which could briefly drop the voltage to the system-off level.}
 \textcolor{blue}{Similar to Capybara maintaining the status of switches across outages,  \textit{Reconfig\_FE} maintains its capacitor configuration for up to 2.5 min.}
 
  \textcolor{blue}{ We choose the smallest capacitors for~\textit{Small\_FE} and each peripheral in all configurations using equation~\ref{system_capacitor_final} in Section~\ref{capsize} to meet the energy requirements for the targeted application.} However, for the~\textit{Large\_FE} and~\textit{Reconfig\_FE} configurations, we increase the size of the main capacitor(s) to ensure that the total capacitance is equivalent to that of the~\textit{Small\_FE+\system}.
