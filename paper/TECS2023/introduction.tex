@@ -30,12 +30,13 @@ Morphy~\cite{yang2021morphy} on the other hand, aims to maximize the operation t
 Current techniques approach dynamic energy harvesting conditions with static solutions, require developers to predict the unpredictable, and present an unnecessary decision between a quick recovery and effectively using available energy.
 These front-end storage-sizing decisions are almost guaranteed to produce poor results for intermittent devices at some point in time. 
 
-This paper addresses this issue \textcolor{blue}{for non-supercapacitor-based systems}\arwa{I added this to clarify this paper is targeting non-supercapacitor systems} with \system, a back-end energy storage approach placed after the device load to extend energy storage for times of energy abundance and provides a run-time adaptation indicator, without lengthening recovery times and allowing sensors to take advantage of short bursts of harvested energy when energy is scarce.
+This paper addresses this issue \textcolor{blue}{for non-supercapacitor-based systems} with \system, a back-end energy storage approach placed after the device load to extend energy storage for times of energy abundance and provides a run-time adaptation indicator, without lengthening recovery times and allowing sensors to take advantage of short bursts of harvested energy when energy is scarce.
 Specifically, this paper makes the following contributions:
 
 \begin{compactenum}
-	\item We describe \system, a new hardware technique that extends (UFoP~\cite{jhester:ufop:sensys}) to allow intermittent batteryless devices to use excess harvested energy without affecting the early operation under low energy.
+	\item We describe \system,~\textcolor{blue}{a simple yet effective hardware technique that extends (UFoP~\cite{jhester:ufop:sensys})} to allow intermittent batteryless devices to use excess harvested energy without affecting the early operation under low energy.
 	\item We provide a reference \system implementation that extends the Flicker hardware platform~\cite{hester2017flicker}, and which will be made available to the research community at the time of publication.
 	\item We evaluate \system using a range of synthetic and recorded solar and thermal energy traces from different activities using two applications: indoor temperature sensing and human activity monitoring. 
 	These experiments compare \system to three other hardware configurations using small, large, and run-time reconfigurable front-end energy storage to illustrate both the trade-off between starting up quickly and utilizing excess energy to enable longer run times and how \system back-end storage approach provides a compromise between these options.
+	\item\textcolor{blue}{ We provide the community with valuable new perspectives on effectively managing harvested energy in highly dynamic conditions and shed light on how different energy storage arrangements and sizes can significantly impact device performance.}
 \end{compactenum}
