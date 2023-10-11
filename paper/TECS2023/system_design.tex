@@ -39,6 +39,9 @@ In this paper, we use \system to enhance devices using federated energy storage,
 %
 A device with centralized energy storage shared between its MCU and peripherals could also use \system to store excess energy.
 But, centralized designs nearly always result in larger main capacitors with longer startup times, which reduces the benefit of using \system.
+\textcolor{green}{Moreover, centralized storage lacks the task isolation necessary to prevent energy-intensive tasks from depleting the entire system's energy, increasing the likelihood of system failures~\cite{jhester:ufop:sensys, yang2021morphy}.}
+
+{\color{green}Recent work has explored the use of a single capacitor with dynamic thresholds to handle various tasks based on harvested energy conditions, aiming to reduce system size and cost overhead while ensuring rapid startup~\cite{maeng2020adaptive}. However, this approach demands frequent monitoring of the harvested energy to set these dynamic thresholds, introducing an overhead that systems deployed under highly dynamic harvested conditions may not afford.  As energy levels fluctuate rapidly, as illustrated in figure~\ref{fig:mobile_vs_static} in section~\ref{sec:background}, the need for continuous energy monitoring becomes more frequent, leading to higher energy consumption that could be utilized for completing useful work, especially when the system is operating under low-energy conditions.}
 
 %
 Figure~\ref{fig:Stash_design} shows how a federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} can be extended using \system to store excess energy.
@@ -63,13 +66,13 @@ The commonly used overvoltage protection method--a Zener diode connected in para
 \subsection{Choosing capacitor sizes}
 \label{capsize}
 
-In order to maximize the benefits of using \system---quick startup and longer operating times when surplus energy is available---we choose the smallest storage capacitors that guarantee our application's tasks will complete at least once.
+In order to maximize the benefits of using \system---quick startup and longer operating times when surplus energy is available---we choose the smallest storage capacitors that guarantee our application's tasks will be completed at least once.
 %
 \textcolor{blue}{Developers can determine the best capacitor sizes by considering the worst-case consumption either empirically using a current measurement instrument (for more complex tasks \eg using on-chip accelerator) or by using equation~\ref{system_capacitor_final} (for simple tasks)}, where $E_{\mathit{task}}$ is the energy required for the task, $V_{\mathit{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathit{off}}$ is the voltage when it turns off.
 %
 Where the required energy to complete a task can be calculated based on the consumed current that can be found in datasheets, the operating voltage, and the time required to complete the task.
 %
-Additionally, energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task energy.
+Additionally, energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task energy. \textcolor{green}{However, choosing single storage with the smallest possible capacity to meet the total energy requirement of ultra-low power tasks will reduce system cost and size while ensuring rapid charging under limited energy harvesting conditions. } 
 %
 
 To prevent incomplete tasks resulting from underestimation, designers should consider capacitor tolerance, \textcolor{blue}{capacitance degredation}, leakage, and temperature factors, ensuring the device operates under all required conditions, especially when the device is expected to operate at high temperatures, as leakage increases with rising temperatures.
@@ -81,7 +84,7 @@ C \ge  \frac{2*E_{\mathit{task}}}{V_{\mathit{on}}^2 - V_{\mathit{off}}^2}
 
 The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
  %
- The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{\system}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage.
+ The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{\system}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. \textcolor{green}{ Developers can make informed decisions during the development stage to exclude any energy-hungry tasks that are deemed less important to be completed during energy insufficiency, thereby lowering the cost and size overhead of the selected \system capacitor.}
 
   \begin{equation} \label{Stash_capacitor}
     C_{\mathit{\system}}  \ge  \frac{2E_{\mathit{tasks}}}{(V_{\mathit{\system}}-V_{d})^2  - V_{\mathit{off}}^2}
