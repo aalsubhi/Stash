@@ -38,12 +38,15 @@ The batteryless device can leverage this capability to perform supplementary use
 In this paper, we use \system to enhance devices using federated energy storage, but the approach is not limited to federated designs.
 %
 A device using a single centralized storage capacitor shared between its MCU and peripherals could also use \system to store excess energy.
-But, centralized designs nearly always result in larger main capacitors with longer startup times, which reduces the benefit of using \system.
+\textcolor{green}{But, single capacitor designs require larger main capacitors---capacitors that can store (at safe voltages) enough energy for the application's most power-hungry tasks.
+These larger capacitors result in longer startup times, which reduces the benefit of using \system.}
 \textcolor{green}{Centralized storage also lacks the energy isolation that federated designs use to prevent energy-intensive tasks from depleting the entire system's energy, increasing the likelihood of system failures~\cite{jhester:ufop:sensys, yang2021morphy}.}
 
 {\color{green}For example, recent work has used a single capacitor with dynamic voltage thresholds to schedule tasks in response to changing energy harvesting conditions~\cite{maeng2020adaptive}.
 This approach reduces the number of total capacitors, but uses a much larger shared capacitor~(\SI{1}{\milli\farad}), which will take much longer to charge up to the microcontroller's minimum required voltage. 
-This approach also frequently monitors the device's stored energy in order to set these dynamic thresholds, introducing overhead that may be prohibitive for systems deployed under highly dynamic harvested conditions, especially when energy is scarce. As energy levels fluctuate rapidly, as illustrated in Figure~\ref{fig:mobile_vs_static} in Section~\ref{sec:background}, energy measurements may also need to be taken more frequently, leading to higher energy consumption --- energy that could be spent completing useful work.}
+This approach also frequently monitors the device's stored energy in order to set these dynamic thresholds, introducing overhead that may be prohibitive for systems deployed under highly dynamic harvested conditions, especially when energy is scarce. As energy levels fluctuate rapidly, as illustrated in Figure~\ref{fig:mobile_vs_static} in Section~\ref{sec:background}, energy measurements may also need to be taken more frequently, leading to higher energy consumption --- energy that could be spent completing useful work.
+As an alternative, a single capacitor design could use a voltage booster to allow the device to turn on at subthreshold voltages.
+Unfortunately, we have found voltage boosters to be inefficient at low energy levels, often requiring more current to turn on than the harvester can provide.}
 
 %
 Figure~\ref{fig:Stash_design} shows how a federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} can be extended using \system to store excess energy.
