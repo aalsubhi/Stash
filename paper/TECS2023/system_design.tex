@@ -38,11 +38,11 @@ The batteryless device can leverage this capability to perform supplementary use
 In this paper, we use \system to enhance devices using federated energy storage, but the approach is not limited to federated designs.
 %
 A device using a single centralized storage capacitor shared between its MCU and peripherals could also use \system to store excess energy.
-\textcolor{green}{But, single capacitor designs require larger main capacitors---capacitors that can store (at safe voltages) enough energy for the application's most power-hungry tasks.
+\textcolor{blue}{But, single capacitor designs require larger main capacitors---capacitors that can store (at safe voltages) enough energy for the application's most power-hungry tasks.
 These larger capacitors result in longer startup times, which reduces the benefit of using \system.}
-\textcolor{green}{Centralized storage also lacks the energy isolation that federated designs use to prevent energy-intensive tasks from depleting the entire system's energy, increasing the likelihood of system failures~\cite{jhester:ufop:sensys, yang2021morphy}.}
+\textcolor{blue}{Centralized storage also lacks the energy isolation that federated designs use to prevent energy-intensive tasks from depleting the entire system's energy, increasing the likelihood of system failures~\cite{jhester:ufop:sensys, yang2021morphy}.}
 
-{\color{green}For example, recent work has used a single capacitor with dynamic voltage thresholds to schedule tasks in response to changing energy harvesting conditions~\cite{maeng2020adaptive}.
+{\color{blue}For example, recent work has used a single capacitor with dynamic voltage thresholds to schedule tasks in response to changing energy harvesting conditions~\cite{maeng2020adaptive}.
 This approach reduces the number of total capacitors, but uses a much larger shared capacitor~(\SI{1}{\milli\farad}), which will take much longer to charge up to the microcontroller's minimum required voltage. 
 This approach also frequently monitors the device's stored energy in order to set these dynamic thresholds, introducing overhead that may be prohibitive for systems deployed under highly dynamic harvested conditions, especially when energy is scarce. As energy levels fluctuate rapidly, as illustrated in Figure~\ref{fig:mobile_vs_static} in Section~\ref{sec:background}, energy measurements may also need to be taken more frequently, leading to higher energy consumption --- energy that could be spent completing useful work.
 As an alternative, a single capacitor design could use a voltage booster to allow the device to turn on at subthreshold voltages.
@@ -73,34 +73,32 @@ The commonly used overvoltage protection method--a Zener diode connected in para
 
 In order to maximize the benefits of using \system---quick startup and longer operating times when surplus energy is available---we choose the smallest storage capacitors that guarantee our application's tasks will be completed at least once.
 %
-\textcolor{blue}{Developers can determine the best capacitor sizes by considering the worst-case consumption either empirically using a current measurement instrument (for more complex tasks \eg using on-chip accelerator) or by using equation~\ref{system_capacitor_final} (for simple tasks)}, where $E_{\mathit{task}}$ is the energy required for the task, $V_{\mathit{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathit{off}}$ is the voltage when it turns off.
+Developers can determine the best capacitor sizes by considering the worst-case consumption either empirically using a current measurement instrument (for more complex tasks) or by using equation~\ref{system_capacitor_final} (for simple tasks), where $E_{\mathit{task}}$ is the energy required for the task, $V_{\mathit{on}}$ is the voltage at which the MCU or peripheral turns on, and $V_{\mathit{off}}$ is the voltage when it turns off.
 %
-Where the required energy to complete a task can be calculated based on the consumed current that can be found in datasheets, the operating voltage, and the time required to complete the task.
+The required energy to complete a task can be calculated based on the consumed current that can be found in datasheets, the operating voltage, and the time required to complete the task.
 %
-Additionally, energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task energy. \textcolor{green}{However, choosing single storage with the smallest possible capacity to meet the total energy requirement of ultra-low power tasks will reduce system cost and size while ensuring rapid charging under limited energy harvesting conditions. } 
+Additionally, the energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task energy. \textcolor{blue}{To minimize both system costs and size while ensuring fast charging under low-energy harvesting conditions, developers may consider using single storage with the smallest possible capacity that still meets the total energy demands of multiple ultra-low power tasks.} 
 %
 
-To prevent incomplete tasks resulting from underestimation, designers should consider capacitor tolerance, \textcolor{blue}{capacitance degredation}, leakage, and temperature factors, ensuring the device operates under all required conditions, especially when the device is expected to operate at high temperatures, as leakage increases with rising temperatures.
+To prevent incomplete tasks resulting from underestimation, designers should consider capacitor tolerance, capacitance degradation, leakage, and temperature factors, ensuring the device operates under all required conditions, especially when the device is expected to operate at high temperatures, as leakage increases with rising temperatures.
 
   \begin{equation} \label{system_capacitor_final}
 C \ge  \frac{2*E_{\mathit{task}}}{V_{\mathit{on}}^2 - V_{\mathit{off}}^2}
 \end{equation}
 
-
-The \system capacitor size is determined by the desired burst energy duration and the set of tasks that need to be completed using the stored excess energy. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
+\textcolor{blue}{The size of the~\system capacitor is determined by two factors: the duration of the burst energy and the specific tasks that developers choose (during the development stage) to be completed when energy scarcity follows the burst.} The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
  %
- The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{\system}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. \textcolor{green}{ Developers can make informed decisions during the development stage to exclude any energy-hungry tasks that are deemed less important to be completed during energy insufficiency, thereby lowering the cost and size overhead of the selected \system capacitor.}
+ The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{\system}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. %\textcolor{green}{ Developers can make informed decisions during the development stage to exclude any energy-hungry tasks that are deemed less important to be completed during energy insufficiency, thereby lowering the cost and size overhead of the selected \system capacitor.}
 
   \begin{equation} \label{Stash_capacitor}
     C_{\mathit{\system}}  \ge  \frac{2E_{\mathit{tasks}}}{(V_{\mathit{\system}}-V_{d})^2  - V_{\mathit{off}}^2}
 \end{equation}
-%~\cite{ruppel2022architectural} ESR
 
-\textcolor{blue}{ 
+
 \system's performance, when deployed, is significantly influenced by front-end (federated energy) and back-end (Stash) capacitor sizing.
 Underestimating federated energy capacitance, especially when using capacitors that experience significant degradation, can lead to incomplete tasks and wasteful task reexecutions~\cite{ruppel2022architectural}, especially if~\system's capacitor has not yet been charged to compensate. In contrast, overestimating the needed capacitance can delay task execution, especially in low-energy scenarios; however, it provides a safety margin for capacitance degradation, ensuring successful completion and minimizing failure, albeit with potential delays. 
 %
 Similarly, the selection of \system capacitor size is crucial for enhancing system performance. When burst energy is available for only short durations and infrequently, using a large \system's capacitor can lead to delays in providing support for prolonged operation. On the contrary, a smaller~\system 's capacitor and disregarding its capacitance degradation can facilitate faster support for prolonged operation, but this comes at the expense of shorter periods of sustained operation once the excess stored energy is depleted. 
 %
 When a capacitor starts to degrade due to stressful conditions (charging/discharging), it can be addressed by leveraging its self-recovery behavior as in ~\cite{choi2022capos}, which involves disconnecting the capacitor from its load. While the current~\system implementation uses ceramic capacitors without self-recovery capabilities, developers can use capacitors with self-recovery capabilities. The~\system's capacitor can self-recover and regain its degraded capacitance by periodically isolating it from the rest of the system using a timer and a switch. Also, the federated energy capacitors for other peripherals are already controlled by switches, which only connect peripherals when needed to the capacitors; utilizing self-recovery capacitors would have no issue because they would be disconnected periodically when not in use to recover their capacitance.
-}
+
