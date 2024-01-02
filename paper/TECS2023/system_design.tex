@@ -37,16 +37,15 @@ The batteryless device can leverage this capability to perform supplementary use
 
 In this paper, we use \system to enhance devices using federated energy storage, but the approach is not limited to federated designs.
 %
-A device using a single centralized storage capacitor shared between its MCU and peripherals could also use \system to store excess energy.
-\textcolor{blue}{But, single capacitor designs require larger main capacitors---capacitors that can store (at safe voltages) enough energy for the application's most power-hungry tasks.
-These larger capacitors result in longer startup times, which reduces the benefit of using \system.}
-\textcolor{blue}{Centralized storage also lacks the energy isolation that federated designs use to prevent energy-intensive tasks from depleting the entire system's energy, increasing the likelihood of system failures~\cite{jhester:ufop:sensys, yang2021morphy}.}
+A device using a single centralized storage capacitor shared between its MCU and peripherals could also use \system to store excess energy. But, single capacitor designs require larger main capacitors---capacitors that can store (at safe voltages) enough energy for the application's most power-hungry tasks.
+These larger capacitors result in longer startup times, which reduces the benefit of using \system.
+Centralized storage also lacks the energy isolation that federated designs use to prevent energy-intensive tasks from depleting the entire system's energy, increasing the likelihood of system failures~\cite{jhester:ufop:sensys, yang2021morphy}.
 
-{\color{blue}For example, recent work has used a single capacitor with dynamic voltage thresholds to schedule tasks in response to changing energy harvesting conditions~\cite{maeng2020adaptive}.
+For example, recent work has used a single capacitor with dynamic voltage thresholds to schedule tasks in response to changing energy harvesting conditions~\cite{maeng2020adaptive}.
 This approach reduces the number of total capacitors, but uses a much larger shared capacitor~(\SI{1}{\milli\farad}), which will take much longer to charge up to the microcontroller's minimum required voltage. 
 This approach also frequently monitors the device's stored energy in order to set these dynamic thresholds, introducing overhead that may be prohibitive for systems deployed under highly dynamic harvested conditions, especially when energy is scarce. As energy levels fluctuate rapidly, as illustrated in Figure~\ref{fig:mobile_vs_static} in Section~\ref{sec:background}, energy measurements may also need to be taken more frequently, leading to higher energy consumption --- energy that could be spent completing useful work.
 As an alternative, a single capacitor design could use a voltage booster to allow the device to turn on at subthreshold voltages.
-Unfortunately, we have found voltage boosters to be inefficient at low energy levels, often requiring more current to turn on than the harvester can provide.}
+Unfortunately, we have found voltage boosters to be inefficient at low energy levels, often requiring more current to turn on than the harvester can provide.
 
 %
 Figure~\ref{fig:Stash_design} shows how a federated energy storage architecture~(UFoP)~\cite{jhester:ufop:sensys} can be extended using \system to store excess energy.
@@ -77,7 +76,7 @@ Developers can determine the best capacitor sizes by considering the worst-case 
 %
 The required energy to complete a task can be calculated based on the consumed current that can be found in datasheets, the operating voltage, and the time required to complete the task.
 %
-Additionally, the energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task energy. \textcolor{blue}{To minimize both system costs and size while ensuring fast charging under low-energy harvesting conditions, developers may consider using single storage with the smallest possible capacity that still meets the total energy demands of multiple ultra-low power tasks.} 
+Additionally, the energy stored in any bypass capacitor used by the microcontroller or other peripherals must be included in the total task energy. To minimize both system costs and size while ensuring fast charging under low-energy harvesting conditions, developers may consider using single storage with the smallest possible capacity that still meets the total energy demands of multiple ultra-low power tasks.
 %
 
 To prevent incomplete tasks resulting from underestimation, designers should consider capacitor tolerance, capacitance degradation, leakage, and temperature factors, ensuring the device operates under all required conditions, especially when the device is expected to operate at high temperatures, as leakage increases with rising temperatures.
@@ -86,9 +85,9 @@ To prevent incomplete tasks resulting from underestimation, designers should con
 C \ge  \frac{2*E_{\mathit{task}}}{V_{\mathit{on}}^2 - V_{\mathit{off}}^2}
 \end{equation}
 
-\textcolor{blue}{The size of the~\system capacitor is determined by two factors: the duration of the burst energy and the specific tasks that developers choose (during the development stage) to be completed when energy scarcity follows the burst.} The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
+The size of the~\system capacitor is determined by two factors: the duration of the burst energy and the specific tasks that developers choose (during the development stage) to be completed when energy scarcity follows the burst. The bigger the capacitor, the longer it takes to charge, but the more tasks it can potentially support. 
  %
- The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{\system}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. %\textcolor{green}{ Developers can make informed decisions during the development stage to exclude any energy-hungry tasks that are deemed less important to be completed during energy insufficiency, thereby lowering the cost and size overhead of the selected \system capacitor.}
+ The \system capacitance $C_{\mathit{\system}}$ can be estimated using equation~\ref{Stash_capacitor}, where $E_{\mathit{tasks}}$ is the energy of the tasks that need to be completed during energy draught, $V_{\mathit{\system}}$  is the minimum stored voltage in \system capacitor (the charge voltage level that is set by the charging control),  $V_{d}$ is Schottky diode's forward voltage drop, and $V_{\mathit{off}}$ is the system off voltage. 
 
   \begin{equation} \label{Stash_capacitor}
     C_{\mathit{\system}}  \ge  \frac{2E_{\mathit{tasks}}}{(V_{\mathit{\system}}-V_{d})^2  - V_{\mathit{off}}^2}
