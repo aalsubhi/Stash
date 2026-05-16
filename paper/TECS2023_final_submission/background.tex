@@ -1,0 +1,62 @@
+\section{Powering Intermittent Sensors}
+\label{sec:background}
+
+
+Batteryless, energy-harvesting computing sensors have a peculiar relationship with energy.
+%
+They operate entirely on environmentally harvested energy, which often varies widely and unpredictably, and they typically store very little of the energy they collect in capacitors that are many orders of magnitude smaller than a typical rechargeable battery.
+%
+And, unlike traditional battery-powered devices, changes in harvested energy or the size of a batteryless device's storage capacitor dramatically impact when the device will be able to turn on, what data it can gather, and what tasks it can perform.
+%
+Devices often operate intermittently, saving up energy to perform tasks during short periods of active computation, punctuated by sporadic power outages.
+
+The intermittent operation makes batteryless devices more difficult to design, program, debug, and deploy. While a range of tools and techniques have been developed to help devices maintain memory consistency and forward progress~\cite{ransford2011mementos,differentialcheckpoint,colinchain}, manage timing constraints~\cite{hester2017mayfly}, and keep time across power failures~\cite{chrt2020, rahmati2012tardis,hester2016persistent,alsubhi2020can}, choosing the right energy storage for a  device deployed in a highly dynamic energy-harvesting environment is still a challenging task.
+
+
+Conventional wisdom favors larger front-end capacitors that store more energy, which have several advantages.
+They allow devices to run longer without harvesting more energy, perform more complicated tasks without fear of being interrupted by a power outage, and avoid some power outages altogether.
+Unfortunately, these front-end larger capacitors also have drawbacks.
+They have a large leakage (wasting energy) and take longer to charge and recover from power outages.
+When harvested energy is scarce and sporadic, a larger front-end capacitor may cause a device to miss important events or never charge up enough for the device to turn on.
+
+
+In contrast, smaller front-end capacitors charge more quickly, allowing the devices to turn on quickly and start sampling sensors and detecting events, even at lower energy levels.
+%
+But, these benefits come at a cost.
+Devices with smaller front-end capacitors store less energy, are less reliable, and are more likely to lose power with every short-lived dip in harvested energy.
+\begin{figure}[t]
+  \centering
+  % include the first image
+  \includegraphics[width=0.8\textwidth]{figs/solar_traces/indoor_solar_traces.pdf}
+  \caption{An intermittent sensor runs a sense-and-send application for ten minutes under two different indoor harvesting scenarios: static (solar energy captured from a wall-mounted panel (top)), dynamic (solar energy captured from a wrist-worn panel (bottom)). Static harvesting preserves a pattern that changes smoothly over time and can be predicted, while dynamic harvesting is random and unpredictable.
+  }
+  \label{fig:mobile_vs_static}
+\end{figure}
+
+This tension between responsiveness and fast charging (smaller front-end capacitors) and more reliability and ability to complete more complicated tasks (larger front-end capacitors) leaves device designers to choose capacitor sizes that match their computational tasks and the energy harvesting conditions they expect their devices to encounter when deployed.
+Determining per-task energy requirements is challenging, especially in highly dynamic harvest environments.
+
+Figure~\ref{fig:mobile_vs_static} illustrates how an intermittent sensor node behaves differently under static and dynamic indoor solar energy harvesting over ten minutes. Indoor harvesting conditions exhibit a smooth-changing pattern due to predictable factors such as natural light availability throughout the day and the timing of light operation based on occupancy schedules. This predictability has been used in some work to train models that can accurately predict harvested energy to manage sensors' power effectively~\cite{fraternali2020ember, ahn2023controlling}. In contrast, dynamic harvesting conditions fluctuate unpredictably and drastically. Similarly, when another source of harvested energy such as kinetic is used to power a static sensor (from the airflow in an HVAC system~\cite{xiang2013powering}), harvesting patterns are predicted (based on the AC operating schedule), but when it is used to power a mobile sensor, such as a shoe insole pedometer~\cite{huang2018toward,kalantarian2016pedometers}, harvesting patterns are completely random. 
+Consequently, predicting future energy harvesting is often impossible for intermittent sensors operating in dynamic harvesting environments, and no single capacitor size will optimally work well all of the time.
+
+When energy is abundant, and the sensor harvests more energy than it needs, that excess energy is often wasted.
+With UFoP~\cite{jhester:ufop:sensys}, we could increase the size of the front-end capacitor, and with Capybara~\cite{colin2018reconfigurable}, we could increase the total effective front-end capacitance, but that would sacrifice the sensor's ability to start up quickly and operate under low-energy conditions.
+
+The focus of this paper is to allow intermittent devices to effectively use their available harvestable energy, including excess energy to do useful work, without compromising the device's responsiveness, and to automatically adapt their energy storage capacity as energy harvesting conditions change.
+
+
+\subsection{Energy Management Requirements:}
+\label{subsec: requirements}
+
+In light of the challenges and gaps in existing solutions for managing energy in highly dynamic harvesting scenarios discussed above, we have outlined the following requirements for \system to establish an efficient storage approach:
+\begin{compactenum}
+	\item \textbf {Fast charging:}  Under low energy harvesting conditions is crucial for the system to charge its energy buffer and startup quickly to complete tasks successfully. While Capybara~\cite{colin2018reconfigurable} focuses on task completion by adjusting the capacitor size to match the energy demand, it does not take into account the harvesting conditions. Consequently, energy-light tasks that can be completed quickly under low harvesting conditions may be delayed if large capacitors are selected to perform energy-intensive tasks under these conditions. Alternatively, \system uses a minimum federated energy approach (UFoP)~\cite{jhester:ufop:sensys} that prioritizes charging based on both application tasks and the harvested conditions for fast charging, early startup, and successful completion.
+%
+	\item\textbf {Prolonged operation:} As harvested energy conditions improve and energy becomes abundant, the system should be able to expand its energy buffer to maximize its operational time rapidly.  However, Morphy~\cite{yang2021morphy} attempted to extend the capacitance by employing an external, constant-powered microcontroller to monitor harvesting conditions, which is not feasible under highly dynamic energy conditions. \system's large back-end capacitor eliminates the need for an always-on microcontroller and allows seamless expansion of storage capacity according to the harvesting condition. 
+%
+	\item\textbf{Hardware-based control:} To accomplish fast charging and prolonged operation, relying on hardware rather than software allows quick decision-making under all harvested conditions, even when the system is not powered on. Morphy~\cite{yang2021morphy} and Capybara~\cite{colin2018reconfigurable} utilize software to control energy storage, which requires a microcontroller to be active. \system, on the other hand,  uses hardware-based control mechanisms, which allow timely decisions based on the harvested conditions regardless of the MCU’s status.
+	%
+		\item\textbf{Low overhead:} Systems operating under highly dynamic harvesting conditions frequently experience low energy availability. In these situations, efficient energy management must minimize overhead so that the majority of harvestable energy can be utilized for system operation. In Capybara~\cite{colin2018reconfigurable}  and Morphy~\cite{yang2021morphy}, energy buffers are reconfigured using analog switches, increasing overhead due to switch leakage, and even with low leakage switches, the cumulative leakage current from multiple switches can negatively impact the system performance, especially under poor harvest conditions. \system seeks to minimize overhead and optimize energy management.
+	\item\textbf{Real-time energy burst notification:} When energy is abundant, and the system has already expanded its capacitance for prolonged operation, it is crucial for efficient energy management to inform the system of this surplus energy in realtime. This allows the system to utilize the additional energy for more useful work and avoid wastage. Existing solutions lack this feature, while \system provides it.
+	\end{compactenum}
+	

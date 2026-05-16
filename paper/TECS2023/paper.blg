@@ -1,0 +1,106 @@
+This is BibTeX, Version 0.99d (TeX Live 2022)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: paper.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: persist.bib
+Warning--no key, author in matrix
+Warning--no author, editor, organization, or key in matrix
+Warning--to sort, need author or key in matrix
+Warning--no key, author in matrix
+Warning--no key, author in matrix
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--no key, author in matrix
+Warning--no author, editor, organization, or key in matrix
+Warning--empty year in matrix
+Warning--empty publisher in afanasov2020battery
+Warning--empty address in afanasov2020battery
+Warning--require articleno with numpages field in differentialcheckpoint
+Warning--no number and no volume in ahn2023controlling
+Warning--page numbers missing in both pages and numpages fields in ahn2023controlling
+Warning--empty publisher in alsubhi2020can
+Warning--empty address in alsubhi2020can
+Warning--require articleno with numpages field in colinchain
+Warning--empty publisher in colin2018reconfigurable
+Warning--empty address in colin2018reconfigurable
+Warning--require articleno with numpages field in chrt2020
+Warning--empty publisher in de2020reliable
+Warning--empty address in de2020reliable
+Warning--empty publisher in fraternali2020ember
+Warning--empty address in fraternali2020ember
+Warning--empty publisher in geissdoerfer2021bootstrapping
+Warning--empty address in geissdoerfer2021bootstrapping
+Warning--empty publisher in gobieski2019intelligence
+Warning--empty address in gobieski2019intelligence
+Warning--require articleno with numpages field in jhester:ufop:sensys
+Warning--empty publisher in hester2017flicker
+Warning--empty address in hester2017flicker
+Warning--page numbers missing in both pages and numpages fields in hester2017mayfly
+Warning--page numbers missing in both pages and numpages fields in hester2016persistent
+Warning--empty publisher in lan2017capsense
+Warning--empty address in lan2017capsense
+Warning--empty publisher in maeng2020adaptive
+Warning--empty address in maeng2020adaptive
+Warning--empty publisher in nirjon2018lifelong
+Warning--empty address in nirjon2018lifelong
+Warning--empty publisher in rahmati2012tardis
+Warning--empty address in rahmati2012tardis
+Warning--empty publisher in ruppel2022architectural
+Warning--empty address in ruppel2022architectural
+Warning--empty publisher in sandhu2021solar
+Warning--empty address in sandhu2021solar
+Warning--empty publisher in sorber2007eon
+Warning--empty address in sorber2007eon
+Warning--empty publisher in truong2018capband
+Warning--empty address in truong2018capband
+Warning--empty publisher in xiang2013powering
+Warning--empty address in xiang2013powering
+Warning--empty publisher in yang2021morphy
+Warning--empty address in yang2021morphy
+Warning--empty publisher in yildiz2020defragmenting
+Warning--empty address in yildiz2020defragmenting
+Warning--no number and no volume in zhan2021exploring
+Warning--page numbers missing in both pages and numpages fields in zhan2021exploring
+You've used 49 entries,
+            5580 wiz_defined-function locations,
+            1579 strings with 26397 characters,
+and the built_in function-call counts, 58654 in all, are:
+= -- 7168
+> -- 2444
+< -- 0
++ -- 764
+- -- 1236
+* -- 4582
+:= -- 6381
+add.period$ -- 244
+call.type$ -- 49
+change.case$ -- 376
+chr.to.int$ -- 47
+cite$ -- 109
+duplicate$ -- 4293
+empty$ -- 3074
+format.name$ -- 978
+if$ -- 13564
+int.to.chr$ -- 3
+int.to.str$ -- 0
+missing$ -- 193
+newline$ -- 434
+num.names$ -- 382
+pop$ -- 1822
+preamble$ -- 1
+purify$ -- 619
+quote$ -- 0
+skip$ -- 1221
+stack$ -- 0
+substring$ -- 5380
+swap$ -- 447
+text.length$ -- 847
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 686
+warning$ -- 56
+while$ -- 365
+width$ -- 0
+write$ -- 889
+(There were 56 warnings)

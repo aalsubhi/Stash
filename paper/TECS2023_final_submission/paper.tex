@@ -1,0 +1,316 @@
+
+\newif\ifsubmit
+%\submitfalse
+\submittrue           % uncomment this line for submission.
+
+
+\newcount\usepng\usepng=1               % use PNG versions of figures (smaller file)
+
+
+\documentclass[acmlarge, anonymous=false, 10pt ]{acmart} % review=true  to show line #
+
+\usepackage{balance} % For balanced columns on the last page
+\usepackage[normalem]{ulem}
+
+
+\usepackage{graphicx}  % for \includegraphics
+
+
+% Comment out for submission
+% \newcommand{\arwa}[1]{\textcolor{green}{[#1 - AA]}}
+%\newcommand{\jacob}[1]{\textcolor{red}{[#1 - JMS]}}
+%\newcommand{\simeon}[1]{\textcolor{teal}{[#1 - SB]}}
+%\newcommand{\nicole}[1]{\textcolor{brown}{[#1 - NT]}}
+
+% Uncomment for submission
+\newcommand{\arwa}[1]{}
+\newcommand{\jacob}[1]{}
+\newcommand{\simeon}[1]{}
+\newcommand{\nicole}[1]{}
+
+\ifsubmit
+\usepackage[final]{fixme}
+\else
+\usepackage[draft]{fixme}
+\fxsetup{
+    author=,
+    layout=inline,
+    theme=colorsig
+}
+\fi
+\newcommand{\xxx}{\fxwarning}
+
+
+\usepackage{url}
+%\usepackage{textgreek}
+
+\usepackage{siunitx}
+%\usepackage{SIunits}
+
+
+\ifnum\usepng=1
+ \DeclareGraphicsExtensions{.png,.eps,.ps,.jpg}
+\else
+ \DeclareGraphicsExtensions{.ps,.eps,.png,.jpg}
+\fi
+
+\usepackage{ifpdf}
+\ifpdf
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+\else
+\fi
+
+\usepackage{microtype}
+\usepackage{paralist}
+
+%stuff for better looking tables
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{dcolumn}
+\pdfcompresslevel=9       % highly compressed pdf
+
+\newlength{\thinline}
+\setlength{\thinline}{0.05em}
+\newlength{\thickline}
+\setlength{\thickline}{0.10em}
+\newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
+\newcolumntype{.}{D{.}{.}{-1}}
+
+\usepackage{enumitem} % to fiddle with enumerate spacing
+\usepackage{amsmath}    % for equations
+\usepackage{subcaption}
+\usepackage{xspace}
+% pretty captions: small text, bold figure title
+\usepackage[labelfont=bf,textfont=small]{caption}
+%\DeclareCaptionType{copyrightbox}
+%\renewcommand{\captionfont}{\normalsize}
+
+
+\newcommand{\headingg}[1]{\textbf{#1}}
+\newcommand{\term}[1]{\emph{#1}}
+\newcommand{\nowrapterm}[1]{\mbox{\emph{#1}}}
+\newcommand{\secref}[1]{\mbox{Section~\ref{#1}}}
+\newcommand{\plursecref}[1]{\mbox{Sections~{#1}}}
+\newcommand{\symsecref}[1]{\mbox{\S~\ref{#1}}}
+\newcommand{\plursymsecref}[1]{\mbox{\S\S~{#1}}}
+\newcommand{\figref}[1]{\mbox{Figure~\ref{#1}}}
+\newcommand{\tabref}[1]{\mbox{Table~\ref{#1}}}
+\newcommand{\tblref}[1]{\tabref{#1}}
+\newcommand{\algref}[1]{\mbox{Algorithm~\ref{#1}}}
+\newcommand{\listingref}[1]{\mbox{Listing~\ref{#1}}}
+
+% textual substitutions
+\newcommand{\etal}{\mbox{et al.}}
+\newcommand{\ie}{\textit{i.e.,}\xspace}
+\newcommand{\eg}{\textit{e.g.,}\xspace}
+
+%\newcommand{\degree}{\ensuremath{^\circ}}
+\newcommand{\iv}{I--\kern-.08emV\xspace}
+
+% No-indent paragraphs
+\newcommand{\noind}[0]{\vspace{5 pt} \noindent}
+\newcommand{\noindpar}[1]{\noind {\bf #1}}
+%\newcommand{\noindpar}[1]{\noind \textbf{\small{#1}}}
+
+\newcommand{\textoverline}[1]{$\overline{\mbox{#1}}$}
+
+% Macros for notes, comments, and todo.
+\ifsubmit
+  \newcommand{\colorcomment}[3]{\relax}
+  \newcommand{\greencomment}[2]{\relax}
+  \newcommand{\yellowcomment}[2]{\relax}
+  \newcommand{\cyancomment}[2]{\relax}
+  \newcommand{\bluecomment}[2]{\relax}
+  \newcommand{\redcomment}[2]{\relax}
+  \newcommand{\magentacomment}[2]{\relax}
+
+  \newcommand{\hey}[1]{\relax}
+  \newcommand{\bibtex}[1]{\relax}
+  \newcommand{\task}[1]{\relax}
+  \newcommand{\question}[1]{\relax}
+  \newcommand{\note}[1]{\relax}
+
+\else
+  % comment commands
+  % comments should be signed at the end with the initials of the comment writer.
+  \newcommand{\colorcomment}[3]{\par\noindent\textcolor{#1}{[{#2}: {#3}]}\par} % general case
+  \newcommand{\greencomment}[2]{\colorcomment{green}{#1}{#2}} % hard to read
+  \newcommand{\yellowcomment}[2]{\colorcomment{yellow}{#1}{#2}} % hard to read
+  \newcommand{\cyancomment}[2]{\colorcomment{cyan}{#1}{#2}} % hard to read
+  \newcommand{\bluecomment}[2]{\colorcomment{blue}{#1}{#2}}
+  \newcommand{\redcomment}[2]{\colorcomment{red}{#1}{#2}}
+  \newcommand{\magentacomment}[2]{\colorcomment{magenta}{#1}{#2}}
+
+  \newcommand{\hey}[1]{\textcolor{magenta}{[{#1}]}} % quick inline comment
+  \newcommand{\note}[1]{\magentacomment{Note}{#1}} % a paragraph comment.
+  \newcommand{\bibtex}[1]{\magentacomment{@bibtex}{#1}} % a reference that should go to bibtex
+  \newcommand{\task}[1]{\redcomment{Task}{#1}} % task the person with @name in the argument
+  \newcommand{\question}[1]{\bluecomment{Q?}{#1}} % ask a question
+\fi
+
+\usepackage{listings}
+\usepackage{color}
+
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\definecolor{myred}{rgb}{0.58,0,0.0}
+\lstset{
+    language=C,
+         emph={when},
+         basicstyle=\footnotesize\ttfamily,
+         numberstyle=\tiny,
+         numbersep=5pt,
+         tabsize=2,
+         extendedchars=true,
+         breaklines=true,
+                keywordstyle=\color{mymauve}\ttfamily\bfseries,
+                emphstyle=\color{mymauve}\ttfamily\bfseries,
+                stringstyle=\color{myred}\ttfamily,
+                commentstyle=\color{mygreen}\ttfamily,
+                morecomment=[l][\color{mygray}]{\#},
+         showspaces=false,
+         showtabs=false,
+         xleftmargin=17pt,
+         framexleftmargin=17pt,
+         framexrightmargin=5pt,
+         framexbottommargin=4pt,
+         escapeinside={\%*}{*)},
+         showstringspaces=false
+ }
+
+%\usepackage{caption}
+%\DeclareCaptionFont{white}{\color{white}}
+%\DeclareCaptionFormat{listing}{\colorbox[cmyk]{0.43, 0.35, 0.35,0.01}{\parbox{\columnwidth}{\hspace{15pt}#1#2#3}}}
+%\captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white, singlelinecheck=false, margin=0pt, font={bf,footnotesize}}
+
+\setcopyright{acmcopyright} % if you give the rights to ACM
+\acmDOI{...} % DOI - Insert your DOI below...
+\acmISBN{...} % ISBN - Insert your conference/workshop's ISBN below...
+\acmYear{2023} % Insert Publication year
+\copyrightyear{2023} % Insert Copyright year (typically the same as above)
+\acmPrice{15.00}
+
+
+%% These commands are for a JOURNAL article.
+\acmJournal{TECS}
+\acmVolume{0}
+\acmNumber{0}
+\acmArticle{0}
+\acmMonth{3}
+
+\hyphenation{WISP RFID CRFID CRFIDs RF volt-age}
+\newcommand{\system}{Stash\xspace}
+
+
+\begin{document}
+%\nocaptionrule % This removes the ugly line above table captions on SIGPLAN templates
+
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title {\system: Flexible Energy Storage for Intermittent Sensors }
+
+%proposed Title options
+% STASH: Flexible Energy Storage for Tiny Intermittent Sensors
+% Slush: Flexible Energy Storage for Tiny Intermittent Sensors
+
+
+\author{Arwa Alsubhi}
+\affiliation{%
+  \institution{Clemson University}
+  \department{School of Computing}
+}
+\email{aalsubh@clemson.edu}
+
+\author{Simeon Babatunde}
+\affiliation{%
+  \institution{Clemson University}
+  %\department{School of Computing}
+     \city{Clemson}
+  \state{SC}
+  \country{USA}
+}
+\email{sbabatu@clemson.edu}
+
+\author{Nicole Tobias}
+\affiliation{%
+  \institution{Clemson University}
+  %\department{School of Computing}
+     \city{Clemson}
+  \state{SC}
+  \country{USA}
+}
+\email{rtobias@clemson.edu}
+
+
+\author{Jacob Sorber}
+\affiliation{%
+  \institution{Clemson University}
+  \department{School of Computing}
+}
+\email{jsorber@clemson.edu}
+
+\renewcommand{\shortauthors}{A. Alsubhi et al.}
+
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+% Add this back in for camera-ready
+\ifsubmit
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10010583.10010662.10010663.10010666</concept_id>
+       <concept_desc>Hardware~Renewable energy</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10010583.10010662.10010663.10010666</concept_id>
+       <concept_desc>Hardware~Renewable energy</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10010520.10010553.10010562.10010563</concept_id>
+       <concept_desc>Computer systems organization~Embedded hardware</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Hardware~Renewable energy}
+\ccsdesc[500]{Computer systems organization~Embedded hardware}
+
+% We no longer use \terms command
+%\terms{Theory}
+
+\keywords{Batteryless, Intermittent computing, Energy harvesting}
+
+\fi
+
+\maketitle
+
+
+\input{introduction}
+\input{background}
+\input{system_design}
+\input{implementation}
+\input{eval}
+\input{discussion}
+\input{related_work}
+\input{conclusions}
+% ACKs only appear if anonymous flag is false for acmart.cls
+\begin{acks}
+\input{ack}
+\end{acks}
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{persist}
+
+
+\end{document}
